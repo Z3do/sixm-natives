@@ -19,7 +19,7 @@ import {
   statusOf,
   byStatus,
   displayableNatives,
-} from './natives-core.js?v=20261208-2';
+} from './natives-core.js?v=20261208-3';
 
 const STYLE_KEY = 'sixm.signature';
 const ABOUT_ANCHOR = 'a-propos';
@@ -169,7 +169,9 @@ function renderDetail() {
       el('span', { class: 'pill pill-namespace' }, native.namespace),
       confidencePill(native.confidence)),
     statusOf(native) === 'testing'
-      ? el('p', { class: 'warn' }, 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
+      ? el('p', { class: 'warn' }, native.confidence === 'observed'
+        ? 'En test : un effet a été vu en jeu, mais elle n\'est pas encore attestée (voir la preuve). À vérifier avant de s\'en servir.'
+        : 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
       : null,
     el('h1', { class: 'detail-name' }, native.name),
     el('p', { class: 'detail-address' }, `${address} · ${GAME_VERSION}`),
