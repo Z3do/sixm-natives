@@ -917,8 +917,15 @@
         "1.0.2.1": "0x143c09f50"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 78",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "int"
+      ],
       "description": "sûr : (entité) -> entier, arrondi façon GTA V",
       "lua_example": "",
       "confidence": "tested",
@@ -951,13 +958,20 @@
         "1.0.2.1": "0x143c0a3e0"
       },
       "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 55 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9F A8 28 EA C3 F3 E8 ??",
-      "params": null,
-      "returns": null,
-      "description": "sûr : (entité) -> entier (santé max du composant)",
-      "lua_example": "",
-      "confidence": "read",
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend la santé maximale d'une entité (170 pour le joueur au début de l'histoire).",
+      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nprint(ENTITY.GET_ENTITY_HEALTH(ped), ENTITY.GET_ENTITY_MAX_HEALTH(ped))",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Implémentation lue : sûr : (entité) -> entier (santé max du composant) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, rend 170 ; SET_ENTITY_HEALTH(joueur, 170, joueur, false, false) puis GET_ENTITY_HEALTH rend 170 (deux fois). Le rapport de crash du jeu donne aussi « Player Health: 157.88/170.00 ». Forme lue dans son code : seules les deux cases du handle sont lues.",
       "date": "2026-12-08",
       "ident": "0x92e8f3c3ea28a89f"
     },
@@ -1860,11 +1874,11 @@
       "returns": [
         "void"
       ],
-      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 conviennent pour déplacer le joueur.",
+      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 conviennent pour déplacer le joueur. Ne pas l'appeler sur un personnage assis dans un véhicule : le jeu s'arrête aussitôt.",
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), 0.0, false, false, 0.0)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après le saut de 7 km, le jeu s'est figé sous RVI quelques secondes plus tard, cause non établie.",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après le saut de 7 km, le jeu s'est figé sous RVI quelques secondes plus tard, cause non établie. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40).",
       "date": "2026-12-08",
       "ident": "0xa3df0fc3f6e71ca9"
     },
