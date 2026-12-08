@@ -203,7 +203,7 @@
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_GAMEPLAY_CAM_COORD) et qui avance quand il marche.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_GAMEPLAY_CAM_COORD) et qui avance quand il marche. Autre nom proposé : OpenRAGE la nomme GET_LOCAL_PLAYER_PED (confiance « low ») : sans argument, elle construit un handle à partir du pointeur global du personnage du joueur.",
       "date": "2026-12-08",
       "ident": "0x6471f11ff69d8a77"
     },
@@ -995,7 +995,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> u64` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> u64` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom proposé : OpenRAGE la nomme GET_ENTITY_KIT (confiance « medium ») : elle suivrait le modèle de l'entité jusqu'à son kit (catalogue de vêtements).",
       "date": "2026-12-08",
       "ident": "0x6def2c9a2589560c"
     },
@@ -1899,7 +1899,7 @@
           "type": "vector3"
         },
         {
-          "name": "p2",
+          "name": "heading",
           "type": "float"
         },
         {
@@ -1918,11 +1918,11 @@
       "returns": [
         "void"
       ],
-      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 déplacent bien le joueur, mais un déplacement à l'horizontale a figé le jeu deux fois sous RVI. Ne pas l'appeler sur un personnage assis dans un véhicule : le jeu s'arrête aussitôt.",
-      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), 0.0, false, false, 0.0)",
+      "description": "Place une entité à une position, tournée vers `heading` (radians). Les scripts du jeu passent presque toujours false, true, -1.0 pour les trois derniers paramètres ; avec false, false, 0.0, un déplacement à l'horizontale a figé le jeu sous RVI. Ne pas l'appeler sur un personnage assis dans un véhicule : le jeu s'arrête aussitôt.",
+      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nlocal heading = ENTITY.GET_ENTITY_HEADING(ped)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), heading, false, true, -1.0)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après un déplacement à l'horizontale (7 km, puis 50 m), le jeu s'est figé sous RVI (plus aucune image), puis sa sentinelle l'a fait planter environ 30 s plus tard ; deux sauts de 5 m vers le haut sont passés sans problème. Cause non établie : les valeurs 0.0, false, false, 0.0 des quatre derniers paramètres sont peut-être en cause. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40).",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après un déplacement à l'horizontale (7 km, puis 50 m), le jeu s'est figé sous RVI (plus aucune image), puis sa sentinelle l'a fait planter environ 30 s plus tard ; deux sauts de 5 m vers le haut sont passés sans problème. Cause non établie : les valeurs 0.0, false, false, 0.0 des quatre derniers paramètres sont peut-être en cause. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40). Les 746 scripts du jeu l'appellent 432 fois (94 scripts) : la dernière valeur est toujours -1.0 ; les deux booléens valent false, true dans 293 appels, true, true dans 37, false, false dans 19 ; la case 4 vient de GET_ENTITY_HEADING dans 11 appels, sinon d'un angle en radians (-0.726, -2.97, 3.0…).",
       "date": "2026-12-08",
       "ident": "0xa3df0fc3f6e71ca9"
     },
@@ -2118,7 +2118,7 @@
       "lua_example": "",
       "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom proposé : OpenRAGE la nomme SET_PED_CONFIG_FLAG (confiance « medium ») : (ped, indice de drapeau < 0xa3, bool) pose ou efface un bit d'un tableau de drapeaux du personnage, même forme que la native GTA V ; appelée 7 266 fois dans 305 scripts.",
       "date": "2026-12-08",
       "ident": "0xf86a1fe660886b8c"
     },
@@ -2304,15 +2304,28 @@
         "1.0.2.1": "0x143e92070"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 31 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 50 10 C5 FA 10 48 08 8B 08 E8 ?? ??",
-      "params": null,
+      "params": [
+        {
+          "name": "weatherType",
+          "type": "hash"
+        },
+        {
+          "name": "seconds",
+          "type": "float"
+        },
+        {
+          "name": "p2",
+          "type": "float"
+        }
+      ],
       "returns": [
         "void"
       ],
-      "description": "`(u32 weather, f32 seconds, f32 0)`: blends into it.",
-      "lua_example": "",
+      "description": "Passe progressivement à un type de météo en `seconds` secondes. `weatherType` est le joaat du nom du type, par exemple SUNNY, CLOUDS, OVERCAST, FOG, RAIN, THUNDER, THUNDERSTORM, HURRICANE, HAIL ou SANDSTORM ; le dernier paramètre vaut 0.",
+      "lua_example": "MISC.SET_WEATHER_TYPE_OVERTIME(\"RAIN\", 5.0, 0.0)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 weather, f32 seconds, f32 0)`: blends into it. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 weather, f32 seconds, f32 0)`: blends into it. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Les scripts du jeu l'appellent 54 fois, avec le joaat d'un nom des types de météo du jeu (AM_Fog 12 fois, AM_Clear 8, Sunny 7, Thunderstorm 4…).",
       "date": "2026-12-08",
       "ident": "0xb271e5bc174bba1f"
     },
@@ -2466,6 +2479,127 @@
       "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (modèle, vecteur, bool) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
       "date": "2026-12-08",
       "ident": "0x6c00d67ecab9054d"
+    },
+    {
+      "name": "ADD_KIT_OUTFIT_TO_CHARACTER",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e82870"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 38 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8B 40 10 8B 08 8B 50 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 1B 20 0D 9E 7F 45 3C 3E",
+      "params": null,
+      "returns": null,
+      "description": "Ajoute à un personnage une tenue d'un kit (catalogue de vêtements).",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « low »). Lecture d'OpenRAGE : (personnage, tenue, kit) ; la tenue passe par la table du kit, puis le même ajout que ADD_OUTFIT_TO_CHARACTER. Les scripts du jeu lui passent 3 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0x3e3c457f9e0d201b"
+    },
+    {
+      "name": "DOES_OUTFIT_EXIST",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e83d50"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 34 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 50 08 8A 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 60 72 95 95 63 2D E8 28",
+      "params": null,
+      "returns": null,
+      "description": "Vrai si une tenue existe dans un catalogue.",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « medium »). Lecture d'OpenRAGE : (catalogue, tenue) ; vrai quand la recherche de la définition de la tenue la trouve. Les scripts du jeu lui passent 2 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0x28e82d6395957260"
+    },
+    {
+      "name": "GET_KIT_OUTFIT_MEMBERS",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e85bc0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8B 40 10 48 8B 50 08 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 C5 12 7A 50 46 A7 7D 41",
+      "params": null,
+      "returns": null,
+      "description": "Remplit un tableau de script avec les pièces (identifiant, variante) d'une tenue d'un kit ; vrai si la tenue existe.",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « high »). Lecture d'OpenRAGE : (tenue, kit, &tableau). Les scripts du jeu lui passent 3 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0x417da746507a12c5"
+    },
+    {
+      "name": "REMOVE_CHARACTER_OUTFIT_ITEMS_FOR_SLOT",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8f170"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 34 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 8B 50 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8F 14 AF 52 B2 A2 46 E0",
+      "params": null,
+      "returns": null,
+      "description": "Retire d'un personnage les pièces de tenue qui occupent un emplacement.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « low »). Lecture d'OpenRAGE : (personnage, clé d'emplacement). Les scripts du jeu lui passent 2 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0xe046a2b252af148f"
+    },
+    {
+      "name": "GET_ID_OF_THIS_THREAD",
+      "namespace": "SCRIPT",
+      "addresses": {
+        "1.0.2.1": "0x144468ff0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 CB A3 AD AA 9F 96 10 94",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend l'identifiant du fil de script en cours.",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « medium »). Lecture d'OpenRAGE : sans argument, rend l'identifiant du fil de script courant ; appelée 26 543 fois dans 569 scripts. Les scripts du jeu lui passent 0 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0x9410969faaada3cb"
+    },
+    {
+      "name": "GET_PED_OF_CHARACTER",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bce040"
+      },
+      "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 47 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 30 48 8D 54 24 20 48 89 D9 C5 F8 10 00 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8E F5 38 CE 11 E0 51 93",
+      "params": null,
+      "returns": null,
+      "description": "Rend le personnage (ped) d'un emplacement de personnage de l'histoire.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « low »). Lecture d'OpenRAGE : handle d'un emplacement de personnage -> handle du ped qui l'occupe ; suit toujours GET_CHARACTER_BY_NAME_HASH dans les séquences de tenues. Les scripts du jeu lui passent 2 case(s) et en attendent 2.",
+      "date": "2026-12-08",
+      "ident": "0x9351e011ce38f58e"
+    },
+    {
+      "name": "IS_PED_USABLE",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bcfbb0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 03 AD 8A 7B 02 15 73 2E",
+      "params": null,
+      "returns": null,
+      "description": "Vrai si un personnage passe quatre tests d'état (vivant, utilisable…), chacun désactivable par un drapeau.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "openrage",
+      "evidence": "Nom repris d'OpenRAGE (openrage-local, GPL-3.0 : table des natives GTA VI tirée de la lecture de leur code, confiance « low »). Lecture d'OpenRAGE : (ped, drapeaux) ; faux si l'un des quatre tests d'état échoue. Les scripts du jeu lui passent 3 case(s) et en attendent 1.",
+      "date": "2026-12-08",
+      "ident": "0x2e7315027b8aad03"
     }
   ]
 }

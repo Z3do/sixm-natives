@@ -14,6 +14,7 @@ export const CONFIDENCE_LABELS = {
 export const NAME_SOURCE_LABELS = {
   gta5: 'nom de GTA V',
   own: 'nom à nous',
+  openrage: 'nom d’OpenRAGE',
 };
 
 export const PARAM_TYPES = ['int', 'int64', 'float', 'bool', 'string', 'hash', 'handle', 'vector3'];

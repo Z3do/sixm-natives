@@ -46,7 +46,7 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 | `description` | Ce que fait la native. |
 | `lua_example` | Un appel d'exemple. |
 | `confidence` | `tested` (appelée par nous en jeu et vue marcher), `observed` (vue à l'œuvre quand le jeu l'appelle lui-même), `read` (lue dans le code), `assumed` (supposée). |
-| `name_source` | `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici). |
+| `name_source` | `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici), `openrage` (nom donné par OpenRAGE). |
 | `evidence` | Ce qui établit le comportement. |
 | `date` | Dernière mise à jour de l'entrée, `AAAA-MM-JJ`. |
 | `ident` | Identifiant de 64 bits que la native contient (elle l'écrit dans `args[0]` quand on l'appelle avec `argc` négatif). Facultatif. C'est aussi la clé qu'utilisent des outils comme ViceHook. |
@@ -75,6 +75,7 @@ Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), 
 - **Équipe SixM** : natives testées en jeu par leur module (serveur RP), reçues le 08/12/2026.
 - **viper** ([github.com/viper-community/viper](https://github.com/viper-community/viper)) : adresses pour le même exécutable 1.0.2.1, citées dans la preuve de chaque native concernée.
 - **Kerosene** (menu pour GTA VI, licence MIT) : sa table nom → identifiant.
+- **OpenRAGE** (explorateur de fichiers RAGE, licence GPL-3.0) : sa table de natives GTA VI nommées d'après leur code, et son désassembleur de scripts, qui a donné les valeurs passées par le jeu (SET_ENTITY_COORDS, SET_WEATHER_TYPE_OVERTIME).
 - **Le catalogue** : natives repérées par leur forme dans l'exécutable ; nombres de cases et d'appels relevés dans les scripts du jeu.
 
 Le niveau de confiance de chaque native dit ce qui a été vérifié, et sa preuve dit par qui.
