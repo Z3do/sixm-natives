@@ -18,7 +18,8 @@ import {
   STATUS_LABELS,
   statusOf,
   byStatus,
-} from './natives-core.js';
+  displayableNatives,
+} from './natives-core.js?v=20261208-2';
 
 const STYLE_KEY = 'sixm.signature';
 const ABOUT_ANCHOR = 'a-propos';
@@ -35,6 +36,8 @@ const state = {
   selected: null,
   style: readStyle(),
   missingAnchor: null,
+  // Données plus récentes que ce code (cache du navigateur) : le conseil de recharger reste affiché.
+  staleWarning: '',
 };
 
 /** Une entrée du catalogue (et non une native de la référence) ? */
@@ -73,6 +76,11 @@ function el(tag, attrs = {}, ...children) {
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
   return node;
+}
+
+/** Ajoute les enfants à parent, sans les blocs absents (null, undefined, false), que append écrirait en texte. */
+function appendShown(parent, ...children) {
+  parent.append(...children.flat().filter((child) => child !== undefined && child !== null && child !== false));
 }
 
 function readStyle() {
@@ -120,7 +128,7 @@ function signatureBlock(native) {
 
 function renderEntryDetail(entry) {
   const slots = (n) => (n === null ? 'inconnu (jamais appelée par les scripts)' : String(n));
-  dom.detail.append(
+  appendShown(dom.detail,
     el('div', { class: 'detail-pills' },
       el('span', { class: 'pill pill-namespace' }, 'SANS NOM'),
       el('span', { class: 'pill pill-assumed' }, 'catalogue')),
@@ -146,7 +154,7 @@ function renderDetail() {
     return;
   }
   if (!native) {
-    dom.detail.append(
+    appendShown(dom.detail,
       el('p', { class: 'detail-empty' },
         state.natives.length === 0
           ? 'Les natives apparaîtront ici dès qu\'elles seront référencées.'
@@ -156,7 +164,7 @@ function renderDetail() {
   }
   const address = native.addresses[GAME_VERSION];
   const results = (native.returns ?? []).filter((type) => type !== 'void');
-  dom.detail.append(
+  appendShown(dom.detail,
     el('div', { class: 'detail-pills' },
       el('span', { class: 'pill pill-namespace' }, native.namespace),
       confidencePill(native.confidence)),
@@ -301,6 +309,9 @@ function renderNotice() {
   if (state.missingAnchor) {
     dom.notice.hidden = false;
     dom.notice.replaceChildren(`Native introuvable : ${state.missingAnchor}`);
+  } else if (state.staleWarning) {
+    dom.notice.hidden = false;
+    dom.notice.replaceChildren(state.staleWarning);
   } else {
     dom.notice.hidden = true;
     dom.notice.replaceChildren();
@@ -436,11 +447,18 @@ async function load() {
     return;
   }
   const { data, errors } = parseNatives(text);
-  if (errors.length > 0) {
-    showLoadError(errors);
+  const natives = displayableNatives(data);
+  if (natives.length === 0) {
+    showLoadError(errors.length > 0 ? errors : ['natives.json ne contient aucune native affichable']);
     return;
   }
-  state.natives = data.natives;
+  if (errors.length > 0) {
+    // Souvent l'ancien code du site gardé en cache face à des données plus récentes : on affiche quand même.
+    state.staleWarning = `${errors.length} point(s) de natives.json non reconnu(s) par cette version de la page. `
+      + 'Recharge-la avec Ctrl+F5 pour prendre la dernière version du site.';
+    renderNotice();
+  }
+  state.natives = natives;
   renderCounters();
   renderDetail();
   buildList();

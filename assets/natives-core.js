@@ -41,6 +41,23 @@ export function byStatus(natives, status) {
   return natives.filter((native) => statusOf(native) === status);
 }
 
+/**
+ * Les natives qu'on peut afficher même si natives.json ne passe pas la vérification : un
+ * navigateur peut garder l'ancien code du site en cache et recevoir des données plus récentes.
+ * Il suffit d'un nom, d'une catégorie et d'une adresse 1.0.2.1 en texte.
+ */
+export function displayableNatives(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.natives)) {
+    return [];
+  }
+  return data.natives.filter((native) =>
+    native !== null
+    && typeof native === 'object'
+    && typeof native.name === 'string' && native.name !== ''
+    && typeof native.namespace === 'string' && native.namespace !== ''
+    && typeof native.addresses?.[GAME_VERSION] === 'string');
+}
+
 export const PARAM_TYPES = ['int', 'int64', 'float', 'bool', 'string', 'hash', 'handle', 'vector3'];
 export const RETURN_TYPES = [...PARAM_TYPES, 'void'];
 
