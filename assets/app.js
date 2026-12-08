@@ -15,6 +15,9 @@ import {
   provisionalName,
   unnamedEntries,
   searchCatalogue,
+  STATUS_LABELS,
+  statusOf,
+  byStatus,
 } from './natives-core.js';
 
 const STYLE_KEY = 'sixm.signature';
@@ -26,6 +29,8 @@ const state = {
   catalogue: null,
   catalogueTotal: 0,
   showUnnamed: false,
+  // L'onglet : 'attested' (testées en jeu) ou 'testing' (tout le reste).
+  status: 'attested',
   query: '',
   selected: null,
   style: readStyle(),
@@ -45,7 +50,14 @@ const dom = {
   notice: document.getElementById('notice'),
   styleButtons: [...document.querySelectorAll('.segmented-button')],
   showUnnamed: document.getElementById('show-unnamed'),
+  unnamedToggle: document.getElementById('unnamed-toggle'),
+  tabs: [...document.querySelectorAll('.status-tab')],
 };
+
+/** Les natives de l'onglet ouvert. */
+const shown = () => byStatus(state.natives, state.status);
+/** Le catalogue (natives sans nom) ne s'affiche que dans l'onglet « En test ». */
+const catalogueShown = () => state.status === 'testing' && state.showUnnamed && state.catalogue !== null;
 
 /** Crée un élément : attributs (class, title, type…) puis enfants (texte ou éléments). */
 function el(tag, attrs = {}, ...children) {
@@ -148,6 +160,9 @@ function renderDetail() {
     el('div', { class: 'detail-pills' },
       el('span', { class: 'pill pill-namespace' }, native.namespace),
       confidencePill(native.confidence)),
+    statusOf(native) === 'testing'
+      ? el('p', { class: 'warn' }, 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
+      : null,
     el('h1', { class: 'detail-name' }, native.name),
     el('p', { class: 'detail-address' }, `${address} · ${GAME_VERSION}`),
     signatureBlock(native),
@@ -215,13 +230,13 @@ function buildList() {
   dom.list.replaceChildren();
   list.groups = [];
   list.rows = new Map();
-  if (state.natives.length === 0) {
+  if (shown().length === 0 && !catalogueShown()) {
     dom.list.append(el('div', { class: 'empty' },
-      el('strong', {}, 'Aucune native référencée pour l\'instant'),
+      el('strong', {}, state.status === 'attested' ? 'Aucune native attestée pour l\'instant' : 'Aucune native en test'),
       'La référence se remplit au fur et à mesure que les natives sont trouvées et vérifiées.'));
     return;
   }
-  for (const group of groupByNamespace(state.natives)) {
+  for (const group of groupByNamespace(shown())) {
     const count = el('span', {}, String(group.natives.length));
     const title = el('h2', { class: 'group-title' }, group.namespace, count);
     const rows = group.natives.map((native) => {
@@ -232,7 +247,7 @@ function buildList() {
     list.groups.push({ title, count, rows });
     dom.list.append(title, ...rows);
   }
-  if (state.showUnnamed && state.catalogue) {
+  if (catalogueShown()) {
     const count = el('span', {}, String(state.catalogue.length));
     const title = el('h2', { class: 'group-title' }, 'SANS NOM', count);
     const rows = state.catalogue.map((entry) => {
@@ -251,8 +266,8 @@ function filterList() {
   if (list.rows.size === 0) {
     return;
   }
-  const visible = new Set(searchNatives(state.natives, state.query).map((n) => n.name));
-  if (state.showUnnamed && state.catalogue) {
+  const visible = new Set(searchNatives(shown(), state.query).map((n) => n.name));
+  if (catalogueShown()) {
     for (const entry of searchCatalogue(state.catalogue, state.query)) visible.add(provisionalName(entry));
   }
   for (const group of list.groups) {
@@ -293,15 +308,30 @@ function renderNotice() {
 }
 
 function renderCounters() {
-  const tested = state.natives.filter((n) => n.confidence === 'tested').length;
-  const parts = [
-    el('strong', {}, String(state.natives.length)), ` native${state.natives.length > 1 ? 's' : ''} · `,
-    el('strong', {}, String(tested)), ` testée${tested > 1 ? 's' : ''} en jeu`,
-  ];
-  if (state.catalogueTotal) {
+  for (const tab of dom.tabs) {
+    const count = byStatus(state.natives, tab.dataset.status).length;
+    tab.querySelector('.tab-count').textContent = String(count);
+    const active = tab.dataset.status === state.status;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-pressed', String(active));
+  }
+  dom.unnamedToggle.hidden = state.status !== 'testing';
+  const parts = state.status === 'attested'
+    ? ['Testées en jeu et vues marcher : sûres']
+    : ['Pas encore vues marcher : à vérifier en jeu'];
+  if (state.status === 'testing' && state.catalogueTotal) {
     parts.push(' · ', el('strong', {}, state.catalogueTotal.toLocaleString('fr-FR')), ' au catalogue');
   }
   dom.counters.replaceChildren(...parts);
+}
+
+function setStatus(status) {
+  if (status === state.status) return;
+  state.status = status;
+  renderCounters();
+  buildList();
+  filterList();
+  markSelected();
 }
 
 function renderStyleButtons() {
@@ -332,11 +362,14 @@ async function applyAnchor() {
     return;
   }
   if (/^_(0x|A)/.test(anchor) && !state.showUnnamed) {
+    setStatus('testing');
     dom.showUnnamed.checked = true;
     await setShowUnnamed(true);
   }
   const native = findByAnchor(state.natives, anchor) ?? findEntry(anchor);
   if (native) {
+    // Un lien vers une native de l'autre onglet ouvre cet onglet.
+    setStatus(isEntry(native) ? 'testing' : statusOf(native));
     select(native, false);
   } else {
     state.selected = null;
@@ -450,6 +483,10 @@ for (const button of dom.styleButtons) {
 }
 
 dom.showUnnamed.addEventListener('change', () => setShowUnnamed(dom.showUnnamed.checked));
+
+for (const tab of dom.tabs) {
+  tab.addEventListener('click', () => setStatus(tab.dataset.status === 'testing' ? 'testing' : 'attested'));
+}
 
 window.addEventListener('hashchange', applyAnchor);
 

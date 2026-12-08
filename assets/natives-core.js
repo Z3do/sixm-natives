@@ -17,6 +17,23 @@ export const NAME_SOURCE_LABELS = {
   openrage: 'nom d’OpenRAGE',
 };
 
+// Les deux onglets du site : « Attestées » ne garde que les natives appelées
+// par nous en jeu et vues marcher ; tout le reste est « En test ».
+export const STATUS_LABELS = {
+  attested: 'Attestées',
+  testing: 'En test',
+};
+
+/** L'onglet d'une native : 'attested' si elle est testée en jeu, sinon 'testing'. */
+export function statusOf(native) {
+  return native.confidence === 'tested' ? 'attested' : 'testing';
+}
+
+/** Les natives d'un onglet, dans leur ordre. */
+export function byStatus(natives, status) {
+  return natives.filter((native) => statusOf(native) === status);
+}
+
 export const PARAM_TYPES = ['int', 'int64', 'float', 'bool', 'string', 'hash', 'handle', 'vector3'];
 export const RETURN_TYPES = [...PARAM_TYPES, 'void'];
 

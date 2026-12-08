@@ -28,8 +28,12 @@
   </header>
 
   <div class="subbar">
+    <div class="segmented status-tabs" role="group" aria-label="Natives attestées ou en test">
+      <button type="button" data-status="attested" class="status-tab" title="Testées en jeu et vues marcher : sûres">Attestées <span class="tab-count" id="count-attested"></span></button>
+      <button type="button" data-status="testing" class="status-tab" title="Pas encore vues marcher en jeu : à vérifier avant de s'en servir">En test <span class="tab-count" id="count-testing"></span></button>
+    </div>
     <p id="counters" class="counters">Chargement…</p>
-    <label class="toggle" title="Toutes les natives repérées dans le jeu, y compris celles qui n'ont pas encore de nom">
+    <label id="unnamed-toggle" class="toggle" title="Toutes les natives repérées dans le jeu, y compris celles qui n'ont pas encore de nom">
       <input id="show-unnamed" type="checkbox"> natives sans nom
     </label>
     <div class="segmented" role="group" aria-label="Forme de la signature">
@@ -55,6 +59,8 @@
         <p>Les données sont dans <a href="natives.json">natives.json</a>, à côté de cette page : un outil peut le lire directement et faire correspondre chaque nom à son adresse.</p>
       </div>
       <div>
+        <h3>Attestées ou en test</h3>
+        <p><strong>Attestées</strong> : natives appelées par nous en jeu et vues marcher. Ce sont les seules à utiliser sans vérifier. <strong>En test</strong> : toutes les autres (vues quand le jeu les appelle, lues dans le code, ou nom supposé) ; à essayer en jeu avant de s'en servir.</p>
         <h3>Niveaux de confiance</h3>
         <ul class="levels">
           <li><span class="pill pill-tested">testée en jeu</span> appelée par nous en jeu, et vue marcher.</li>

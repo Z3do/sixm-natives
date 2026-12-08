@@ -380,9 +380,9 @@
       ],
       "description": "Augmente la puissance d'un véhicule.",
       "lua_example": "VEHICLE.SET_VEHICLE_CHEAT_POWER_INCREASE(vehicle, 2.0)",
-      "confidence": "tested",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2. Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 2.0) puis 1.0 : le joueur sent la différence.",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2. Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 2.0) puis 1.0 : le joueur sent la différence. Contredit : l'essai de ScriptHook VI (github.com/modpapi/scripthook-vi, docs/TRAINER.md) n'a vu aucun changement avec cette native, et MODIFY_VEHICLE_TOP_SPEED a marché à sa place. Repassée en test le 08/12/2026 en attendant une mesure de vitesse en jeu.",
       "date": "2026-12-08",
       "ident": "0xad41e5e73182066b"
     },
