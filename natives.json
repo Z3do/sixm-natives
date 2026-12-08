@@ -6,5 +6,196 @@
     "blake3_prefix": "b99f876b74d4a77f",
     "image_base": "0x140000000"
   },
-  "natives": []
+  "natives": [
+    {
+      "name": "GET_CLOCK_HOURS",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0e10"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F7 0D D3 37 66 6E 4E 3D",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend l'heure de l'horloge du jeu (0 à 23).",
+      "lua_example": "local h = CLOCK.GET_CLOCK_HOURS()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 16 quand l'horloge vaut 16:24:13 (selon GET_CLOCK_POSIX_TIME), puis 7 à 07:52 et 8 à 08:09 le lendemain. Voisine des cinq autres lectures de l'horloge (0x143cd0d70 à 0x143cd0f50). Rend un entier 32 bits étendu à 64 bits (cdqe).",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_MINUTES",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0e60"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 CE DD E9 B1 40 24 DC 47",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend les minutes de l'horloge du jeu (0 à 59).",
+      "lua_example": "local m = CLOCK.GET_CLOCK_MINUTES()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 à 16:24:13, 52 à 07:52 et 9 à 08:09.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_SECONDS",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0f00"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 41 E5 EF 49 7F 0F 4A 9D",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend les secondes de l'horloge du jeu (0 à 59).",
+      "lua_example": "local s = CLOCK.GET_CLOCK_SECONDS()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 13 à 16:24:13 ; la valeur avance avec l'horloge.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_DAY_OF_MONTH",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0d70"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 69 28 D0 20 5A 7F BB 3A",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend le jour du mois de l'horloge du jeu (1 à 31).",
+      "lua_example": "local d = CLOCK.GET_CLOCK_DAY_OF_MONTH()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 22 le 22/07/2019 de l'horloge, puis 23 après le passage de la nuit. Toujours appelée avec GET_CLOCK_MONTH et GET_CLOCK_YEAR (même nombre d'appels).",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_MONTH",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0eb0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 03 17 BB D2 53 4E 15 86",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend le mois de l'horloge du jeu, compté à partir de 0 (0 = janvier, 6 = juillet).",
+      "lua_example": "local mo = CLOCK.GET_CLOCK_MONTH()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 6 alors que l'horloge est en juillet 2019 (horodatage 1563812653 = 22/07/2019), donc mois compté à partir de 0, comme dans GTA V.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_YEAR",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0f50"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 5D 23 C9 1E 45 B7 B5 73",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend l'année de l'horloge du jeu.",
+      "lua_example": "local y = CLOCK.GET_CLOCK_YEAR()",
+      "confidence": "observed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 2019, l'année de l'horodatage de l'horloge (22/07/2019).",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_CLOCK_POSIX_TIME",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd3220"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 17 74 02 87 4D C9 1B ED",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend l'horloge du jeu sous forme d'horodatage POSIX (secondes depuis le 01/01/1970, UTC).",
+      "lua_example": "local t = CLOCK.GET_CLOCK_POSIX_TIME()",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 1563812653 (22/07/2019 16:24:13) au chargement, cohérent avec les six lectures de l'horloge, puis 1563869374 (23/07/2019 08:09:34) en fin de partie. Nom choisi ici.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_HOURS_FROM_POSIX_TIME",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd21b0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 30 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F6 08 BC 58 B1 52 34 BF",
+      "params": [
+        {
+          "name": "posixTime",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend l'heure (0 à 23) d'un horodatage POSIX.",
+      "lua_example": "local h = CLOCK.GET_HOURS_FROM_POSIX_TIME(CLOCK.GET_CLOCK_POSIX_TIME())",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : 43 appels ; rend 16 pour 1563812653 (16:24:13) et 7 pour 1563865248 (07:00:48). Nom choisi ici.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_MINUTES_FROM_POSIX_TIME",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd2540"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 30 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 EC 92 D3 DD 8B 05 AE 07",
+      "params": [
+        {
+          "name": "posixTime",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend les minutes (0 à 59) d'un horodatage POSIX.",
+      "lua_example": "local m = CLOCK.GET_MINUTES_FROM_POSIX_TIME(CLOCK.GET_CLOCK_POSIX_TIME())",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 pour 16:24:13 et 0 pour 07:00:48. Nom choisi ici.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "PLAYER_PED_ID",
+      "namespace": "PLAYER",
+      "addresses": {
+        "1.0.2.1": "0x144504480"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 77 8A 9D F6 1F F1 71 64",
+      "params": [],
+      "returns": [
+        "handle"
+      ],
+      "description": "Rend le handle du personnage du joueur.",
+      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant.",
+      "date": "2026-12-08"
+    }
+  ]
 }

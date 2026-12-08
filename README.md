@@ -44,7 +44,7 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 | `returns` | Types rendus, dans l'ordre ; `["void"]` si rien. |
 | `description` | Ce que fait la native. |
 | `lua_example` | Un appel d'exemple. |
-| `confidence` | `tested` (vue marcher en jeu), `read` (lue dans le code), `assumed` (supposée). |
+| `confidence` | `tested` (appelée par nous en jeu et vue marcher), `observed` (vue à l'œuvre quand le jeu l'appelle lui-même), `read` (lue dans le code), `assumed` (supposée). |
 | `name_source` | `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici). |
 | `evidence` | Ce qui établit le comportement. |
 | `date` | Dernière mise à jour de l'entrée, `AAAA-MM-JJ`. |

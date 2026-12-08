@@ -6,6 +6,7 @@ export const GAME_VERSION = '1.0.2.1';
 
 export const CONFIDENCE_LABELS = {
   tested: 'testée en jeu',
+  observed: 'observée en jeu',
   read: 'lue dans le code',
   assumed: 'supposée',
 };
