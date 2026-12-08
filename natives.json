@@ -1831,15 +1831,40 @@
         "1.0.2.1": "0x143c135b0"
       },
       "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 64 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 40 48 8D 4C 24 30 C5 F8 10 48 10 83 78 28 00 C5 FA 10 40 38 44 8B 40 30 C5 FA 10 50 20 41 0F 95 C1 45 85 C0 C5 F8 29 0A C5 F8 10 08 C5 F8 29 09 C5 FA 11 44 24 28 0F 95 44 24 20 E8 ?? ?? ?? ?? ?? ?? F9 48 83 C4 58 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 A9 1C E7 F6 C3 0F DF A3",
-      "params": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "position",
+          "type": "vector3"
+        },
+        {
+          "name": "p2",
+          "type": "float"
+        },
+        {
+          "name": "p3",
+          "type": "bool"
+        },
+        {
+          "name": "p4",
+          "type": "bool"
+        },
+        {
+          "name": "p5",
+          "type": "float"
+        }
+      ],
       "returns": [
         "void"
       ],
-      "description": "probable : (entité, vecteur, bool x4)",
-      "lua_example": "",
-      "confidence": "assumed",
+      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 conviennent pour déplacer le joueur.",
+      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), 0.0, false, false, 0.0)",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité, vecteur, bool x4) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après le saut de 7 km, le jeu s'est figé sous RVI quelques secondes plus tard, cause non établie.",
       "date": "2026-12-08",
       "ident": "0xa3df0fc3f6e71ca9"
     },
