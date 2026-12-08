@@ -3,7 +3,8 @@
 Référence communautaire des **natives de GTA VI** : les fonctions internes que les scripts du jeu appellent (faire apparaître un véhicule, régler l'heure, téléporter le joueur…), sur le modèle de la [référence des natives de FiveM](https://docs.fivem.net/natives/).
 
 - **Le site** : la page GitHub Pages de ce dépôt (`index.html`), qui affiche `natives.json`.
-- **Les données** : [`natives.json`](natives.json), à lire directement depuis un outil.
+- **Les données** : [`natives.json`](natives.json), à lire directement depuis un outil : les natives nommées et documentées.
+- **Le catalogue** : [`catalogue.json`](catalogue.json), toutes les natives repérées dans le jeu (environ 6 800), nommées ou non, avec leur identifiant, leur adresse, leurs nombres de cases d'argument et de retour, et combien de fois les scripts du jeu les appellent. Sur le site : case « natives sans nom ».
 
 Version couverte : **1.0.2.1** de `game_scarlett_master.exe` (Xbox Series).
 
@@ -48,6 +49,23 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 | `name_source` | `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici). |
 | `evidence` | Ce qui établit le comportement. |
 | `date` | Dernière mise à jour de l'entrée, `AAAA-MM-JJ`. |
+| `ident` | Identifiant de 64 bits que la native contient (elle l'écrit dans `args[0]` quand on l'appelle avec `argc` négatif). Facultatif. C'est aussi la clé qu'utilisent des outils comme ViceHook. |
+
+## Le format de `catalogue.json`
+
+Une entrée par native repérée :
+
+```json
+{ "ident": "0x35ac71f2b30d834b", "address": "0x144467430", "args": 1, "rets": 2, "calls": 123713, "scripts": 605, "name": null }
+```
+
+| Champ | Contenu |
+|---|---|
+| `ident` | Identifiant de 64 bits, ou `null` pour les quelques natives d'une autre forme. |
+| `address` | Adresse dans la version 1.0.2.1. |
+| `args`, `rets` | Cases d'argument et de retour (une case = 8 octets ; un handle ou une position en prennent deux), lues dans les scripts du jeu ; `null` si aucun script ne l'appelle. |
+| `calls`, `scripts` | Nombre d'appels dans les scripts du jeu, et nombre de scripts qui l'appellent. |
+| `name` | Le nom s'il est connu (il est alors aussi dans `natives.json`), sinon `null`. Le site affiche alors un nom provisoire : `_0x` suivi de l'identifiant. |
 
 Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), `vector3`, et `void` pour un retour.
 

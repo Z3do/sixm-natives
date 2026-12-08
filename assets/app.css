@@ -23,6 +23,8 @@
 }
 
 * { box-sizing: border-box; }
+/* Un élément masqué reste masqué, même si sa classe lui donne un display. */
+[hidden] { display: none !important; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 16px); }
 
@@ -120,6 +122,13 @@ code, kbd { font-family: var(--mono); }
 }
 .counters { margin: 0; color: var(--text-2); font-size: 12.5px; }
 .counters strong { color: var(--text); font-weight: 600; }
+
+.toggle {
+  display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
+  color: var(--text-2); font-size: 12.5px; cursor: pointer; user-select: none;
+}
+.toggle input { accent-color: var(--pink-deep); width: 15px; height: 15px; margin: 0; cursor: pointer; }
+.toggle:hover { color: var(--text); }
 
 .segmented {
   display: inline-flex; padding: 3px; gap: 2px;
@@ -228,6 +237,8 @@ code, kbd { font-family: var(--mono); }
 .row-dot.observed { background: rgba(229, 139, 196, 0.55); }
 .row-dot.read { border: 1px solid var(--pink); }
 .row-dot.assumed { border: 1px solid var(--text-3); }
+.row-dot.unnamed { border: 1px dashed var(--text-3); }
+.row-unnamed { color: var(--text-2); font-weight: 400; }
 
 .row.is-selected { background: var(--gradient); color: var(--bg); border-left-color: transparent; }
 .row.is-selected .row-params { color: rgba(16, 16, 21, 0.7); }

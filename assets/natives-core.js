@@ -23,6 +23,7 @@ const NAME_PATTERN = /^[A-Z0-9_]+$/;
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]+$/;
 const BYTE_SIGNATURE_PATTERN = /^(?:[0-9A-F]{2}|\?\?)(?: (?:[0-9A-F]{2}|\?\?))*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const IDENT_PATTERN = /^0x[0-9a-fA-F]{16}$/;
 const TEXT_FIELDS = ['description', 'lua_example', 'evidence'];
 
 /** Vrai si value est une clé propre de labels (pas une clé héritée comme « constructor »). */
@@ -132,6 +133,9 @@ function validateOne(native, label) {
   if (typeof native.date !== 'string' || !DATE_PATTERN.test(native.date)) {
     errors.push(`${label} : date doit être au format AAAA-MM-JJ`);
   }
+  if (native.ident !== undefined && (typeof native.ident !== 'string' || !IDENT_PATTERN.test(native.ident))) {
+    errors.push(`${label} : ident doit être l'identifiant de 64 bits en hexadécimal (0x suivi de 16 chiffres)`);
+  }
   return errors;
 }
 
@@ -223,4 +227,82 @@ export function formatSignature(native, style) {
 /** La native désignée par une ancre d'URL (son nom, sans #), ou null. */
 export function findByAnchor(natives, anchor) {
   return natives.find((native) => native.name === anchor) ?? null;
+}
+
+// --- Le catalogue : toutes les natives repérées, nommées ou non (catalogue.json). ---
+
+const isCount = (v) => Number.isInteger(v) && v >= 0;
+
+/** Vérifie catalogue.json ; rend la liste des problèmes, en français. */
+export function validateCatalogue(data) {
+  if (data === null || typeof data !== 'object') {
+    return ['catalogue.json : le fichier doit contenir un objet'];
+  }
+  const errors = [];
+  if (data.format !== 1) {
+    errors.push(`catalogue : format 1 attendu, trouvé ${JSON.stringify(data.format)}`);
+  }
+  if (!Array.isArray(data.natives)) {
+    return [...errors, 'catalogue : natives doit être une liste'];
+  }
+  const seen = new Set();
+  data.natives.forEach((entry, index) => {
+    const label = `catalogue[${index}]`;
+    if (!entry || typeof entry !== 'object') {
+      errors.push(`${label} : une entrée doit être un objet`);
+      return;
+    }
+    if (entry.ident !== null && (typeof entry.ident !== 'string' || !IDENT_PATTERN.test(entry.ident))) {
+      errors.push(`${label} : ident doit être null ou 0x suivi de 16 chiffres hexadécimaux`);
+    }
+    if (typeof entry.address !== 'string' || !ADDRESS_PATTERN.test(entry.address)) {
+      errors.push(`${label} : address doit être une adresse hexadécimale commençant par 0x`);
+    } else if (seen.has(entry.address.toLowerCase())) {
+      errors.push(`${label} : adresse ${entry.address} en double`);
+    } else {
+      seen.add(entry.address.toLowerCase());
+    }
+    for (const field of ['args', 'rets']) {
+      if (entry[field] !== null && !isCount(entry[field])) {
+        errors.push(`${label} : ${field} doit être null ou un entier positif`);
+      }
+    }
+    for (const field of ['calls', 'scripts']) {
+      if (!isCount(entry[field])) {
+        errors.push(`${label} : ${field} doit être un entier positif`);
+      }
+    }
+    if (entry.name !== null && (typeof entry.name !== 'string' || !NAME_PATTERN.test(entry.name))) {
+      errors.push(`${label} : name doit être null ou suivre ^[A-Z0-9_]+$`);
+    }
+  });
+  return errors;
+}
+
+/** Le nom d'une entrée du catalogue : le vrai, sinon _0x + identifiant, sinon _A + adresse. */
+export function provisionalName(entry) {
+  if (entry.name) return entry.name;
+  if (entry.ident) return `_0x${entry.ident.slice(2).toUpperCase()}`;
+  return `_A${entry.address.slice(2).toUpperCase()}`;
+}
+
+/** Les entrées du catalogue qui ne sont pas (encore) dans natives.json, les plus appelées d'abord. */
+export function unnamedEntries(catalogue, natives) {
+  const named = new Set(natives.map((n) => (n.addresses?.[GAME_VERSION] ?? '').toLowerCase()));
+  return catalogue.natives
+    .filter((entry) => !named.has(entry.address.toLowerCase()))
+    .slice()
+    .sort((a, b) => b.calls - a.calls || (a.address < b.address ? -1 : 1));
+}
+
+/** Filtre le catalogue par nom (provisoire ou non), identifiant ou adresse, sans tenir compte de la casse. */
+export function searchCatalogue(entries, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return entries.slice();
+  const bare = withoutHexPrefix(q);
+  return entries.filter((entry) => {
+    if (provisionalName(entry).toLowerCase().includes(q)) return true;
+    if (entry.ident && bare && withoutHexPrefix(entry.ident.toLowerCase()).includes(bare)) return true;
+    return Boolean(bare) && withoutHexPrefix(entry.address.toLowerCase()).includes(bare);
+  });
 }

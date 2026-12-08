@@ -23,7 +23,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 16 quand l'horloge vaut 16:24:13 (selon GET_CLOCK_POSIX_TIME), puis 7 à 07:52 et 8 à 08:09 le lendemain. Voisine des cinq autres lectures de l'horloge (0x143cd0d70 à 0x143cd0f50). Rend un entier 32 bits étendu à 64 bits (cdqe). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 12 puis 8.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x3d4e6e6637d30df7"
     },
     {
       "name": "GET_CLOCK_MINUTES",
@@ -41,7 +42,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 à 16:24:13, 52 à 07:52 et 9 à 08:09. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 puis 11.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x47dc2440b1e9ddce"
     },
     {
       "name": "GET_CLOCK_SECONDS",
@@ -59,7 +61,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 13 à 16:24:13 ; la valeur avance avec l'horloge. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 puis 18.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x9d4a0f7f49efe541"
     },
     {
       "name": "GET_CLOCK_DAY_OF_MONTH",
@@ -77,7 +80,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 22 le 22/07/2019 de l'horloge, puis 23 après le passage de la nuit. Toujours appelée avec GET_CLOCK_MONTH et GET_CLOCK_YEAR (même nombre d'appels). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 1 puis 23.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x3abb7f5a20d02869"
     },
     {
       "name": "GET_CLOCK_MONTH",
@@ -95,7 +99,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 6 alors que l'horloge est en juillet 2019 (horodatage 1563812653 = 22/07/2019), donc mois compté à partir de 0, comme dans GTA V. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 (janvier) puis 6 (juillet).",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x86154e53d2bb1703"
     },
     {
       "name": "GET_CLOCK_YEAR",
@@ -113,7 +118,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 2019, l'année de l'horodatage de l'horloge (22/07/2019). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 1970 puis 2019.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x73b5b7451ec9235d"
     },
     {
       "name": "GET_CLOCK_POSIX_TIME",
@@ -131,7 +137,8 @@
       "confidence": "tested",
       "name_source": "own",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 1563812653 (22/07/2019 16:24:13) au chargement, cohérent avec les six lectures de l'horloge, puis 1563869374 (23/07/2019 08:09:34) en fin de partie. Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 43200 puis 1563869478.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0xed1bc94d87027417"
     },
     {
       "name": "GET_HOURS_FROM_POSIX_TIME",
@@ -154,7 +161,8 @@
       "confidence": "tested",
       "name_source": "own",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : 43 appels ; rend 16 pour 1563812653 (16:24:13) et 7 pour 1563865248 (07:00:48). Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 12 pour 43200 et 8 pour 1563869478.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0xbf3452b158bc08f6"
     },
     {
       "name": "GET_MINUTES_FROM_POSIX_TIME",
@@ -177,7 +185,8 @@
       "confidence": "tested",
       "name_source": "own",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 pour 16:24:13 et 0 pour 07:00:48. Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 pour 43200 et 11 pour 1563869478.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x07ae058bddd392ec"
     },
     {
       "name": "PLAYER_PED_ID",
@@ -195,7 +204,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_GAMEPLAY_CAM_COORD) et qui avance quand il marche.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x6471f11ff69d8a77"
     },
     {
       "name": "GET_ENTITY_COORDS",
@@ -222,7 +232,8 @@
       "confidence": "tested",
       "name_source": "gta5",
       "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : avec PLAYER_PED_ID() et false, rend (-2304.97, -5896.20, 2.48), à 2,33 m à l'horizontale et 0,80 m sous la caméra (GET_GAMEPLAY_CAM_COORD, même instant) ; avec un handle nul, rend (0, 0, 0). Le jeu l'appelle 25 636 fois en quelques minutes avec le handle du joueur et un booléen, comme GET_ENTITY_COORDS(entity, alive) de GTA V. Signature allongée à 128 octets : une native jumelle a le même début.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x6c660bb25792a0f9"
     },
     {
       "name": "GET_GAMEPLAY_CAM_COORD",
@@ -240,7 +251,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : rend un point qui suit le joueur, 2,33 m derrière lui à l'horizontale et 0,80 m plus haut (comparé à GET_ENTITY_COORDS du joueur au même instant), la place d'une caméra à la 3e personne. Sans argument, comme GET_GAMEPLAY_CAM_COORD de GTA V. « Supposée » : le rôle de caméra est déduit de l'écart, pas encore vérifié en tournant la caméra.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x13d4be90acad1fda"
     },
     {
       "name": "IS_MODEL_A_VEHICLE",
@@ -263,7 +275,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0xd21824f5cab09d98"
     },
     {
       "name": "IS_MODEL_A_PED",
@@ -286,7 +299,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Kerosene s'en sert pour trier sa liste de personnages ; 0x6B13B6B43F959856 est la clé du modèle du protagoniste d'après Kerosene.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x292e82253c0f6216"
     },
     {
       "name": "SET_PED_INTO_VEHICLE",
@@ -317,7 +331,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un handle en cases 2-3 (lu d'un bloc), un entier en case 4.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x61e3f9c208a4f29d"
     },
     {
       "name": "SET_VEHICLE_FIXED",
@@ -340,7 +355,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x562e51a9867eed7d"
     },
     {
       "name": "SET_VEHICLE_CHEAT_POWER_INCREASE",
@@ -367,7 +383,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0xad41e5e73182066b"
     },
     {
       "name": "MODIFY_VEHICLE_TOP_SPEED",
@@ -394,7 +411,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x8b353295ca526c73"
     },
     {
       "name": "GET_ENTITY_SPEED",
@@ -417,7 +435,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant écrit en retour (0 si l'entité n'existe pas). Kerosene l'utilise pour son compteur de vitesse.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x5acc207e04945aef"
     },
     {
       "name": "SET_TIME_SCALE",
@@ -440,7 +459,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un flottant en case 0.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0xaf7ab7a9697d509f"
     },
     {
       "name": "CLEAR_AREA",
@@ -471,7 +491,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une position en cases 0-1 (lue d'un bloc), un flottant en case 2, une case de 64 bits en case 3. Le jeu l'a appelée au passage de la nuit avec une position proche du joueur.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x15882a4ec477d569"
     },
     {
       "name": "CREATE_CAMERA",
@@ -494,7 +515,8 @@
       "confidence": "assumed",
       "name_source": "gta5",
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un entier de 32 bits en case 0 (le type de caméra), une case écrite en retour.",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "ident": "0x15b993b9a8320786"
     }
   ]
 }

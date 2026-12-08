@@ -11,6 +11,10 @@ import {
   signatureParts,
   formatSignature,
   findByAnchor,
+  validateCatalogue,
+  provisionalName,
+  unnamedEntries,
+  searchCatalogue,
 } from './natives-core.js';
 
 const STYLE_KEY = 'sixm.signature';
@@ -18,11 +22,20 @@ const ABOUT_ANCHOR = 'a-propos';
 
 const state = {
   natives: [],
+  // Le catalogue (natives sans nom), chargé seulement quand on coche la case.
+  catalogue: null,
+  catalogueTotal: 0,
+  showUnnamed: false,
   query: '',
   selected: null,
   style: readStyle(),
   missingAnchor: null,
 };
+
+/** Une entrée du catalogue (et non une native de la référence) ? */
+const isEntry = (item) => item !== null && !('namespace' in item);
+/** La clé d'une ligne : le nom, provisoire pour une entrée du catalogue. */
+const keyOf = (item) => (isEntry(item) ? provisionalName(item) : item.name);
 
 const dom = {
   search: document.getElementById('search'),
@@ -31,6 +44,7 @@ const dom = {
   list: document.getElementById('list'),
   notice: document.getElementById('notice'),
   styleButtons: [...document.querySelectorAll('.segmented-button')],
+  showUnnamed: document.getElementById('show-unnamed'),
 };
 
 /** Crée un élément : attributs (class, title, type…) puis enfants (texte ou éléments). */
@@ -92,9 +106,33 @@ function signatureBlock(native) {
   return code;
 }
 
+function renderEntryDetail(entry) {
+  const slots = (n) => (n === null ? 'inconnu (jamais appelée par les scripts)' : String(n));
+  dom.detail.append(
+    el('div', { class: 'detail-pills' },
+      el('span', { class: 'pill pill-namespace' }, 'SANS NOM'),
+      el('span', { class: 'pill pill-assumed' }, 'catalogue')),
+    el('h1', { class: 'detail-name' }, provisionalName(entry)),
+    el('p', { class: 'detail-address' }, `${entry.address} · ${GAME_VERSION}`),
+    el('p', { class: 'muted' },
+      'Cette native n\'a pas encore de nom. Les nombres de cases viennent des scripts du jeu ; une case vaut 8 octets, un handle ou une position en prennent deux.'),
+    el('dl', { class: 'meta' },
+      el('dt', {}, 'Identifiant'), el('dd', {}, entry.ident ?? 'aucun (autre forme de native)'),
+      el('dt', {}, 'Adresse'), el('dd', {}, entry.address),
+      el('dt', {}, 'Cases d\'argument'), el('dd', {}, slots(entry.args)),
+      el('dt', {}, 'Cases de retour'), el('dd', {}, slots(entry.rets)),
+      el('dt', {}, 'Appels'), el('dd', {}, entry.calls.toLocaleString('fr-FR')),
+      el('dt', {}, 'Scripts'), el('dd', {}, entry.scripts.toLocaleString('fr-FR'))),
+  );
+}
+
 function renderDetail() {
   const native = state.selected;
   dom.detail.replaceChildren();
+  if (isEntry(native)) {
+    renderEntryDetail(native);
+    return;
+  }
   if (!native) {
     dom.detail.append(
       el('p', { class: 'detail-empty' },
@@ -132,6 +170,7 @@ function renderDetail() {
     el('p', { class: 'bytes' }, native.byte_signature),
     el('dl', { class: 'meta' },
       el('dt', {}, 'Nom'), el('dd', {}, NAME_SOURCE_LABELS[native.name_source] ?? native.name_source),
+      native.ident ? el('dt', {}, 'Identifiant') : null, native.ident ? el('dd', {}, native.ident) : null,
       el('dt', {}, 'Date'), el('dd', {}, native.date)),
   );
 }
@@ -147,6 +186,20 @@ function rowFor(native) {
   el('span', { class: `row-dot ${native.confidence}` }),
   el('span', { class: 'row-name' }, native.name),
   el('span', { class: 'row-params' }, `(${params})`));
+}
+
+function rowForEntry(entry) {
+  const slots = entry.args === null ? '?' : `${entry.args} case${entry.args > 1 ? 's' : ''}`;
+  const rets = entry.rets === null ? '?' : String(entry.rets);
+  return el('button', {
+    type: 'button',
+    class: 'row row-unnamed',
+    title: 'Native sans nom (catalogue)',
+    dataset: { name: provisionalName(entry) },
+  },
+  el('span', { class: 'row-dot unnamed' }),
+  el('span', { class: 'row-name' }, provisionalName(entry)),
+  el('span', { class: 'row-params' }, `(${slots}) → ${rets} · ${entry.calls.toLocaleString('fr-FR')} appels`));
 }
 
 // La liste est construite une seule fois par chargement : la recherche masque
@@ -175,6 +228,17 @@ function buildList() {
     list.groups.push({ title, count, rows });
     dom.list.append(title, ...rows);
   }
+  if (state.showUnnamed && state.catalogue) {
+    const count = el('span', {}, String(state.catalogue.length));
+    const title = el('h2', { class: 'group-title' }, 'SANS NOM', count);
+    const rows = state.catalogue.map((entry) => {
+      const row = rowForEntry(entry);
+      list.rows.set(provisionalName(entry), row);
+      return row;
+    });
+    list.groups.push({ title, count, rows });
+    dom.list.append(title, ...rows);
+  }
   list.noMatch = el('div', { class: 'empty', hidden: true });
   dom.list.append(list.noMatch);
 }
@@ -184,6 +248,9 @@ function filterList() {
     return;
   }
   const visible = new Set(searchNatives(state.natives, state.query).map((n) => n.name));
+  if (state.showUnnamed && state.catalogue) {
+    for (const entry of searchCatalogue(state.catalogue, state.query)) visible.add(provisionalName(entry));
+  }
   for (const group of list.groups) {
     let shown = 0;
     for (const row of group.rows) {
@@ -204,7 +271,7 @@ function markSelected() {
     row.classList.remove('is-selected');
     row.removeAttribute('aria-current');
   }
-  const row = state.selected ? list.rows.get(state.selected.name) : null;
+  const row = state.selected ? list.rows.get(keyOf(state.selected)) : null;
   if (row) {
     row.classList.add('is-selected');
     row.setAttribute('aria-current', 'true');
@@ -223,10 +290,14 @@ function renderNotice() {
 
 function renderCounters() {
   const tested = state.natives.filter((n) => n.confidence === 'tested').length;
-  dom.counters.replaceChildren(
+  const parts = [
     el('strong', {}, String(state.natives.length)), ` native${state.natives.length > 1 ? 's' : ''} · `,
     el('strong', {}, String(tested)), ` testée${tested > 1 ? 's' : ''} en jeu`,
-  );
+  ];
+  if (state.catalogueTotal) {
+    parts.push(' · ', el('strong', {}, state.catalogueTotal.toLocaleString('fr-FR')), ' au catalogue');
+  }
+  dom.counters.replaceChildren(...parts);
 }
 
 function renderStyleButtons() {
@@ -241,7 +312,7 @@ function select(native, updateHash) {
   state.selected = native;
   state.missingAnchor = null;
   if (updateHash) {
-    history.replaceState(null, '', `#${encodeURIComponent(native.name)}`);
+    history.replaceState(null, '', `#${encodeURIComponent(keyOf(native))}`);
   }
   renderNotice();
   renderDetail();
@@ -251,12 +322,16 @@ function select(native, updateHash) {
   }
 }
 
-function applyAnchor() {
+async function applyAnchor() {
   const anchor = currentAnchor();
   if (!anchor || anchor === ABOUT_ANCHOR) {
     return;
   }
-  const native = findByAnchor(state.natives, anchor);
+  if (/^_(0x|A)/.test(anchor) && !state.showUnnamed) {
+    dom.showUnnamed.checked = true;
+    await setShowUnnamed(true);
+  }
+  const native = findByAnchor(state.natives, anchor) ?? findEntry(anchor);
   if (native) {
     select(native, false);
   } else {
@@ -266,6 +341,41 @@ function applyAnchor() {
     renderDetail();
     markSelected();
   }
+}
+
+function findEntry(key) {
+  return state.catalogue?.find((entry) => provisionalName(entry) === key) ?? null;
+}
+
+async function loadCatalogue() {
+  const response = await fetch('catalogue.json', { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`réponse ${response.status}`);
+  const data = JSON.parse(await response.text());
+  const errors = validateCatalogue(data);
+  if (errors.length > 0) throw new Error(errors.slice(0, 3).join(' ; '));
+  state.catalogueTotal = data.natives.length;
+  state.catalogue = unnamedEntries(data, state.natives);
+}
+
+async function setShowUnnamed(show) {
+  state.showUnnamed = show;
+  if (show && !state.catalogue) {
+    dom.showUnnamed.disabled = true;
+    try {
+      await loadCatalogue();
+    } catch (error) {
+      state.showUnnamed = false;
+      dom.showUnnamed.checked = false;
+      dom.notice.hidden = false;
+      dom.notice.replaceChildren(`Impossible de lire catalogue.json : ${error.message}`);
+    } finally {
+      dom.showUnnamed.disabled = false;
+    }
+  }
+  renderCounters();
+  buildList();
+  filterList();
+  markSelected();
 }
 
 function showLoadError(errors) {
@@ -308,7 +418,7 @@ dom.search.addEventListener('input', () => {
 
 dom.list.addEventListener('click', (event) => {
   const row = event.target.closest('.row');
-  const native = row ? findByAnchor(state.natives, row.dataset.name) : null;
+  const native = row ? (findByAnchor(state.natives, row.dataset.name) ?? findEntry(row.dataset.name)) : null;
   if (native) {
     select(native, true);
   }
@@ -334,6 +444,8 @@ for (const button of dom.styleButtons) {
     renderDetail();
   });
 }
+
+dom.showUnnamed.addEventListener('change', () => setShowUnnamed(dom.showUnnamed.checked));
 
 window.addEventListener('hashchange', applyAnchor);
 
