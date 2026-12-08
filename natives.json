@@ -267,9 +267,9 @@
       ],
       "description": "Rend la position de la caméra de jeu (celle qui suit le joueur).",
       "lua_example": "local cam = CAM.GET_GAMEPLAY_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
-      "confidence": "assumed",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom donné par scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu (clé CommandGetGameplayCamCoord), et par le coéquipier de SixM (divergences.txt, 08/12/2026). Même enveloppe que GET_FINAL_RENDERED_CAM_COORD (aucun argument, un vecteur rendu). Les scripts du jeu l'appellent 31 fois dans 20 scripts, sans argument, et attendent 2 cases (un vecteur). Pas encore appelée par nous. Nom prouvé par hachage (08/12/2026) : l'identifiant 0xf467a691a6acdfdf vaut NOT(rotl64(h, 32)), où h = 0x595320200b98596e est le hachage de CAMERA.GET_GAMEPLAY_CAM_COORD dans la NativeDB RDR2 (alloc8or), et joaat(« GET_GAMEPLAY_CAM_COORD ») = 0x9388cf79, le hachage des versions PS3/360.",
+      "evidence": "Nom donné par scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu (clé CommandGetGameplayCamCoord), et par le coéquipier de SixM (divergences.txt, 08/12/2026). Même enveloppe que GET_FINAL_RENDERED_CAM_COORD (aucun argument, un vecteur rendu). Les scripts du jeu l'appellent 31 fois dans 20 scripts, sans argument, et attendent 2 cases (un vecteur). Pas encore appelée par nous. Nom prouvé par hachage (08/12/2026) : l'identifiant 0xf467a691a6acdfdf vaut NOT(rotl64(h, 32)), où h = 0x595320200b98596e est le hachage de CAMERA.GET_GAMEPLAY_CAM_COORD dans la NativeDB RDR2 (alloc8or), et joaat(« GET_GAMEPLAY_CAM_COORD ») = 0x9388cf79, le hachage des versions PS3/360. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. En vue normale, rend un point à 1,2 m du personnage, au même endroit que GET_FINAL_RENDERED_CAM_COORD (écart 0,00 m).",
       "date": "2026-12-08",
       "ident": "0xf467a691a6acdfdf"
     },
@@ -1120,20 +1120,23 @@
       "ident": "0xa7d6a859fdad2d4a"
     },
     {
-      "name": "GET_GAME_TIMER",
+      "name": "GET_SYSTEM_TIME",
       "namespace": "MISC",
       "addresses": {
         "1.0.2.1": "0x143e87e10"
       },
       "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 14 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 83 C4 20 5E C3 48 8B 06 48 B9 AB DD 80 41 83 A5 1C E8 ??",
       "params": [],
-      "returns": null,
-      "description": "probable : millisecondes croissantes",
-      "lua_example": "",
-      "confidence": "assumed",
-      "name_source": "gta5",
-      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : millisecondes croissantes Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse GET_SYSTEM_TIME, d'après l'ordre des fonctions internes du jeu (clé CommandGetSystemTime), et place GET_GAME_TIMER à 0x143e85810, qu'il a lue.",
-      "date": "2026-12-08"
+      "returns": [
+        "int"
+      ],
+      "description": "Rend un compteur en millisecondes qui avance au rythme réel.",
+      "lua_example": "local ms = MISC.GET_SYSTEM_TIME()",
+      "confidence": "tested",
+      "name_source": "community",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : millisecondes croissantes Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse GET_SYSTEM_TIME, d'après l'ordre des fonctions internes du jeu (clé CommandGetSystemTime), et place GET_GAME_TIMER à 0x143e85810, qu'il a lue. Renommée le 08/12/2026 : l'identifiant 0xe81ca5834180ddab, lu dans son code (native sans verrou des natives), vaut NOT(rotl64(h, 32)) avec h le hachage de MISC.GET_SYSTEM_TIME dans la NativeDB RDR2 (alloc8or) : c'est la même native ; le nom vient de RDR2, son hachage joaat n'y est pas donné. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Rend 3 323 567 puis 3 332 198 ms à 9 s d'écart (+8 631 ms), avec une avance constante de 19 s sur GET_GAME_TIMER (0x143e85810).",
+      "date": "2026-12-08",
+      "ident": "0xe81ca5834180ddab"
     },
     {
       "name": "GET_MAX_AMMO",
@@ -2442,15 +2445,24 @@
         "1.0.2.1": "0x1444c4c30"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 40 A0 B4 5E DC 53 94",
-      "params": null,
+      "params": [
+        {
+          "name": "ped",
+          "type": "handle"
+        },
+        {
+          "name": "time",
+          "type": "int"
+        }
+      ],
       "returns": [
         "void"
       ],
-      "description": "`(ped, i32 ms, -1 for ever)`",
-      "lua_example": "",
-      "confidence": "assumed",
+      "description": "Fait s'accroupir un personnage pendant une durée en millisecondes (-1 : sans fin).",
+      "lua_example": "TASK.TASK_DUCK(PLAYER.PLAYER_PED_ID(), 5000)",
+      "confidence": "tested",
       "name_source": "community",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms, -1 for ever)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Retirée des natives attestées le 08/12/2026 : seule la parole de SixM la disait testée, et scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse TASK_DUCK, d'après l'ordre des fonctions internes du jeu (clé CommandTaskDuck) ; il place TASK_STAND_STILL à 0x1444c84e0. À vérifier en jeu : le personnage s'accroupit-il ou reste-t-il debout ? Renommée le 08/12/2026 (ancien nom ici : TASK_STAND_STILL) : lien par hachage, l'identifiant 0x679453dc5eb4a040 vaut NOT(rotl64(h, 32)), où h = 0xa14b5fbf986bac23 est le hachage de TASK.TASK_DUCK dans la NativeDB RDR2 (alloc8or) ; ce nom y est communautaire, donc non prouvé.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms, -1 for ever)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Retirée des natives attestées le 08/12/2026 : seule la parole de SixM la disait testée, et scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse TASK_DUCK, d'après l'ordre des fonctions internes du jeu (clé CommandTaskDuck) ; il place TASK_STAND_STILL à 0x1444c84e0. À vérifier en jeu : le personnage s'accroupit-il ou reste-t-il debout ? Renommée le 08/12/2026 (ancien nom ici : TASK_STAND_STILL) : lien par hachage, l'identifiant 0x679453dc5eb4a040 vaut NOT(rotl64(h, 32)), où h = 0xa14b5fbf986bac23 est le hachage de TASK.TASK_DUCK dans la NativeDB RDR2 (alloc8or) ; ce nom y est communautaire, donc non prouvé. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. (personnage du joueur, 5000) : le personnage s'accroupit.",
       "date": "2026-12-08",
       "ident": "0x679453dc5eb4a040"
     },
@@ -3511,13 +3523,15 @@
         "1.0.2.1": "0x143cd1ea0"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 46 08 48 89 F9 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 A5 91 56 09 AF 91 13 31",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que CAMERA.GET_GAMEPLAY_CAM_FOV de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 0 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0x311391af095691a5 --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend le champ de vision de la caméra de jeu, en degrés.",
+      "lua_example": "local fov = CAM.GET_GAMEPLAY_CAM_FOV()",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x311391af095691a5 vaut NOT(rotl64(h, 32)), où h = 0xf6a96e5aceec6e50 est le hachage de CAMERA.GET_GAMEPLAY_CAM_FOV dans la NativeDB RDR2 (alloc8or), et joaat(« GET_GAMEPLAY_CAM_FOV ») = 0x4d6b3bfa, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 10 fois dans 4 scripts (0 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x311391af095691a5 vaut NOT(rotl64(h, 32)), où h = 0xf6a96e5aceec6e50 est le hachage de CAMERA.GET_GAMEPLAY_CAM_FOV dans la NativeDB RDR2 (alloc8or), et joaat(« GET_GAMEPLAY_CAM_FOV ») = 0x4d6b3bfa, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 10 fois dans 4 scripts (0 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Rend 50,0 (degrés) en vue normale.",
       "date": "2026-12-08",
       "ident": "0x311391af095691a5"
     },
@@ -5653,13 +5667,44 @@
         "1.0.2.1": "0x143c13760"
       },
       "byte_signature": "56 57 48 83 EC 68 83 79 10 00 48 89 CF 78 73 48 8D 35 ?? ?? ?? ??",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.SET_ENTITY_COORDS de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 9 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0xf9f5fd94f97bc258 --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "position",
+          "type": "vector3"
+        },
+        {
+          "name": "xAxis",
+          "type": "bool"
+        },
+        {
+          "name": "yAxis",
+          "type": "bool"
+        },
+        {
+          "name": "zAxis",
+          "type": "bool"
+        },
+        {
+          "name": "clearArea",
+          "type": "bool"
+        },
+        {
+          "name": "p6",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Place une entité (personnage, véhicule, objet) à une position du monde.",
+      "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nENTITY.SET_ENTITY_COORDS(ped, vector3(x, y, z), false, true, true, false, -1.0)",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xf9f5fd94f97bc258 vaut NOT(rotl64(h, 32)), où h = 0x06843da7060a026b est le hachage de ENTITY.SET_ENTITY_COORDS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_ENTITY_COORDS ») = 0xdf70b41b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 240 fois dans 57 scripts (9 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xf9f5fd94f97bc258 vaut NOT(rotl64(h, 32)), où h = 0x06843da7060a026b est le hachage de ENTITY.SET_ENTITY_COORDS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_ENTITY_COORDS ») = 0xdf70b41b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 240 fois dans 57 scripts (9 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Avec (personnage du joueur, position, false, true, true, false, -1.0), comme l'appellent les scripts du jeu : +5 m à la verticale (visé z 8, relu 9,0) puis 51 m à l'horizontale (visé -2301 -5574, relu -2301,4 -5573,9), sans gel du jeu, alors que _SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET (0x143c135b0) l'avait figé deux fois sur des sauts horizontaux. Ne pas téléporter un personnage assis dans un véhicule (plantage du jeu le 08/12 à 12 h 40, avec l'autre native).",
       "date": "2026-12-08",
       "ident": "0xf9f5fd94f97bc258"
     },
@@ -12912,13 +12957,15 @@
         "1.0.2.1": "0x144501530"
       },
       "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8D 18 69 D0 15 E6 F4 F4",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PLAYER.GET_PLAYERS_LAST_VEHICLE de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 0 case(s) d'argument, 2 de retour).\nCitizen.InvokeNative(0xf4f4e615d069188d --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [],
+      "returns": [
+        "handle"
+      ],
+      "description": "Rend le dernier véhicule du joueur (celui où il est assis, s'il est dedans).",
+      "lua_example": "local vehicle = PLAYER.GET_PLAYERS_LAST_VEHICLE()",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xf4f4e615d069188d vaut NOT(rotl64(h, 32)), où h = 0x2f96e7720b0b19ea est le hachage de PLAYER.GET_PLAYERS_LAST_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« GET_PLAYERS_LAST_VEHICLE ») = 0xe2757ac1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 14 fois dans 8 scripts (0 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xf4f4e615d069188d vaut NOT(rotl64(h, 32)), où h = 0x2f96e7720b0b19ea est le hachage de PLAYER.GET_PLAYERS_LAST_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« GET_PLAYERS_LAST_VEHICLE ») = 0xe2757ac1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 14 fois dans 8 scripts (0 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Joueur au volant : rend le même handle que GET_LAST_DRIVEN_VEHICLE (0x144a83e40).",
       "date": "2026-12-08",
       "ident": "0xf4f4e615d069188d"
     },
@@ -14153,13 +14200,28 @@
         "1.0.2.1": "0x1444bd630"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 ED C3 10 1E 32 0D 50 E9",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que TASK.CLEAR_PED_TASKS de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 4 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0xe9500d321e10c3ed --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [
+        {
+          "name": "ped",
+          "type": "handle"
+        },
+        {
+          "name": "p1",
+          "type": "bool"
+        },
+        {
+          "name": "p2",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Annule les tâches en cours d'un personnage.",
+      "lua_example": "TASK.CLEAR_PED_TASKS(PLAYER.PLAYER_PED_ID(), true, false)",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xe9500d321e10c3ed vaut NOT(rotl64(h, 32)), où h = 0xe1ef3c1216aff2cd est le hachage de TASK.CLEAR_PED_TASKS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« CLEAR_PED_TASKS ») = 0xde3316ab, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 2601 fois dans 353 scripts (4 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xe9500d321e10c3ed vaut NOT(rotl64(h, 32)), où h = 0xe1ef3c1216aff2cd est le hachage de TASK.CLEAR_PED_TASKS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« CLEAR_PED_TASKS ») = 0xde3316ab, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 2601 fois dans 353 scripts (4 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. (personnage du joueur, true, false), comme l'appellent les scripts du jeu (2430 fois) : les tâches en cours s'arrêtent.",
       "date": "2026-12-08",
       "ident": "0xe9500d321e10c3ed"
     },
@@ -15768,13 +15830,24 @@
         "1.0.2.1": "0x1444c84e0"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 C1 1E 64 6E A6 E6 6C 12",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que TASK.TASK_STAND_STILL de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x126ce6a66e641ec1 --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [
+        {
+          "name": "ped",
+          "type": "handle"
+        },
+        {
+          "name": "time",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Fait rester un personnage immobile pendant une durée en millisecondes (-1 : sans fin, comme le passent la plupart des scripts du jeu).",
+      "lua_example": "TASK.TASK_STAND_STILL(PLAYER.PLAYER_PED_ID(), 5000)",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x126ce6a66e641ec1 vaut NOT(rotl64(h, 32)), où h = 0x919be13eed931959 est le hachage de TASK.TASK_STAND_STILL dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« TASK_STAND_STILL ») = 0x6f80965d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 280 fois dans 96 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x126ce6a66e641ec1 vaut NOT(rotl64(h, 32)), où h = 0x919be13eed931959 est le hachage de TASK.TASK_STAND_STILL dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« TASK_STAND_STILL ») = 0x6f80965d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 280 fois dans 96 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. (personnage du joueur, 5000) : le personnage reste immobile.",
       "date": "2026-12-08",
       "ident": "0x126ce6a66e641ec1"
     },
@@ -17417,13 +17490,20 @@
         "1.0.2.1": "0x144a908c0"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 89 56 20 01 B5 E2 29 C7",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "multiplier",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que VEHICLE.SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 1 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0xc729e2b501205689 --[[, arguments ]])",
       "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xc729e2b501205689 vaut NOT(rotl64(h, 32)), où h = 0xfedfa97638d61d4a est le hachage de VEHICLE.SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0xdd46cebe, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 44 fois dans 19 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xc729e2b501205689 vaut NOT(rotl64(h, 32)), où h = 0xfedfa97638d61d4a est le hachage de VEHICLE.SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0xdd46cebe, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 44 fois dans 19 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Appelée avec 0.0 à chaque image (mode every_frame de SixMenu, environ toutes les 8 ms, exécution prouvée par un fichier témoin) le 08/12/2026 pendant plusieurs minutes de conduite : aucun effet visible, des voitures apparaissent et roulent toujours. Les scripts du jeu lui passent souvent 0 (missions). Effet à comprendre : moment de l'image, valeur reprise par un script, ou native à combiner avec d'autres.",
       "date": "2026-12-08",
       "ident": "0xc729e2b501205689"
     },
@@ -17468,13 +17548,20 @@
         "1.0.2.1": "0x144a90fd0"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 BB 2B 6E E0 F3 15 1E 6F",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "multiplier",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que VEHICLE.SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 1 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x6f1e15f3e06e2bbb --[[, arguments ]])",
       "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x6f1e15f3e06e2bbb vaut NOT(rotl64(h, 32)), où h = 0x1f91d44490e1ea0c est le hachage de VEHICLE.SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0x543f712b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 113 fois dans 37 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x6f1e15f3e06e2bbb vaut NOT(rotl64(h, 32)), où h = 0x1f91d44490e1ea0c est le hachage de VEHICLE.SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0x543f712b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 113 fois dans 37 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Appelée avec 0.0 à chaque image (mode every_frame de SixMenu, environ toutes les 8 ms, exécution prouvée par un fichier témoin) le 08/12/2026 pendant plusieurs minutes de conduite : aucun effet visible, des voitures apparaissent et roulent toujours. Les scripts du jeu lui passent souvent 0 (missions). Effet à comprendre : moment de l'image, valeur reprise par un script, ou native à combiner avec d'autres.",
       "date": "2026-12-08",
       "ident": "0x6f1e15f3e06e2bbb"
     },
@@ -17621,13 +17708,20 @@
         "1.0.2.1": "0x144a92990"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 14 8B 9C 9F CC 4E D8 03",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "multiplier",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que VEHICLE.SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 1 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x03d84ecc9f9c8b14 --[[, arguments ]])",
       "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x03d84ecc9f9c8b14 vaut NOT(rotl64(h, 32)), où h = 0x606374ebfc27b133 est le hachage de VEHICLE.SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0xf4187e51, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 107 fois dans 37 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x03d84ecc9f9c8b14 vaut NOT(rotl64(h, 32)), où h = 0x606374ebfc27b133 est le hachage de VEHICLE.SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME ») = 0xf4187e51, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 107 fois dans 37 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Appelée avec 0.0 à chaque image (mode every_frame de SixMenu, environ toutes les 8 ms, exécution prouvée par un fichier témoin) le 08/12/2026 pendant plusieurs minutes de conduite : aucun effet visible, des voitures apparaissent et roulent toujours. Les scripts du jeu lui passent souvent 0 (missions). Effet à comprendre : moment de l'image, valeur reprise par un script, ou native à combiner avec d'autres.",
       "date": "2026-12-08",
       "ident": "0x03d84ecc9f9c8b14"
     },
@@ -17638,13 +17732,24 @@
         "1.0.2.1": "0x144a92aa0"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9F CB 73 8A F5 A2 6E 11",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que VEHICLE.SET_VEHICLE_DIRT_LEVEL de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x116ea2f58a73cb9f --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "dirtLevel",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Règle la saleté d'un véhicule : 0 = propre, 1 = sale (les scripts du jeu passent 0.0 ou 1.0).",
+      "lua_example": "VEHICLE.SET_VEHICLE_DIRT_LEVEL(vehicle, 0.0) -- propre",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x116ea2f58a73cb9f vaut NOT(rotl64(h, 32)), où h = 0x758c3460ee915d0a est le hachage de VEHICLE.SET_VEHICLE_DIRT_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_DIRT_LEVEL ») = 0x2b39128b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 64 fois dans 41 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x116ea2f58a73cb9f vaut NOT(rotl64(h, 32)), où h = 0x758c3460ee915d0a est le hachage de VEHICLE.SET_VEHICLE_DIRT_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_DIRT_LEVEL ») = 0x2b39128b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 64 fois dans 41 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. (véhicule, 1.0) puis (véhicule, 0.0), plusieurs fois : la saleté relue par 0x144a863a0 suit à chaque fois (1,00 puis 0,00).",
       "date": "2026-12-08",
       "ident": "0x116ea2f58a73cb9f"
     },
@@ -17842,13 +17947,32 @@
         "1.0.2.1": "0x144a93160"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 49 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 83 78 20 00 C5 F8 10 00 41 0F 95 C1 83 78 18 00 41 0F 95 C0 83 78 10 00 C5 F8 29 01 0F 95 C2 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 EB 05 B3 49 87 D1 65 34",
-      "params": null,
-      "returns": null,
-      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que VEHICLE.SET_VEHICLE_ENGINE_ON de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 5 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x3465d18749b305eb --[[, arguments ]])",
-      "confidence": "assumed",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "value",
+          "type": "bool"
+        },
+        {
+          "name": "instantly",
+          "type": "bool"
+        },
+        {
+          "name": "disableAutoStart",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Allume ou coupe le moteur d'un véhicule.",
+      "lua_example": "VEHICLE.SET_VEHICLE_ENGINE_ON(vehicle, true, true, false) -- allume tout de suite",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x3465d18749b305eb vaut NOT(rotl64(h, 32)), où h = 0xb64cfa14cb9a2e78 est le hachage de VEHICLE.SET_VEHICLE_ENGINE_ON dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_ENGINE_ON ») = 0x7fbc86f1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1481 fois dans 226 scripts (5 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x3465d18749b305eb vaut NOT(rotl64(h, 32)), où h = 0xb64cfa14cb9a2e78 est le hachage de VEHICLE.SET_VEHICLE_ENGINE_ON dans la NativeDB RDR2 (alloc8or), et joaat(« SET_VEHICLE_ENGINE_ON ») = 0x7fbc86f1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1481 fois dans 226 scripts (5 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. (véhicule, true, true, false) allume le moteur, (véhicule, false, true, true) le coupe.",
       "date": "2026-12-08",
       "ident": "0x3465d18749b305eb"
     },
@@ -18599,6 +18723,49 @@
       "evidence": "Nom prouvé par hachage : l'identifiant 0xe2e62e57b89518d3 vaut NOT(rotl64(h, 32)), où h = 0x476ae72c1d19d1a8 est le hachage de WEAPON.SET_PED_DROPS_WEAPONS_WHEN_DEAD dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_PED_DROPS_WEAPONS_WHEN_DEAD ») = 0x8a444056, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 123 fois dans 22 scripts (4 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
       "date": "2026-12-08",
       "ident": "0xe2e62e57b89518d3"
+    },
+    {
+      "name": "GET_GAME_TIMER",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e85810"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 14 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 83 C4 20 5E C3 48 8B 06 48 B9 13 17 98 B0 98 09 2C 58",
+      "params": [],
+      "returns": [
+        "int"
+      ],
+      "description": "Rend le temps de jeu écoulé, en millisecondes.",
+      "lua_example": "local ms = MISC.GET_GAME_TIMER()",
+      "confidence": "tested",
+      "name_source": "hash",
+      "evidence": "Native sans verrou des natives (absente de la table des natives qui le prennent) : son identifiant 0x582c0998b0981713, lu dans son code, vaut NOT(rotl64(h, 32)) avec h le hachage de MISC.GET_GAME_TIMER dans la NativeDB RDR2 (alloc8or), et le nom est prouvé par le hachage joaat des versions PS3/360. Les scripts du jeu l'appellent 13 990 fois. Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Rend 3 304 539 puis 3 313 171 ms à 9 s d'écart (+8 632 ms) : le temps écoulé depuis le lancement du jeu (55 min). Signature allongée jusqu'à l'identifiant : GET_SYSTEM_TIME a le même début.",
+      "date": "2026-12-08",
+      "ident": "0x582c0998b0981713"
+    },
+    {
+      "name": "_0x08DEC77710F86AAA",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a863a0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 45 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 46 08 48 89 F9 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 AA 6A F8 10 77 C7 DE 08",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend la saleté d'un véhicule, celle que règle SET_VEHICLE_DIRT_LEVEL (0 = propre, 1 = sale).",
+      "lua_example": "local dirt = VEHICLE._0x08DEC77710F86AAA(vehicle)",
+      "confidence": "tested",
+      "name_source": "ident",
+      "evidence": "Pas de nom prouvé : l'identifiant n'est lié à aucune native de RDR2 ni de GTA V. Son code lit le flottant +0xA4 du composant d'apparence 0x16 du véhicule, le champ qu'écrit SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Après SET_VEHICLE_DIRT_LEVEL(véhicule, 1.0) elle rend 1,00, après (véhicule, 0.0) elle rend 0,00, à chaque essai.",
+      "date": "2026-12-08",
+      "ident": "0x08dec77710f86aaa"
     }
   ]
 }
