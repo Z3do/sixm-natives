@@ -241,6 +241,260 @@
       "name_source": "gta5",
       "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : rend un point qui suit le joueur, 2,33 m derrière lui à l'horizontale et 0,80 m plus haut (comparé à GET_ENTITY_COORDS du joueur au même instant), la place d'une caméra à la 3e personne. Sans argument, comme GET_GAMEPLAY_CAM_COORD de GTA V. « Supposée » : le rôle de caméra est déduit de l'écart, pas encore vérifié en tournant la caméra.",
       "date": "2026-12-08"
+    },
+    {
+      "name": "IS_MODEL_A_VEHICLE",
+      "namespace": "STREAMING",
+      "addresses": {
+        "1.0.2.1": "0x144460540"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 98 9D B0 CA F5 24 18 D2",
+      "params": [
+        {
+          "name": "modelKey",
+          "type": "int64"
+        }
+      ],
+      "returns": [
+        "bool"
+      ],
+      "description": "Rend vrai si la clé de modèle désigne un véhicule. Dans GTA VI, un modèle se désigne par une clé de 64 bits (64 bits de poids faible de MurmurHash3_x64_128, graine 0, du nom en minuscules, d'après Kerosene).",
+      "lua_example": "local ok = STREAMING.IS_MODEL_A_VEHICLE(0x6B13B6B43F959856)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "IS_MODEL_A_PED",
+      "namespace": "STREAMING",
+      "addresses": {
+        "1.0.2.1": "0x1444604e0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 16 62 0F 3C 25 82 2E 29",
+      "params": [
+        {
+          "name": "modelKey",
+          "type": "int64"
+        }
+      ],
+      "returns": [
+        "bool"
+      ],
+      "description": "Rend vrai si la clé de modèle (64 bits) désigne un personnage.",
+      "lua_example": "local ok = STREAMING.IS_MODEL_A_PED(0x6B13B6B43F959856)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Kerosene s'en sert pour trier sa liste de personnages ; 0x6B13B6B43F959856 est la clé du modèle du protagoniste d'après Kerosene.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "SET_PED_INTO_VEHICLE",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bf8ea0"
+      },
+      "byte_signature": "56 48 83 EC 40 83 79 10 00 48 89 CE 78 62 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 C5 F8 10 40 10 8B 70 20 C5 F8 29 44 24 30 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 48 8D 54 24 30 41 89 F0 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 40 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9D F2 A4 08 C2 F9 E3 61",
+      "params": [
+        {
+          "name": "ped",
+          "type": "handle"
+        },
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "seatIndex",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Place un personnage dans un véhicule, à la place indiquée.",
+      "lua_example": "PED.SET_PED_INTO_VEHICLE(PLAYER.PLAYER_PED_ID(), vehicle, -1)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un handle en cases 2-3 (lu d'un bloc), un entier en case 4.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "SET_VEHICLE_FIXED",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a93300"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 7D ED 7E 86 A9 51 2E 56",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Répare un véhicule.",
+      "lua_example": "VEHICLE.SET_VEHICLE_FIXED(vehicle)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "SET_VEHICLE_CHEAT_POWER_INCREASE",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a92630"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 6B 06 82 31 E7 E5 41 AD",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Augmente la puissance d'un véhicule.",
+      "lua_example": "VEHICLE.SET_VEHICLE_CHEAT_POWER_INCREASE(vehicle, 2.0)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "MODIFY_VEHICLE_TOP_SPEED",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a8be20"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 73 6C 52 CA 95 32 35 8B",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "value",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Modifie la vitesse de pointe d'un véhicule.",
+      "lua_example": "VEHICLE.MODIFY_VEHICLE_TOP_SPEED(vehicle, 50.0)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_ENTITY_SPEED",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c0a900"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 45 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 46 08 48 89 F9 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 EF 5A 94 04 7E 20 CC 5A",
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend la vitesse d'une entité (m/s).",
+      "lua_example": "local v = ENTITY.GET_ENTITY_SPEED(PLAYER.PLAYER_PED_ID())",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant écrit en retour (0 si l'entité n'existe pas). Kerosene l'utilise pour son compteur de vitesse.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "SET_TIME_SCALE",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e91720"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9F 50 7D 69 A9 B7 7A AF",
+      "params": [
+        {
+          "name": "scale",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Ralentit ou accélère le temps du jeu (1.0 = normal).",
+      "lua_example": "MISC.SET_TIME_SCALE(0.5)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un flottant en case 0.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "CLEAR_AREA",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e82f40"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 4C 8B 40 18",
+      "params": [
+        {
+          "name": "position",
+          "type": "vector3"
+        },
+        {
+          "name": "radius",
+          "type": "float"
+        },
+        {
+          "name": "flags",
+          "type": "int64"
+        }
+      ],
+      "returns": [
+        "void"
+      ],
+      "description": "Nettoie une zone autour d'une position (véhicules, personnages...). Le rôle exact de la dernière case est encore inconnu.",
+      "lua_example": "MISC.CLEAR_AREA(native.vec3(x, y, z), 50.0, 0)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une position en cases 0-1 (lue d'un bloc), un flottant en case 2, une case de 64 bits en case 3. Le jeu l'a appelée au passage de la nuit avec une position proche du joueur.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "CREATE_CAMERA",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143ccfe80"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 83 78 08 00 8B 08 0F 95 C2 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 86 07 32 A8 B9 93 B9 15",
+      "params": [
+        {
+          "name": "camType",
+          "type": "hash"
+        }
+      ],
+      "returns": [
+        "int"
+      ],
+      "description": "Crée une caméra de script et rend son identifiant.",
+      "lua_example": "local cam = CAM.CREATE_CAMERA(native.joaat('DEFAULT_SCRIPTED_CAMERA'))",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un entier de 32 bits en case 0 (le type de caméra), une case écrite en retour.",
+      "date": "2026-12-08"
     }
   ]
 }
