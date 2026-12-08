@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SixM Natives · référence des natives de GTA VI</title>
+  <meta name="description" content="Référence communautaire des natives de GTA VI (version 1.0.2.1) : nom, adresse, paramètres, exemple Lua.">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/app.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="SixM Natives, accueil">SixM Natives</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#" class="topnav-link is-current">Natives</a>
+      <a href="#a-propos" class="topnav-link">À propos</a>
+    </nav>
+    <label class="search">
+      <span class="visually-hidden">Rechercher une native</span>
+      <input id="search" type="search" placeholder="Rechercher… (nom, catégorie, adresse)" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+    </label>
+    <span class="pill pill-version" title="Version du jeu couverte">GTA VI · 1.0.2.1</span>
+  </header>
+
+  <div class="subbar">
+    <p id="counters" class="counters">Chargement…</p>
+    <div class="segmented" role="group" aria-label="Forme de la signature">
+      <button type="button" data-style="raw" class="segmented-button">brut</button>
+      <button type="button" data-style="lua" class="segmented-button">lua</button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <aside id="detail" class="detail" aria-live="polite"></aside>
+    <section class="list-panel" aria-label="Liste des natives">
+      <p id="notice" class="notice" hidden></p>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <section id="a-propos" class="about">
+    <h2>À propos</h2>
+    <div class="about-grid">
+      <div>
+        <h3>La référence</h3>
+        <p>SixM Natives recense les natives de GTA VI : les fonctions internes que les scripts du jeu appellent (faire apparaître un véhicule, régler l'heure, téléporter…). Pour chacune : son nom, son adresse dans l'exécutable, ses paramètres, son retour et un exemple en Lua.</p>
+        <p>Les données sont dans <a href="natives.json">natives.json</a>, à côté de cette page : un outil peut le lire directement et faire correspondre chaque nom à son adresse.</p>
+      </div>
+      <div>
+        <h3>Niveaux de confiance</h3>
+        <ul class="levels">
+          <li><span class="pill pill-tested">testée en jeu</span> vue marcher en jeu.</li>
+          <li><span class="pill pill-read">lue dans le code</span> comportement lu dans l'exécutable, pas encore vu en jeu.</li>
+          <li><span class="pill pill-assumed">supposée</span> meilleure lecture d'indices partiels.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Aucun fichier du jeu n'est publié ici.</p>
+  </section>
+</body>
+</html>

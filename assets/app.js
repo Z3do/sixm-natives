@@ -1,0 +1,295 @@
+// Affichage de la référence : lit natives.json, construit la liste et le détail.
+// Tout le texte passe par textContent (jamais de HTML brut) : une description
+// piégée s'affiche telle quelle.
+import {
+  GAME_VERSION,
+  CONFIDENCE_LABELS,
+  NAME_SOURCE_LABELS,
+  parseNatives,
+  groupByNamespace,
+  searchNatives,
+  signatureParts,
+  formatSignature,
+  findByAnchor,
+} from './natives-core.js';
+
+const STYLE_KEY = 'sixm.signature';
+const ABOUT_ANCHOR = 'a-propos';
+
+const state = {
+  natives: [],
+  query: '',
+  selected: null,
+  style: readStyle(),
+  missingAnchor: null,
+};
+
+const dom = {
+  search: document.getElementById('search'),
+  counters: document.getElementById('counters'),
+  detail: document.getElementById('detail'),
+  list: document.getElementById('list'),
+  notice: document.getElementById('notice'),
+  styleButtons: [...document.querySelectorAll('.segmented-button')],
+};
+
+/** Crée un élément : attributs (class, title, type…) puis enfants (texte ou éléments). */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'dataset') Object.assign(node.dataset, value);
+    else node.setAttribute(key, value === true ? '' : String(value));
+  }
+  for (const child of children.flat()) {
+    if (child === undefined || child === null || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+function readStyle() {
+  try {
+    return localStorage.getItem(STYLE_KEY) === 'lua' ? 'lua' : 'raw';
+  } catch {
+    return 'raw';
+  }
+}
+
+function saveStyle(style) {
+  try {
+    localStorage.setItem(STYLE_KEY, style);
+  } catch {
+    // Stockage refusé (navigation privée stricte) : la bascule marche quand même pour la visite.
+  }
+}
+
+function currentAnchor() {
+  return decodeURIComponent(location.hash.replace(/^#/, ''));
+}
+
+function confidencePill(confidence) {
+  return el('span', { class: `pill pill-${confidence}` }, CONFIDENCE_LABELS[confidence] ?? confidence);
+}
+
+function signatureBlock(native) {
+  const code = el('pre', { class: 'code has-copy' });
+  for (const part of signatureParts(native, state.style)) {
+    code.append(el('span', { class: `k-${part.kind}` }, part.text));
+  }
+  const copy = el('button', { type: 'button', class: 'copy', title: 'Copier la signature' }, 'Copier');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(formatSignature(native, state.style));
+      copy.textContent = 'Copié';
+    } catch {
+      copy.textContent = 'Échec';
+    }
+    setTimeout(() => { copy.textContent = 'Copier'; }, 1400);
+  });
+  code.append(copy);
+  return code;
+}
+
+function renderDetail() {
+  const native = state.selected;
+  dom.detail.replaceChildren();
+  if (!native) {
+    dom.detail.append(
+      el('p', { class: 'detail-empty' },
+        state.natives.length === 0
+          ? 'Les natives apparaîtront ici dès qu\'elles seront référencées.'
+          : 'Choisis une native dans la liste.'),
+    );
+    return;
+  }
+  const address = native.addresses[GAME_VERSION];
+  const results = native.returns.filter((type) => type !== 'void');
+  dom.detail.append(
+    el('div', { class: 'detail-pills' },
+      el('span', { class: 'pill pill-namespace' }, native.namespace),
+      confidencePill(native.confidence)),
+    el('h1', { class: 'detail-name' }, native.name),
+    el('p', { class: 'detail-address' }, `${address} · ${GAME_VERSION}`),
+    signatureBlock(native),
+    el('h3', {}, 'Description'),
+    el('p', {}, native.description || '—'),
+    el('h3', {}, 'Paramètres'),
+    native.params.length === 0
+      ? el('p', { class: 'muted' }, 'Aucun.')
+      : el('table', { class: 'params' },
+        el('tbody', {}, native.params.map((p) => el('tr', {}, el('td', {}, p.name), el('td', {}, p.type))))),
+    el('h3', {}, 'Retour'),
+    results.length === 0
+      ? el('p', { class: 'muted' }, 'Rien (void).')
+      : el('p', {}, results.join(', ')),
+    el('h3', {}, 'Exemple'),
+    el('pre', { class: 'code' }, native.lua_example || '—'),
+    el('h3', {}, 'Preuve'),
+    el('p', { class: 'muted' }, native.evidence || '—'),
+    el('h3', {}, 'Signature d\'octets'),
+    el('p', { class: 'bytes' }, native.byte_signature),
+    el('dl', { class: 'meta' },
+      el('dt', {}, 'Nom'), el('dd', {}, NAME_SOURCE_LABELS[native.name_source] ?? native.name_source),
+      el('dt', {}, 'Date'), el('dd', {}, native.date)),
+  );
+}
+
+function rowFor(native) {
+  const params = native.params.map((p) => `${p.type} ${p.name}`).join(', ');
+  const row = el('button', {
+    type: 'button',
+    class: native === state.selected ? 'row is-selected' : 'row',
+    title: CONFIDENCE_LABELS[native.confidence],
+    dataset: { name: native.name },
+  },
+  el('span', { class: `row-dot ${native.confidence}` }),
+  el('span', { class: 'row-name' }, native.name),
+  el('span', { class: 'row-params' }, `(${params})`));
+  row.addEventListener('click', () => select(native, true));
+  return row;
+}
+
+function renderList() {
+  dom.list.replaceChildren();
+  if (state.natives.length === 0) {
+    dom.list.append(el('div', { class: 'empty' },
+      el('strong', {}, 'Aucune native référencée pour l\'instant'),
+      'La référence se remplit au fur et à mesure que les natives sont trouvées et vérifiées.'));
+    return;
+  }
+  const found = searchNatives(state.natives, state.query);
+  if (found.length === 0) {
+    dom.list.append(el('div', { class: 'empty' },
+      el('strong', {}, 'Aucune native ne correspond'),
+      `Rien pour « ${state.query.trim()} ». Essaie un nom, une catégorie ou une adresse.`));
+    return;
+  }
+  for (const group of groupByNamespace(found)) {
+    dom.list.append(
+      el('h2', { class: 'group-title' }, group.namespace, el('span', {}, String(group.natives.length))),
+      ...group.natives.map(rowFor),
+    );
+  }
+}
+
+function renderNotice() {
+  if (state.missingAnchor) {
+    dom.notice.hidden = false;
+    dom.notice.replaceChildren(`Native introuvable : ${state.missingAnchor}`);
+  } else {
+    dom.notice.hidden = true;
+    dom.notice.replaceChildren();
+  }
+}
+
+function renderCounters() {
+  const tested = state.natives.filter((n) => n.confidence === 'tested').length;
+  dom.counters.replaceChildren(
+    el('strong', {}, String(state.natives.length)), ` native${state.natives.length > 1 ? 's' : ''} · `,
+    el('strong', {}, String(tested)), ` testée${tested > 1 ? 's' : ''} en jeu`,
+  );
+}
+
+function renderStyleButtons() {
+  for (const button of dom.styleButtons) {
+    const active = button.dataset.style === state.style;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+}
+
+function select(native, updateHash) {
+  state.selected = native;
+  state.missingAnchor = null;
+  if (updateHash) {
+    history.replaceState(null, '', `#${encodeURIComponent(native.name)}`);
+  }
+  renderNotice();
+  renderDetail();
+  renderList();
+  if (updateHash && window.matchMedia('(max-width: 900px)').matches) {
+    dom.detail.scrollIntoView({ block: 'start' });
+  }
+}
+
+function applyAnchor() {
+  const anchor = currentAnchor();
+  if (!anchor || anchor === ABOUT_ANCHOR) {
+    return;
+  }
+  const native = findByAnchor(state.natives, anchor);
+  if (native) {
+    select(native, false);
+  } else {
+    state.selected = null;
+    state.missingAnchor = anchor;
+    renderNotice();
+    renderDetail();
+    renderList();
+  }
+}
+
+function showLoadError(errors) {
+  dom.counters.replaceChildren('Référence indisponible');
+  dom.detail.replaceChildren(el('p', { class: 'detail-empty' }, 'La référence n\'a pas pu être chargée.'));
+  dom.list.replaceChildren();
+  dom.notice.hidden = false;
+  dom.notice.replaceChildren('Impossible de lire natives.json', el('ul', {}, errors.map((e) => el('li', {}, e))));
+}
+
+async function load() {
+  let text;
+  try {
+    const response = await fetch('natives.json', { cache: 'no-cache' });
+    if (!response.ok) {
+      throw new Error(`réponse ${response.status}`);
+    }
+    text = await response.text();
+  } catch (error) {
+    showLoadError([`natives.json introuvable : ${error.message}`]);
+    return;
+  }
+  const { data, errors } = parseNatives(text);
+  if (errors.length > 0) {
+    showLoadError(errors);
+    return;
+  }
+  state.natives = data.natives;
+  renderCounters();
+  renderDetail();
+  renderList();
+  applyAnchor();
+}
+
+dom.search.addEventListener('input', () => {
+  state.query = dom.search.value;
+  renderList();
+});
+
+document.addEventListener('keydown', (event) => {
+  const typing = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
+  if (event.key === '/' && !typing) {
+    event.preventDefault();
+    dom.search.focus();
+  } else if (event.key === 'Escape' && event.target === dom.search) {
+    dom.search.value = '';
+    state.query = '';
+    renderList();
+  }
+});
+
+for (const button of dom.styleButtons) {
+  button.addEventListener('click', () => {
+    state.style = button.dataset.style === 'lua' ? 'lua' : 'raw';
+    saveStyle(state.style);
+    renderStyleButtons();
+    renderDetail();
+  });
+}
+
+window.addEventListener('hashchange', applyAnchor);
+
+renderStyleButtons();
+load();
