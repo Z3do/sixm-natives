@@ -143,7 +143,7 @@ function renderDetail() {
     return;
   }
   const address = native.addresses[GAME_VERSION];
-  const results = native.returns.filter((type) => type !== 'void');
+  const results = (native.returns ?? []).filter((type) => type !== 'void');
   dom.detail.append(
     el('div', { class: 'detail-pills' },
       el('span', { class: 'pill pill-namespace' }, native.namespace),
@@ -154,12 +154,16 @@ function renderDetail() {
     el('h3', {}, 'Description'),
     el('p', {}, native.description || '—'),
     el('h3', {}, 'Paramètres'),
-    native.params.length === 0
+    native.params === null
+      ? el('p', { class: 'muted' }, 'Pas encore typés : voir la description.')
+      : native.params.length === 0
       ? el('p', { class: 'muted' }, 'Aucun.')
       : el('table', { class: 'params' },
         el('tbody', {}, native.params.map((p) => el('tr', {}, el('td', {}, p.name), el('td', {}, p.type))))),
     el('h3', {}, 'Retour'),
-    results.length === 0
+    native.returns === null
+      ? el('p', { class: 'muted' }, 'Pas encore typé : voir la description.')
+      : results.length === 0
       ? el('p', { class: 'muted' }, 'Rien (void).')
       : el('p', {}, results.join(', ')),
     el('h3', {}, 'Exemple'),
@@ -176,7 +180,7 @@ function renderDetail() {
 }
 
 function rowFor(native) {
-  const params = native.params.map((p) => `${p.type} ${p.name}`).join(', ');
+  const params = native.params === null ? '…' : native.params.map((p) => `${p.type} ${p.name}`).join(', ');
   return el('button', {
     type: 'button',
     class: 'row',

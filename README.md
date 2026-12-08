@@ -41,8 +41,8 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 | `namespace` | Catégorie (`CLOCK`, `PLAYER`, `ENTITY`, `VEHICLE`…). |
 | `addresses` | Adresse de la native par version du jeu (image chargée à `0x140000000`). |
 | `byte_signature` | Premiers octets de la fonction, `??` pour les octets qui changent : de quoi retrouver la native après une mise à jour du jeu. |
-| `params` | Paramètres, dans l'ordre : `name` et `type`. |
-| `returns` | Types rendus, dans l'ordre ; `["void"]` si rien. |
+| `params` | Paramètres, dans l'ordre : `name` et `type` ; `null` s'ils ne sont pas encore typés (la forme de l'appel est alors dans `description`). |
+| `returns` | Types rendus, dans l'ordre ; `["void"]` si rien ; `null` s'ils ne sont pas encore typés. |
 | `description` | Ce que fait la native. |
 | `lua_example` | Un appel d'exemple. |
 | `confidence` | `tested` (appelée par nous en jeu et vue marcher), `observed` (vue à l'œuvre quand le jeu l'appelle lui-même), `read` (lue dans le code), `assumed` (supposée). |
@@ -68,6 +68,16 @@ Une entrée par native repérée :
 | `name` | Le nom s'il est connu (il est alors aussi dans `natives.json`), sinon `null`. Le site affiche alors un nom provisoire : `_0x` suivi de l'identifiant. |
 
 Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), `vector3`, et `void` pour un retour.
+
+## Sources
+
+- **Relevés et tests en jeu** : le testeur Lua et le journal des natives de RVI (appels observés, puis appels directs).
+- **Équipe SixM** : natives testées en jeu par leur module (serveur RP), reçues le 08/12/2026.
+- **viper** ([github.com/viper-community/viper](https://github.com/viper-community/viper)) : adresses pour le même exécutable 1.0.2.1, citées dans la preuve de chaque native concernée.
+- **Kerosene** (menu pour GTA VI, licence MIT) : sa table nom → identifiant.
+- **Le catalogue** : natives repérées par leur forme dans l'exécutable ; nombres de cases et d'appels relevés dans les scripts du jeu.
+
+Le niveau de confiance de chaque native dit ce qui a été vérifié, et sa preuve dit par qui.
 
 ## L'utiliser dans un outil
 

@@ -236,7 +236,7 @@
       "ident": "0x6c660bb25792a0f9"
     },
     {
-      "name": "GET_GAMEPLAY_CAM_COORD",
+      "name": "GET_FINAL_RENDERED_CAM_COORD",
       "namespace": "CAM",
       "addresses": {
         "1.0.2.1": "0x143cd2f10"
@@ -246,11 +246,11 @@
       "returns": [
         "vector3"
       ],
-      "description": "Rend la position de la caméra de jeu.",
-      "lua_example": "local cam = CAM.GET_GAMEPLAY_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
-      "confidence": "assumed",
+      "description": "Rend la position de la caméra réellement affichée (celle de jeu en temps normal).",
+      "lua_example": "local cam = CAM.GET_FINAL_RENDERED_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : rend un point qui suit le joueur, 2,33 m derrière lui à l'horizontale et 0,80 m plus haut (comparé à GET_ENTITY_COORDS du joueur au même instant), la place d'une caméra à la 3e personne. Sans argument, comme GET_GAMEPLAY_CAM_COORD de GTA V. « Supposée » : le rôle de caméra est déduit de l'écart, pas encore vérifié en tournant la caméra.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vector`: where the last frame was drawn from. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nos mesures du 08/12 (alors sous le nom supposé GET_GAMEPLAY_CAM_COORD) : 2,33 m derrière le joueur et 0,80 m plus haut, avec le testeur Lua de RVI.",
       "date": "2026-12-08",
       "ident": "0x13d4be90acad1fda"
     },
@@ -517,6 +517,1781 @@
       "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un entier de 32 bits en case 0 (le type de caméra), une case écrite en retour.",
       "date": "2026-12-08",
       "ident": "0x15b993b9a8320786"
+    },
+    {
+      "name": "ACTIVATE_PHYSICS",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x1444fbb70"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 52 EE FC 8E CF F8 1D 0F 48 89",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity)`: wakes its physics; at rest, they ignore a speed.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity)`: wakes its physics; at rest, they ignore a speed. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x0f1df8cf8efcee52"
+    },
+    {
+      "name": "ADD_EXPLOSION",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143c048a0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 61 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 40 C5 F8 10 08 C5 FA 10 40 38 C5",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (vec, i32 type, i32 0, f32 dégâts, bool son, bool invisible, f32 secousse)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (vec, i32 type, i32 0, f32 dégâts, bool son, bool invisible, f32 secousse) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xc5985661ac45da60"
+    },
+    {
+      "name": "ADD_VEHICLE_CUSTOM_ITEM",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a8cf40"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4E 7C 93 DD 34 57 F4",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (véhicule, u32 objet) ; composant d'apparence requis",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 objet) ; composant d'apparence requis Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xbaf45734dd937c4e"
+    },
+    {
+      "name": "APPLY_DAMAGE_TO_PED",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bd88b0"
+      },
+      "byte_signature": "56 57 55 53 48 83 EC 68 C5 F8 29 74 24 50 83 79 10 00 48 89 CE 0F 88 ?? ?? ?? ?? 48 8D 0D 0E BC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, i32 damage, i32 bone, -1 any, entity source, bool false, u32 weapon)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 damage, i32 bone, -1 any, entity source, bool false, u32 weapon)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x29c0e72b968ea831"
+    },
+    {
+      "name": "CHANGE_PLAYER_PED",
+      "namespace": "PLAYER",
+      "addresses": {
+        "1.0.2.1": "0x1444fcea0"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 5B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 30 C5 F8 10 40 08 83 78 20 00 44",
+      "params": null,
+      "returns": null,
+      "description": "`(u8 player, ped, bool, bool, bool) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u8 player, ped, bool, bool, bool) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x0ab768c90340657c"
+    },
+    {
+      "name": "CLEAR_PED_BLOOD_DAMAGE",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bc7ca0"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 4C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 75 04 31 C9 EB 0D 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 E8 ?? ?? ?? ?? 48 8D 0D F0 C7 F0 05",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "probable : groupe PED alphabétique (bloc CLEAR_), impl 0x145e8f500 efface toutes les zones (masque 0x7fff) d'un composant de dégâts ; appelée 2 fois sur le joueur au chargement",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : groupe PED alphabétique (bloc CLEAR_), impl 0x145e8f500 efface toutes les zones (masque 0x7fff) d'un composant de dégâts ; appelée 2 fois sur le joueur au chargement Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x5a5ba7e8701dd98a"
+    },
+    {
+      "name": "CLEAR_PED_ENV_DIRT",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bc7e70"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 4C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 75 04 31 C9 EB 0D 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 E8 ?? ?? ?? ?? 48 8D 0D 20 C6 F0 05",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "probable : impl 0x14583c730 remet à 0 deux triplets (+0x154, +0x20c) du composant 0x144e726b0 ; appelée au chargement",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : impl 0x14583c730 remet à 0 deux triplets (+0x154, +0x20c) du composant 0x144e726b0 ; appelée au chargement Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x597bad5a9a7a26aa"
+    },
+    {
+      "name": "CLEAR_PED_WETNESS",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bc8440"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 4C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 75 04 31 C9 EB 0D 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 E8 ?? ?? ?? ?? 48 8D 0D 50 C0 F0 05",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "probable : impl 0x145e8f480 remet à 0 +0x374 du composant 0x144e726b0 ; appelée au chargement",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : impl 0x145e8f480 remet à 0 +0x374 du composant 0x144e726b0 ; appelée au chargement Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xebd9415696accf5c"
+    },
+    {
+      "name": "CREATE_CHARACTER_INSTANCE",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bc9120"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 89 D9 8B 10 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 98 1C 89 B0 AE 26 7C 9A 48 89 08 EB B2 CC CC",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "own",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x9a7c26aeb0891c98"
+    },
+    {
+      "name": "DOES_ENTITY_EXIST",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c07510"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 14 29 D4 2B 88 E9 ?? ?? ?? ?? 08 EB B2 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "probable : (entité) -> bool",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd1f0e9882bd42914"
+    },
+    {
+      "name": "FILL_CLIP",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a8cd00"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 5E 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 78 10 48 8B 08 48 8B 40 08 48 89 4C 24 28 48 89 44 24 30 48 85 C9 74 0F 48 8D 4C 24 28 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 48 89 FA E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 8D 0D 7E 77",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xbac7810a17f0fd26"
+    },
+    {
+      "name": "GAME_STARTED",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x144462b80"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 78 21 48 8D 35 4E 19",
+      "params": [],
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x098b4fcd5ac5bbc7"
+    },
+    {
+      "name": "GET_AMMO_IN_CLIP",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a81cc0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 66 48 8D 0D ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 8B 06 48 8B 78 18 48 8B 58 10 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 48 89 DA 49 89 F8 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 7A FF 70 98 E9",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x767f0ae99870ff7a"
+    },
+    {
+      "name": "GET_CHARACTER_FROM_HASH",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bd3b00"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 89 D9 8B 10 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 A9 20 D2 EE 1A 39 F4 CF 48 89 08 EB B2 CC CC",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "own",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xcff4391aeed220a9"
+    },
+    {
+      "name": "GET_CLOCK_DAY_OF_WEEK",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd0dc0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 B3 D2 2F B2 89 FF 4C 80 48 89 08 EB C3 CC CC CC CC",
+      "params": [],
+      "returns": null,
+      "description": "probable (position)",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable (position) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x804cff89b22fd2b3"
+    },
+    {
+      "name": "GET_CLOSEST_VEHICLE",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a85a50"
+      },
+      "byte_signature": "56 57 53 48 83 EC 50 83 79 10 00 48 89 CE 78 57 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 30 48 8D 5C 24 40 C5 F8 10 00 C5 FA 10 50 10 8B 48 20 4C 8B 48 18 C5 F8 29 02 89 4C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 50 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 2A 0B 12 69",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (vecteur position, rayon, modèle u64, drapeaux) -> véhicule ; recherche spatiale 0x144aad680 (mode 0)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (vecteur position, rayon, modèle u64, drapeaux) -> véhicule ; recherche spatiale 0x144aad680 (mode 0) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x9bf5426069120b2a"
+    },
+    {
+      "name": "GET_CLOSEST_VEHICLE_XYZ",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a85ad0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 5C",
+      "params": null,
+      "returns": null,
+      "description": "probable : (x, y, z, rayon, modèle) -> véhicule, forme GTA V",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (x, y, z, rayon, modèle) -> véhicule, forme GTA V Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x0655b748bda840cc"
+    },
+    {
+      "name": "GET_CURRENT_PED_WEAPON",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a82950"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 4C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 20 00 44 8B 40 18 48 8B 50 10 41 0F 95 C1 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 B4 1B 78 C5 AB E2 5F 46 48 89 08 EB A2 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "`(ped, u32* out, i32 hand, bool) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32* out, i32 hand, bool) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x465fe2abc5781bb4"
+    },
+    {
+      "name": "GET_CURR_WEATHER_STATE",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e889d0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 30 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8B 40 10 48 8B 08 48 8B 50 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4D 86 39 F5 0D EB D0 CB 48 89 08 EB",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xcbd0eb0df539864d"
+    },
+    {
+      "name": "GET_ENTITY_ALPHA",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c097e0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9D",
+      "params": null,
+      "returns": null,
+      "description": "viper : (entité) -> i32",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (entité) -> i32 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb050d415e44afe9d"
+    },
+    {
+      "name": "GET_ENTITY_CAN_BE_DAMAGED",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c09b60"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8C 61 20 8A 02 FA 0F 0D 48 89 08 EB B2 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "sûr : !(composant dégâts +0x10 & 0x10)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : !(composant dégâts +0x10 & 0x10) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x0d0ffa028a20618c"
+    },
+    {
+      "name": "GET_ENTITY_HEADING",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c09ed0"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 5F 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 E8 ?? ?? ?? ?? 48 8B 46 08 48 8D 0D ?? ?? ?? ?? 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 6A 22 CF 3D F8 AA D0 91 48 89 08 EB 8F CC",
+      "params": null,
+      "returns": null,
+      "description": "`(entity) -> radians in [0, 2 pi)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> radians in [0, 2 pi)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x91d0aaf83dcf226a"
+    },
+    {
+      "name": "GET_ENTITY_HEALTH",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c09f50"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 78",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (entité) -> entier, arrondi façon GTA V",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x158c3f087dc97878"
+    },
+    {
+      "name": "GET_ENTITY_HEIGHT",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c0a020"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 63 48",
+      "params": null,
+      "returns": null,
+      "description": "probable : (entité, vecteur, bool, bool) -> flottant",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité, vecteur, bool, bool) -> flottant Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xbb8b4c8ad6921437"
+    },
+    {
+      "name": "GET_ENTITY_MAX_HEALTH",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c0a3e0"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 55 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9F A8 28 EA C3 F3 E8 ??",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (entité) -> entier (santé max du composant)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (entité) -> entier (santé max du composant) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x92e8f3c3ea28a89f"
+    },
+    {
+      "name": "GET_ENTITY_MODEL",
+      "namespace": "STREAMING",
+      "addresses": {
+        "1.0.2.1": "0x143c0a460"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0C 56 89",
+      "params": null,
+      "returns": null,
+      "description": "`(entity) -> u64`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> u64` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x6def2c9a2589560c"
+    },
+    {
+      "name": "GET_ENTITY_ROTATION",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c0a7b0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 4B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 8D 54 24 30 48 89 D9 C5 F8 10 00 44 8B 40 10 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 79 50 63 1F 70 4B D3 3C 48 89 08 EB A3 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "probable : (entité, ordre) -> vecteur",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité, ordre) -> vecteur Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x3cd34b701f635079"
+    },
+    {
+      "name": "GET_ENTITY_TYPE",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c0a9e0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 89 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 53",
+      "params": null,
+      "returns": null,
+      "description": "probable : (entité) -> 1 ped, 2 véhicule, 3 objet",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité) -> 1 ped, 2 véhicule, 3 objet Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x5b994b1f68096953"
+    },
+    {
+      "name": "GET_FINAL_RENDERED_CAM_FOV",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd2fd0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 46 08 48 89 F9 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 68 88 50 FB 95 70 AF",
+      "params": [],
+      "returns": null,
+      "description": "`() -> f32`: degrees, from bottom to top.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> f32`: degrees, from bottom to top. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe1af7095fb508868"
+    },
+    {
+      "name": "GET_FINAL_RENDERED_CAM_ROT",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd3090"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 89 D9 8B 10 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 42 7A D9 9F 35 D9 22 7A 48 89 08 EB B2 CC CC",
+      "params": null,
+      "returns": null,
+      "description": "`(i32 order) -> vector`: 2: pitch, roll and heading, radians.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32 order) -> vector`: 2: pitch, roll and heading, radians. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x7a22d9359fd97a42"
+    },
+    {
+      "name": "GET_FRAME_COUNT",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e85700"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 14 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 83 C4 20 5E C3 48 8B 06 48 B9 A7 56 20 88 3E FF 0E 03 48",
+      "params": [],
+      "returns": null,
+      "description": "probable : compteur qui monte d'un par image",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : compteur qui monte d'un par image Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_GAMEPLAY_CAM_ROT",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd1fc0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 89 D9 8B 10 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4A 2D AD FD 59 A8 D6 A7 48 89 08 EB B2 CC CC",
+      "params": null,
+      "returns": null,
+      "description": "viper : (i32 ordre) -> vecteur en radians, z = cap",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (i32 ordre) -> vecteur en radians, z = cap Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xa7d6a859fdad2d4a"
+    },
+    {
+      "name": "GET_GAME_TIMER",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e87e10"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 14 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 83 C4 20 5E C3 48 8B 06 48 B9 AB DD 80 41 83 A5 1C E8 ??",
+      "params": [],
+      "returns": null,
+      "description": "probable : millisecondes croissantes",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : millisecondes croissantes Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_MAX_AMMO",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a842e0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 65 48 8D 0D ?? ?? ?? ?? ?? 44 08 58 FB 48 8B 06 8B",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x85df36cc23e9edd3"
+    },
+    {
+      "name": "GET_PLAYER_PED",
+      "namespace": "PLAYER",
+      "addresses": {
+        "1.0.2.1": "0x1445013e0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? ?? 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 89 D9 8A 10 E8 ?? ?? ??",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (joueur entier) -> personnage",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (joueur entier) -> personnage Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x2dfe46c8d8a0daa1"
+    },
+    {
+      "name": "GET_PLAYER_VEHICLE",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a83e40"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F5 C1 B0 56",
+      "params": [],
+      "returns": null,
+      "description": "`() -> vehicle`: the one the player is in, else the last one.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vehicle`: the one the player is in, else the last one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x4696a1e656b0c1f5"
+    },
+    {
+      "name": "GET_PLAYER_WANTED_LEVEL",
+      "namespace": "PLAYER",
+      "addresses": {
+        "1.0.2.1": "0x144501fa0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 30 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 9F CC 75 D7 29 55 7E 8E 48 89 08 EB",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (clé de personnage joaat \"jason\"/\"lucia\") -> état 0x141b36c20(clé) +0x148",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (clé de personnage joaat \"jason\"/\"lucia\") -> état 0x141b36c20(clé) +0x148 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x8e7e5529d775cc9f"
+    },
+    {
+      "name": "GET_SHAPE_TEST_RESULT",
+      "namespace": "SHAPETEST",
+      "addresses": {
+        "1.0.2.1": "0x14445f390"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 4E 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 83 78 28 00 4C 8B 50 20 4C 8B 48 18 4C 8B 40",
+      "params": null,
+      "returns": null,
+      "description": "`(i32 test, bool* hit, vector* end, vector* normal, entity*, bool) -> i32`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32 test, bool* hit, vector* end, vector* normal, entity*, bool) -> i32` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xaef704e212175383"
+    },
+    {
+      "name": "GET_VEHICLE_CLASS_FROM_NAME",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a86280"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 31 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 89 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 70 5C 54 A3 E7 8B 5D 29 48 89 08",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (modèle) -> classe (infos +0x3da & 0x1f)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (modèle) -> classe (infos +0x3da & 0x1f) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x295d8be7a3545c70"
+    },
+    {
+      "name": "GET_VEHICLE_PART_STATE",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a83f70"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3F 48 8D 3D ?? ?? ?? ?? ?? ?? F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 63 3A 69 38 08 7A AB 67 48 89 08 EB AF",
+      "params": null,
+      "returns": null,
+      "description": "viper : (véhicule, u32 pièce) -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 pièce) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x67ab7a0838693a63"
+    },
+    {
+      "name": "GET_VEHICLE_PED_IS_IN",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144bf4fc0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 6A 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 78 10 48 8B 08 48 8B 40 08 48 89 4C 24 28 48 89 44 24 30 48 85 C9 74 0F 48 8D 4C 24 28 E8 ?? ?? ?? ?? 48 89 C2 EB 02 31 D2 85 FF 48 8D 7C 24 28 41 0F 95 C0 48 89 F9 E8 ?? ?? ?? ?? C5 F8 10 07 48 8B 46 08 48 8D 0D ?? ?? ?? ?? C5 F8 11 00 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 51 6E",
+      "params": null,
+      "returns": null,
+      "description": "sûr : (personnage, inclure le dernier) -> véhicule ; 0x140a88ac0(id d'entité, bool), handle 0x14512aea0",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (personnage, inclure le dernier) -> véhicule ; 0x140a88ac0(id d'entité, bool), handle 0x14512aea0 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x27c85a0306d96e51"
+    },
+    {
+      "name": "GET_VEHICLE_WHEEL_COUNT",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a87440"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0A D6 9F 9F 81 BA FE 3F 48 89 08 EB B3 CC CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "viper : (véhicule) -> i32",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule) -> i32 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x3ffeba819f9fd60a"
+    },
+    {
+      "name": "IS_AIM_CAM_ACTIVE",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd4100"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 2C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 90 BA 70 96 88 1F F6 46 48 89 08 EB C2 CC CC CC",
+      "params": [],
+      "returns": null,
+      "description": "viper : () -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : () -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x46f61f889670ba90"
+    },
+    {
+      "name": "IS_CONTROL_PRESSED",
+      "namespace": "PAD",
+      "addresses": {
+        "1.0.2.1": "0x144bcf600"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 34 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 8B 50 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 32 E4 5D 0C B5 A5 8D 6A",
+      "params": null,
+      "returns": null,
+      "description": "viper : (i32 pad, u32 joaat(\"INPUT_...\")) -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (i32 pad, u32 joaat(\"INPUT_...\")) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x6a8da5b50c5de432"
+    },
+    {
+      "name": "IS_MODEL_VALID",
+      "namespace": "STREAMING",
+      "addresses": {
+        "1.0.2.1": "0x1444605a0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 46 1E B1 D8 61 99 05 F3 48 89",
+      "params": null,
+      "returns": null,
+      "description": "sûr",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf3059961d8b11e46"
+    },
+    {
+      "name": "IS_PED_ARMED",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a89230"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 5C 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 78 10 48 8B 08 48 8B 40 08 48 89 4C 24 28 48 89 44 24 30 48 85 C9 74 0F 48 8D 4C 24 28 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 89 FA E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 8D 0D 50 B2 04 06",
+      "params": null,
+      "returns": null,
+      "description": "`(ped, i32 kinds) -> bool`: melee 1, guns 2, thrown 4",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 kinds) -> bool`: melee 1, guns 2, thrown 4 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf5c1568e3496f097"
+    },
+    {
+      "name": "IS_VEHICLE_ENGINE_ON",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a839c0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3C 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8A CF 52 E5 CF 13 36 D3 48 89 08 EB B2 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "`(vehicle) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd33613cfe552cf8a"
+    },
+    {
+      "name": "IS_VEHICLE_SEAT_FREE",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a8a720"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4E 3E AD 1F 1B 13 5B 35 48 89 08 EB AF",
+      "params": null,
+      "returns": null,
+      "description": "`(vehicle, i32 seat, -1 the driver's) -> bool`: it has that seat, and nobody is in it.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> bool`: it has that seat, and nobody is in it. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x355b131b1fad3e4e"
+    },
+    {
+      "name": "OUTFIT_ADD_ITEM",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e82810"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 50 08 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F7 11 78 01 C7 29 22",
+      "params": null,
+      "returns": null,
+      "description": "`(u32 outfit, u64 hash | variant << 32) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 outfit, u64 hash | variant << 32) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x702229c7017811f7"
+    },
+    {
+      "name": "OUTFIT_CAPTURE_PED",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e83710"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 00 87 6B AE 19 76 0C B5 48 89 08 EB AF",
+      "params": null,
+      "returns": null,
+      "description": "`(ped, u32 outfit) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 outfit) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb50c7619ae6b8700"
+    },
+    {
+      "name": "OUTFIT_CREATE",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8f4a0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 33",
+      "params": [],
+      "returns": null,
+      "description": "`() -> u32`, its low half 0xffff for none.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> u32`, its low half 0xffff for none. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf3c87e2f9f2ff6b1"
+    },
+    {
+      "name": "OUTFIT_RELEASE",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8ee50"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 27 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 32 74 10 51 47",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(u32 outfit)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 outfit)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x8d7fc24751107432"
+    },
+    {
+      "name": "OUTFIT_REMOVE_ITEM",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8f0b0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 34 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 8B 50 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 83 1F 6A 1C 34 59 54 01",
+      "params": null,
+      "returns": null,
+      "description": "viper : (u32 tenue, u32 hash) -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (u32 tenue, u32 hash) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x015459341c6a1f83"
+    },
+    {
+      "name": "OUTFIT_REQUEST_ID",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e84bb0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 40 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 24 48 89 D9 8B 10 E8 ?? ?? ?? ?? 48 8B 46 08 8B 4B 08 89 48 08 48 8B 0B 48 89 08 48 89 F9 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 B7 7F EE EE 8B 9F A0 AF 48 89 08",
+      "params": null,
+      "returns": null,
+      "description": "`(u32 outfit) -> 12 bytes in two slots`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 outfit) -> 12 bytes in two slots` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xafa09f8beeee7fb7"
+    },
+    {
+      "name": "OUTFIT_REQUEST_IS_LOADED",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e89020"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 40 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 28 8B 50 08 89 51 08 48 8B 00 48 89 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 DB 55 57 66 E9 ?? ?? ?? ?? 89 08 EB",
+      "params": null,
+      "returns": null,
+      "description": "`(request id in two slots) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(request id in two slots) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xfcb8dfe9665755db"
+    },
+    {
+      "name": "OUTFIT_SET_ITEM_VARIANT",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e93010"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 50 08 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 65 8A C9 1A 16 2F 6C",
+      "params": null,
+      "returns": null,
+      "description": "viper : (u32 tenue, u64 hash | variante << 32) -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (u32 tenue, u64 hash | variante << 32) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe06c2f161ac98a65"
+    },
+    {
+      "name": "PED_APPLY_OUTFIT_REQUEST",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e82a30"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 56 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 20 8B 48 18 83 78 20 00 89 4A 08",
+      "params": null,
+      "returns": null,
+      "description": "`(ped, request id in two slots, bool) -> bool`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, request id in two slots, bool) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x33e80177b03da5b6"
+    },
+    {
+      "name": "PED_IS_WEARING",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8bf70"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 09 DC 16 BD 32 8C 54 B9 48 89 08 EB AF",
+      "params": null,
+      "returns": null,
+      "description": "viper : (ped, u32) -> bool",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (ped, u32) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb9548c32bd16dc09"
+    },
+    {
+      "name": "PED_STRIP_ITEM",
+      "namespace": "OUTFIT",
+      "addresses": {
+        "1.0.2.1": "0x143e8f1d0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 18 16 B9 72 7E A3 1A",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (ped, u32 objet ou tenue)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (ped, u32 objet ou tenue) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd91aa37e72b91618"
+    },
+    {
+      "name": "REMOVE_VEHICLE_CUSTOM_ITEM",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a7e390"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 40 3C 63 B9 0A 72 D9",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (véhicule, u32 objet)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 objet) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf8d9720ab9633c40"
+    },
+    {
+      "name": "REMOVE_WEAPON_FROM_PED",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a8c470"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 51 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 70 10 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 89 F2 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 77 E7 75 DF 19 3F 80 FF 48 89 08 EB",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, u32 weapon)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 weapon)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xff803f19df75e777"
+    },
+    {
+      "name": "REQUEST_MODEL",
+      "namespace": "STREAMING",
+      "addresses": {
+        "1.0.2.1": "0x144460770"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 28 48 8D 3D ?? ?? ?? ?? ?? ?? F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 06 91 26 B5",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "sûr : (modèle u64), demande au gestionnaire de ressources (module 0xf)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (modèle u64), demande au gestionnaire de ressources (module 0xf) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd742b065b5269106"
+    },
+    {
+      "name": "RESET_ENTITY_ALPHA",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c11d20"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0B 61 B4 8B 54 26 86 B8 48 89",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (entité)",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb88626548bb4610b"
+    },
+    {
+      "name": "RESET_MILLISECONDS_PER_GAME_MINUTE",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd62d0"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 78 21 48 8D 35 FE E1",
+      "params": [],
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd20e6baf34f4cf18"
+    },
+    {
+      "name": "RESET_PARKED_VEHICLE_DENSITY",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a7fb90"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 78 21 48 8D 35 3E 49",
+      "params": [],
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xeddcdddd92a5c845"
+    },
+    {
+      "name": "RESET_RANDOM_VEHICLE_DENSITY",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a7f920"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 78 21 48 8D 35 AE 4B",
+      "params": [],
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x3210eacb106acab4"
+    },
+    {
+      "name": "SET_AMMO_IN_CLIP",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a8e1c0"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 65 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 78 18 48 8B 58 10 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 48 89 DA 41 89 F8 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 CB 56 2D 23 68 4B",
+      "params": null,
+      "returns": null,
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x29a34b68232d56cb"
+    },
+    {
+      "name": "SET_CHARACTER_COORDS",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bdaf40"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 40 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 30 48 8D 4C 24 20 C5 F8 10 40 10 C5 F8 29 02 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 48 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 90 52 38 A6 B6 3B D5 15 48 89 08 EB",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "own",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x15d53bb6a6385290"
+    },
+    {
+      "name": "SET_CLOCK_TIME",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd69a0"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 36 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 83 78 18 00 44 8B 40 10 8B 08 8B 50 08 41 0F 95 C1 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 60 3A AD C5 27 11",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(i32 hour, i32 minute, i32 second, bool false)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32 hour, i32 minute, i32 second, bool false)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x04d21127c5ad3a60"
+    },
+    {
+      "name": "SET_CURRENT_PED_WEAPON",
+      "namespace": "WEAPON",
+      "addresses": {
+        "1.0.2.1": "0x144a8eca0"
+      },
+      "byte_signature": "41 57 41 56 56 57 55 53 48 83 EC 48 83 79 10 00 48 89 CE 0F 88 ?? ?? ?? ?? 48 8D 0D 20 58 04 06",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, u32 weapon, bool, i32 hand, bool at once, bool forced, i32 mode)`: one it has",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 weapon, bool, i32 hand, bool at once, bool forced, i32 mode)`: one it has Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xab6883f352096d4d"
+    },
+    {
+      "name": "SET_CURR_WEATHER_STATE",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e92010"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 50 10 83 78 18 00 8B 08 8B 50 08 41 0F 95 C1 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 57 C3 C1 05 A2",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x5e2192a205c1c357"
+    },
+    {
+      "name": "SET_ENTITY_ALPHA",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c12e30"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 18 00 8B 50 10 41 0F 95 C0 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 D4 96 08 F2 58 84 61 E2 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, i32 0 to 255, bool)`: see-through.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32 0 to 255, bool)`: see-through. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe2618458f20896d4"
+    },
+    {
+      "name": "SET_ENTITY_CAN_BE_DAMAGED_BY_RELATIONSHIP_GROUP",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c132b0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 44 8B 40 18 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4E 50 0E F1 EA 1F B6 79 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "sûr : (entité, bool, groupe), mode 1",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (entité, bool, groupe), mode 1 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x79b61feaf10e504e"
+    },
+    {
+      "name": "SET_ENTITY_COLLISION",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c13540"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 41 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 83 78 18 00 C5 F8 10 00 41 0F 95 C0 83 78 10 00 C5 F8 29 01 0F 95 C2 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 37 F1 A7 1F A5 78 EC B7 48 89 08",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, on, keep physics)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, on, keep physics)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb7ec78a51fa7f137"
+    },
+    {
+      "name": "SET_ENTITY_COORDS",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c135b0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 64 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 40 48 8D 4C 24 30 C5 F8 10 48 10 83 78 28 00 C5 FA 10 40 38 44 8B 40 30 C5 FA 10 50 20 41 0F 95 C1 45 85 C0 C5 F8 29 0A C5 F8 10 08 C5 F8 29 09 C5 FA 11 44 24 28 0F 95 44 24 20 E8 ?? ?? ?? ?? ?? ?? F9 48 83 C4 58 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 A9 1C E7 F6 C3 0F DF A3",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "probable : (entité, vecteur, bool x4)",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (entité, vecteur, bool x4) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xa3df0fc3f6e71ca9"
+    },
+    {
+      "name": "SET_ENTITY_HEADING",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c13b80"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F9 63 D4 30 E4",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, radians)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, radians)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xba3b9ae430d463f9"
+    },
+    {
+      "name": "SET_ENTITY_HEALTH",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c13be0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 58 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8D 44 24 40 48 8D 4C 24 30 C5 F8 10 40 18 83 78 28 00 44 8B 50 30 41 0F 95 C1 45 85 D2 C4 C1 78 29 00 C5 F8 10 00 8B 50 10 C5 F8 29 01 0F 95 44 24 20 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 58 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 12 98 D8 53",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, i32, entity source, bool, bool as damage)`: as damage, 0 kills.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32, entity source, bool, bool as damage)`: as damage, 0 kills. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x742054ea53d89812"
+    },
+    {
+      "name": "SET_ENTITY_ONLY_DAMAGED_BY_PLAYER",
+      "namespace": "PLAYER",
+      "addresses": {
+        "1.0.2.1": "0x143c14980"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 97 67 CA",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, bool)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, bool)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xcf6a2bcfb8ca6797"
+    },
+    {
+      "name": "SET_ENTITY_ONLY_DAMAGED_BY_RELATIONSHIP_GROUP",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c149e0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 44 8B 40 18 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 5D 95 E0 93 FB 2E 52 0F 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "sûr : (entité, bool, groupe), mode 2",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Implémentation lue : sûr : (entité, bool, groupe), mode 2 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x0f522efb93e0955d"
+    },
+    {
+      "name": "SET_ENTITY_PROOFS",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c14ac0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 18 00 8B 50 10 41 0F 95 C0 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 63 F6 11 05 ?? ?? ?? ?? 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(entity, mask of eight protections, bool)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, mask of eight protections, bool)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x9076f4470511f663"
+    },
+    {
+      "name": "SET_MILLISECONDS_PER_GAME_MINUTE",
+      "namespace": "CLOCK",
+      "addresses": {
+        "1.0.2.1": "0x143cd7780"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 27 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 C7 24 11 FB 97",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(i32)`: how long an in-game minute lasts.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32)`: how long an in-game minute lasts. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb7253097fb1124c7"
+    },
+    {
+      "name": "SET_PARKED_VEHICLE_DENSITY",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a90870"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 17 C5 9A",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(f32)`: the same for parked vehicles.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: the same for parked vehicles. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe0650b81a99ac517"
+    },
+    {
+      "name": "SET_PED_COMBAT_ATTRIBUTES",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x143cd7a40"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 5B 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 78 18 8B 70 10 48 8B 08 48 8B 40 08 48 89 4C 24 28 48 89 44 24 30 48 85 C9 74 0F 48 8D 4C 24 28 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 85 FF 89 F2 41 0F 95 C0 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 8C",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf86a1fe660886b8c"
+    },
+    {
+      "name": "SET_PED_CONFIG_FLAG",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bd8670"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 18 00 8B 50 10 41 0F 95 C0 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 B3 01 EC E6 9C 3B BE 40 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x40be3b9ce6ec01b3"
+    },
+    {
+      "name": "SET_PED_POSTURE",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bda0c0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 5B 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 78 18 8B 70 10 48 8B 08 48 8B 40 08 48 89 4C 24 28 48 89 44 24 30 48 85 C9 74 0F 48 8D 4C 24 28 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 85 FF 89 F2 41 0F 95 C0 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4F",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, u32 posture, bool now)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 posture, bool now)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xd1e1c64df6dea04f"
+    },
+    {
+      "name": "SET_RANDOM_VEHICLE_DENSITY",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a8e170"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0C A5 BD",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(f32)`: at most this part of the game's moving traffic, until told otherwise.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: at most this part of the game's moving traffic, until told otherwise. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xfa3ff61b2cbda50c"
+    },
+    {
+      "name": "SET_VEHICLE_DIRT_LEVEL",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a95500"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 FC 83 51 BC 71",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xab0eae71bc5183fc"
+    },
+    {
+      "name": "SET_VEHICLE_TINT_RGB",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a90010"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 44 8B 48 20 44 8B 40 18 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 72 C9 37 6E 0E D4 72 F5 48 89 08 EB B1 CC CC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (véhicule, r, g, b)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, r, g, b) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xf572d40e6e37c972"
+    },
+    {
+      "name": "SET_VEHICLE_TYRES_CAN_BURST",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a94d40"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 16 5B 2F",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (véhicule, bool) ; false = pneus increvables",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, bool) ; false = pneus increvables Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xcaef901a142f5b16"
+    },
+    {
+      "name": "SET_VEHICLE_TYRE_FIXED",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a94ce0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 78 36 B9 94 FD F8 6D",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "viper : (véhicule, u32 roue 0..5)",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "gta5",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 roue 0..5) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe96df8fd94b93678"
+    },
+    {
+      "name": "SET_WEATHER_TYPE",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e920d0"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 5E 48 8D 3D ?? ?? ?? ?? 48 89",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x01f6a4a5a6e8b0e5"
+    },
+    {
+      "name": "SET_WEATHER_TYPE_OVERTIME",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e92070"
+      },
+      "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 31 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 50 10 C5 FA 10 48 08 8B 08 E8 ?? ??",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(u32 weather, f32 seconds, f32 0)`: blends into it.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 weather, f32 seconds, f32 0)`: blends into it. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xb271e5bc174bba1f"
+    },
+    {
+      "name": "SHUTDOWN_LOADING_SCREEN",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x144462b40"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 78 21 48 8D 35 8E 19",
+      "params": [],
+      "returns": [
+        "void"
+      ],
+      "description": "Rôle supposé d'après la native GTA V du même nom.",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x7779252003e86281"
+    },
+    {
+      "name": "START_SHAPE_TEST_LOS_PROBE_SYNC",
+      "namespace": "SHAPETEST",
+      "addresses": {
+        "1.0.2.1": "0x144462e00"
+      },
+      "byte_signature": "56 57 48 83 EC 68 83 79 10 00 48 89 CE 78 65 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 50 48 8D 4C 24 40 4C 8D 4C 24 30 C5 F8 10 48 10 44 8B 40 20 44 8B 50 38 C5 F8 10 40 28 C5 F8 29 0A C5 F8 10 08 C5 F8 29 09 C4 C1 78 29 01 44 89 54 24 20 E8 ?? ?? ?? ?? 48 8B 4E 08 48 98 48 89 01 48 89 F9 48 83 C4 68 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 27 F9 86 C8 79 AA E1",
+      "params": null,
+      "returns": null,
+      "description": "`(vector, vector, i32 what it hits, entity ignored, i32) -> i32`: 0 if there is no room for one.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vector, vector, i32 what it hits, entity ignored, i32) -> i32`: 0 if there is no room for one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x5ce1aa79c886f927"
+    },
+    {
+      "name": "TASK_LEAVE_ANY_VEHICLE",
+      "namespace": "TASK",
+      "addresses": {
+        "1.0.2.1": "0x1444c7440"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 44 8B 40 18 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 20 AB B2",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, i32 ms to wait, u32 flags)`: 8 is out at once.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms to wait, u32 flags)`: 8 is out at once. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xc090ddb8afb2ab20"
+    },
+    {
+      "name": "TASK_NAV_TO_COORD",
+      "namespace": "TASK",
+      "addresses": {
+        "1.0.2.1": "0x1444c8290"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 4A 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 30 48 8D 4C 24 20 C5 F8 10 40 10 C5 FA 10 58 28 C5 FA 10 50 20 C5 F8 29 02 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 48 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 3A BC",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, vector, f32 move blend ratio)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, vector, f32 move blend ratio)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0xe2890029cd45bc3a"
+    },
+    {
+      "name": "TASK_STAND_STILL",
+      "namespace": "TASK",
+      "addresses": {
+        "1.0.2.1": "0x1444c4c30"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 40 A0 B4 5E DC 53 94",
+      "params": null,
+      "returns": [
+        "void"
+      ],
+      "description": "`(ped, i32 ms, -1 for ever)`",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms, -1 for ever)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x679453dc5eb4a040"
+    },
+    {
+      "name": "VEHICLE_SEAT_OCCUPANT",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a85110"
+      },
+      "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 4B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 30 48 8D 54 24 20 48 89 D9 C5 F8 10 00 44 8B 40 10 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 DD 22 BF 44 99 AC 49 8F 48 89 08 EB A3 CC CC CC",
+      "params": null,
+      "returns": null,
+      "description": "`(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free.",
+      "lua_example": "",
+      "confidence": "tested",
+      "name_source": "own",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x8f49ac9944bf22dd"
+    },
+    {
+      "name": "WOULD_ENTITY_BE_OCCLUDED",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c18650"
+      },
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 40 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 54 24 20 C5 F8 10 40 08 48 8B 08 C5 F8",
+      "params": null,
+      "returns": null,
+      "description": "probable : (modèle, vecteur, bool) -> bool",
+      "lua_example": "",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : (modèle, vecteur, bool) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "date": "2026-12-08",
+      "ident": "0x6c00d67ecab9054d"
     }
   ]
 }

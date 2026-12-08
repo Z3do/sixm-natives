@@ -95,8 +95,10 @@ function validateOne(native, label) {
   if (typeof native.byte_signature !== 'string' || !BYTE_SIGNATURE_PATTERN.test(native.byte_signature)) {
     errors.push(`${label} : byte_signature doit être des octets en majuscules (« 48 8B ?? ») séparés par une espace`);
   }
-  if (!Array.isArray(native.params)) {
-    errors.push(`${label} : params doit être une liste`);
+  if (native.params === null) {
+    // Paramètres inconnus : la forme de l'appel est dans la description.
+  } else if (!Array.isArray(native.params)) {
+    errors.push(`${label} : params doit être une liste, ou null si inconnus`);
   } else {
     native.params.forEach((param, i) => {
       if (!param || typeof param.name !== 'string' || !param.name) {
@@ -107,8 +109,10 @@ function validateOne(native, label) {
       }
     });
   }
-  if (!Array.isArray(native.returns) || native.returns.length === 0) {
-    errors.push(`${label} : returns doit être une liste non vide (["void"] si rien)`);
+  if (native.returns === null) {
+    // Retours inconnus.
+  } else if (!Array.isArray(native.returns) || native.returns.length === 0) {
+    errors.push(`${label} : returns doit être une liste non vide (["void"] si rien), ou null si inconnus`);
   } else {
     native.returns.forEach((type, i) => {
       if (!RETURN_TYPES.includes(type)) {
@@ -182,7 +186,7 @@ export function signatureParts(native, style) {
   const parts = [];
   const push = (kind, text) => parts.push({ kind, text });
   if (style === 'lua') {
-    const results = native.returns.filter((type) => type !== 'void');
+    const results = (native.returns ?? []).filter((type) => type !== 'void');
     if (results.length > 0) {
       push('keyword', 'local ');
       results.forEach((_, i) => {
@@ -194,6 +198,10 @@ export function signatureParts(native, style) {
     push('type', native.namespace);
     push('punct', '.');
     push('name', native.name);
+    if (native.params === null) {
+      push('punct', '(…)');
+      return parts;
+    }
     push('punct', '(');
     native.params.forEach((p, i) => {
       if (i > 0) push('punct', ', ');
@@ -202,12 +210,16 @@ export function signatureParts(native, style) {
     push('punct', ')');
     return parts;
   }
-  native.returns.forEach((type, i) => {
+  (native.returns ?? ['?']).forEach((type, i) => {
     if (i > 0) push('punct', ', ');
     push('type', type);
   });
   push('punct', ' ');
   push('name', native.name);
+  if (native.params === null) {
+    push('punct', '(…);');
+    return parts;
+  }
   push('punct', '(');
   native.params.forEach((p, i) => {
     if (i > 0) push('punct', ', ');
