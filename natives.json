@@ -352,9 +352,9 @@
       ],
       "description": "Répare un véhicule.",
       "lua_example": "VEHICLE.SET_VEHICLE_FIXED(vehicle)",
-      "confidence": "assumed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1.",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1. Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : sur le véhicule du joueur : il est réparé, vu par le joueur.",
       "date": "2026-12-08",
       "ident": "0x562e51a9867eed7d"
     },
@@ -380,9 +380,9 @@
       ],
       "description": "Augmente la puissance d'un véhicule.",
       "lua_example": "VEHICLE.SET_VEHICLE_CHEAT_POWER_INCREASE(vehicle, 2.0)",
-      "confidence": "assumed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2.",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un handle en cases 0-1, un flottant en case 2. Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 2.0) puis 1.0 : le joueur sent la différence.",
       "date": "2026-12-08",
       "ident": "0xad41e5e73182066b"
     },
@@ -456,9 +456,9 @@
       ],
       "description": "Ralentit ou accélère le temps du jeu (1.0 = normal).",
       "lua_example": "MISC.SET_TIME_SCALE(0.5)",
-      "confidence": "assumed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un flottant en case 0.",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : un flottant en case 0. Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.3 puis 1.0 : le jeu ralentit puis reprend, vu par le joueur.",
       "date": "2026-12-08",
       "ident": "0xaf7ab7a9697d509f"
     },
@@ -900,13 +900,20 @@
         "1.0.2.1": "0x143c09ed0"
       },
       "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 5F 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 74 0F 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 EB 02 31 C9 E8 ?? ?? ?? ?? 48 8B 46 08 48 8D 0D ?? ?? ?? ?? 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 6A 22 CF 3D F8 AA D0 91 48 89 08 EB 8F CC",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
       "description": "`(entity) -> radians in [0, 2 pi)`",
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> radians in [0, 2 pi)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> radians in [0, 2 pi)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : sur le joueur, sert à avancer de 50 m devant lui : arrivée à 51 m, droit devant.",
       "date": "2026-12-08",
       "ident": "0x91d0aaf83dcf226a"
     },
@@ -1151,12 +1158,14 @@
       },
       "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F5 C1 B0 56",
       "params": [],
-      "returns": null,
+      "returns": [
+        "handle"
+      ],
       "description": "`() -> vehicle`: the one the player is in, else the last one.",
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vehicle`: the one the player is in, else the last one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vehicle`: the one the player is in, else the last one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : le véhicule rendu sert à toutes les actions véhicule de SixMenu, qui marchent.",
       "date": "2026-12-08",
       "ident": "0x4696a1e656b0c1f5"
     },
@@ -1619,7 +1628,12 @@
         "1.0.2.1": "0x143c11d20"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0B 61 B4 8B 54 26 86 B8 48 89",
-      "params": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1627,7 +1641,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : sur le joueur, le rend de nouveau visible.",
       "date": "2026-12-08",
       "ident": "0xb88626548bb4610b"
     },
@@ -1731,7 +1745,24 @@
         "1.0.2.1": "0x143cd69a0"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 36 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 83 78 18 00 44 8B 40 10 8B 08 8B 50 08 41 0F 95 C1 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 60 3A AD C5 27 11",
-      "params": null,
+      "params": [
+        {
+          "name": "hour",
+          "type": "int"
+        },
+        {
+          "name": "minute",
+          "type": "int"
+        },
+        {
+          "name": "second",
+          "type": "int"
+        },
+        {
+          "name": "p3",
+          "type": "bool"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1739,7 +1770,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32 hour, i32 minute, i32 second, bool false)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32 hour, i32 minute, i32 second, bool false)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0, 6, 12 et 18 h avec false : GET_CLOCK_HOURS rend aussitôt l'heure demandée.",
       "date": "2026-12-08",
       "ident": "0x04d21127c5ad3a60"
     },
@@ -1788,7 +1819,20 @@
         "1.0.2.1": "0x143c12e30"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 18 00 8B 50 10 41 0F 95 C0 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 D4 96 08 F2 58 84 61 E2 48 89 08 EB B1 CC CC",
-      "params": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "alpha",
+          "type": "int"
+        },
+        {
+          "name": "p2",
+          "type": "bool"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1796,7 +1840,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32 0 to 255, bool)`: see-through. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32 0 to 255, bool)`: see-through. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (joueur, 0, false) rend le joueur invisible selon lui.",
       "date": "2026-12-08",
       "ident": "0xe2618458f20896d4"
     },
@@ -1874,11 +1918,11 @@
       "returns": [
         "void"
       ],
-      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 conviennent pour déplacer le joueur. Ne pas l'appeler sur un personnage assis dans un véhicule : le jeu s'arrête aussitôt.",
+      "description": "Place une entité à une position. Le rôle des quatre derniers paramètres (flottant, booléen, booléen, flottant) est inconnu : 0.0, false, false, 0.0 déplacent bien le joueur, mais un déplacement à l'horizontale a figé le jeu deux fois sous RVI. Ne pas l'appeler sur un personnage assis dans un véhicule : le jeu s'arrête aussitôt.",
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), 0.0, false, false, 0.0)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après le saut de 7 km, le jeu s'est figé sous RVI quelques secondes plus tard, cause non établie. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40).",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après un déplacement à l'horizontale (7 km, puis 50 m), le jeu s'est figé sous RVI (plus aucune image), puis sa sentinelle l'a fait planter environ 30 s plus tard ; deux sauts de 5 m vers le haut sont passés sans problème. Cause non établie : les valeurs 0.0, false, false, 0.0 des quatre derniers paramètres sont peut-être en cause. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40).",
       "date": "2026-12-08",
       "ident": "0xa3df0fc3f6e71ca9"
     },
@@ -1908,7 +1952,28 @@
         "1.0.2.1": "0x143c13be0"
       },
       "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 58 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8D 44 24 40 48 8D 4C 24 30 C5 F8 10 40 18 83 78 28 00 44 8B 50 30 41 0F 95 C1 45 85 D2 C4 C1 78 29 00 C5 F8 10 00 8B 50 10 C5 F8 29 01 0F 95 44 24 20 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 58 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 12 98 D8 53",
-      "params": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "health",
+          "type": "int"
+        },
+        {
+          "name": "source",
+          "type": "handle"
+        },
+        {
+          "name": "p3",
+          "type": "bool"
+        },
+        {
+          "name": "asDamage",
+          "type": "bool"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1916,7 +1981,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32, entity source, bool, bool as damage)`: as damage, 0 kills. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, i32, entity source, bool, bool as damage)`: as damage, 0 kills. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (joueur, 170, joueur, false, false) : GET_ENTITY_HEALTH rend 170.",
       "date": "2026-12-08",
       "ident": "0x742054ea53d89812"
     },
@@ -1965,7 +2030,20 @@
         "1.0.2.1": "0x143c14ac0"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 3D 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 18 00 8B 50 10 41 0F 95 C0 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 63 F6 11 05 ?? ?? ?? ?? 48 89 08 EB B1 CC CC",
-      "params": null,
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "proofs",
+          "type": "int"
+        },
+        {
+          "name": "p2",
+          "type": "bool"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1973,7 +2051,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, mask of eight protections, bool)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, mask of eight protections, bool)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (joueur, 255, false) rend le joueur invincible selon lui ; 0 l'annule.",
       "date": "2026-12-08",
       "ident": "0x9076f4470511f663"
     },
@@ -1984,7 +2062,12 @@
         "1.0.2.1": "0x143cd7780"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 27 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 C7 24 11 FB 97",
-      "params": null,
+      "params": [
+        {
+          "name": "milliseconds",
+          "type": "int"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -1992,7 +2075,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32)`: how long an in-game minute lasts. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(i32)`: how long an in-game minute lasts. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 100 : le joueur voit la journée défiler.",
       "date": "2026-12-08",
       "ident": "0xb7253097fb1124c7"
     },
@@ -2003,7 +2086,12 @@
         "1.0.2.1": "0x144a90870"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 17 C5 9A",
-      "params": null,
+      "params": [
+        {
+          "name": "density",
+          "type": "float"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -2011,7 +2099,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: the same for parked vehicles. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: the same for parked vehicles. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté.",
       "date": "2026-12-08",
       "ident": "0xe0650b81a99ac517"
     },
@@ -2079,7 +2167,12 @@
         "1.0.2.1": "0x144a8e170"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 29 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0C A5 BD",
-      "params": null,
+      "params": [
+        {
+          "name": "density",
+          "type": "float"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -2087,7 +2180,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: at most this part of the game's moving traffic, until told otherwise. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: at most this part of the game's moving traffic, until told otherwise. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté.",
       "date": "2026-12-08",
       "ident": "0xfa3ff61b2cbda50c"
     },
@@ -2098,15 +2191,24 @@
         "1.0.2.1": "0x144a95500"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 FA 10 48 10 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 FC 83 51 BC 71",
-      "params": null,
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "dirt",
+          "type": "float"
+        }
+      ],
       "returns": [
         "void"
       ],
       "description": "viper",
       "lua_example": "",
-      "confidence": "read",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 0.0) : le véhicule est nettoyé, vu par le joueur.",
       "date": "2026-12-08",
       "ident": "0xab0eae71bc5183fc"
     },
@@ -2136,15 +2238,24 @@
         "1.0.2.1": "0x144a94d40"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 16 5B 2F",
-      "params": null,
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "canBurst",
+          "type": "bool"
+        }
+      ],
       "returns": [
         "void"
       ],
       "description": "viper : (véhicule, bool) ; false = pneus increvables",
       "lua_example": "",
-      "confidence": "read",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, bool) ; false = pneus increvables Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, bool) ; false = pneus increvables Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, false) puis true : le joueur rapporte que ça marche.",
       "date": "2026-12-08",
       "ident": "0xcaef901a142f5b16"
     },
@@ -2248,7 +2359,20 @@
         "1.0.2.1": "0x1444c7440"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 44 8B 40 18 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 20 AB B2",
-      "params": null,
+      "params": [
+        {
+          "name": "ped",
+          "type": "handle"
+        },
+        {
+          "name": "delay",
+          "type": "int"
+        },
+        {
+          "name": "flags",
+          "type": "int"
+        }
+      ],
       "returns": [
         "void"
       ],
@@ -2256,7 +2380,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms to wait, u32 flags)`: 8 is out at once. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms to wait, u32 flags)`: 8 is out at once. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (joueur, 0, 0) : le joueur sort du véhicule.",
       "date": "2026-12-08",
       "ident": "0xc090ddb8afb2ab20"
     },
@@ -2305,13 +2429,24 @@
         "1.0.2.1": "0x144a85110"
       },
       "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 4B 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 30 48 8D 54 24 20 48 89 D9 C5 F8 10 00 44 8B 40 10 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 10 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 DD 22 BF 44 99 AC 49 8F 48 89 08 EB A3 CC CC CC",
-      "params": null,
-      "returns": null,
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "seat",
+          "type": "int"
+        }
+      ],
+      "returns": [
+        "handle"
+      ],
       "description": "`(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free.",
       "lua_example": "",
       "confidence": "tested",
       "name_source": "own",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : places -1 à 6 du véhicule du joueur, comparées au handle du joueur pour savoir s'il est assis.",
       "date": "2026-12-08",
       "ident": "0x8f49ac9944bf22dd"
     },
