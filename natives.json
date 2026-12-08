@@ -282,7 +282,7 @@
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 32 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8B 08 E8 ?? ?? ?? ?? 48 8B 4E 08 0F B6 C0 48 89 01 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 98 9D B0 CA F5 24 18 D2",
       "params": [
         {
-          "name": "modelKey",
+          "name": "model",
           "type": "int64"
         }
       ],
@@ -291,9 +291,9 @@
       ],
       "description": "Rend vrai si la clé de modèle désigne un véhicule. Dans GTA VI, un modèle se désigne par une clé de 64 bits (64 bits de poids faible de MurmurHash3_x64_128, graine 0, du nom en minuscules, d'après Kerosene).",
       "lua_example": "local ok = STREAMING.IS_MODEL_A_VEHICLE(0x6B13B6B43F959856)",
-      "confidence": "assumed",
+      "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Nom prouvé par hachage (08/12/2026) : l'identifiant 0xd21824f5cab09d98 vaut NOT(rotl64(h, 32)), où h = 0x354f62672de7db0a est le hachage de STREAMING.IS_MODEL_A_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_A_VEHICLE ») = 0xfffc85d4, le hachage des versions PS3/360.",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Nom prouvé par hachage (08/12/2026) : l'identifiant 0xd21824f5cab09d98 vaut NOT(rotl64(h, 32)), où h = 0x354f62672de7db0a est le hachage de STREAMING.IS_MODEL_A_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_A_VEHICLE ») = 0xfffc85d4, le hachage des versions PS3/360. Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Rend vrai pour 0xb65a13c589daa389 (modèle vu dans une création du jeu) et 0x65a46d35b8a9cfad (lu par GET_ENTITY_MODEL sur une voiture) ; les deux apparaissent ensuite comme véhicules.",
       "date": "2026-12-08",
       "ident": "0xd21824f5cab09d98"
     },
@@ -1008,13 +1008,20 @@
         "1.0.2.1": "0x143c0a460"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 4E 08 48 89 01 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0C 56 89",
-      "params": null,
-      "returns": null,
-      "description": "`(entity) -> u64`",
-      "lua_example": "",
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        }
+      ],
+      "returns": [
+        "int64"
+      ],
+      "description": "Rend la clé de modèle (64 bits) d'une entité : personnage, véhicule ou objet.",
+      "lua_example": "local model = STREAMING.GET_ENTITY_MODEL(vehicle)",
       "confidence": "tested",
       "name_source": "hash",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> u64` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom proposé : OpenRAGE la nomme GET_ENTITY_KIT (confiance « medium ») : elle suivrait le modèle de l'entité jusqu'à son kit (catalogue de vêtements). Nom prouvé par hachage (08/12/2026) : l'identifiant 0x6def2c9a2589560c vaut NOT(rotl64(h, 32)), où h = 0xda76a9f39210d365 est le hachage de ENTITY.GET_ENTITY_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_MODEL ») = 0xdafcb3ec, le hachage des versions PS3/360.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity) -> u64` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom proposé : OpenRAGE la nomme GET_ENTITY_KIT (confiance « medium ») : elle suivrait le modèle de l'entité jusqu'à son kit (catalogue de vêtements). Nom prouvé par hachage (08/12/2026) : l'identifiant 0x6def2c9a2589560c vaut NOT(rotl64(h, 32)), où h = 0xda76a9f39210d365 est le hachage de ENTITY.GET_ENTITY_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_MODEL ») = 0xdafcb3ec, le hachage des versions PS3/360. Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Sur le dernier véhicule du joueur, elle rend 0x65a46d35b8a9cfad, qu'IS_MODEL_A_VEHICLE reconnaît comme un véhicule et dont la création asynchrone (0x144a80260) fait apparaître une copie.",
       "date": "2026-12-08",
       "ident": "0x6def2c9a2589560c"
     },
@@ -18766,6 +18773,23 @@
       "evidence": "Pas de nom prouvé : l'identifiant n'est lié à aucune native de RDR2 ni de GTA V. Son code lit le flottant +0xA4 du composant d'apparence 0x16 du véhicule, le champ qu'écrit SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Après SET_VEHICLE_DIRT_LEVEL(véhicule, 1.0) elle rend 1,00, après (véhicule, 0.0) elle rend 0,00, à chaque essai.",
       "date": "2026-12-08",
       "ident": "0x08dec77710f86aaa"
+    },
+    {
+      "name": "_0xE964952958DEF7B3",
+      "namespace": "VEHICLE",
+      "addresses": {
+        "1.0.2.1": "0x144a80260"
+      },
+      "byte_signature": "56 57 48 81 EC 88 00 00 00 83 79 10 00 48 89 CE 78 5B",
+      "params": null,
+      "returns": null,
+      "description": "Fait apparaître un véhicule : création asynchrone, la voiture arrive un peu après (là où GTA V avait CREATE_VEHICLE ; scripthook-vi la nomme VI_CREATE_VEHICLE_ASYNC, nom non prouvé). 14 cases d'argument : un bloc de 12 = clé de modèle (64 bits), 0, 0, 0xFFFFFFFF00000000, position (vector3, 2 cases), cap en radians (flottant), 0xFFFFFFFF00010100, 0, 0, 0xBF80000000000000, 0 ; puis 0 (aucun jeton d'annulation) et le jeton de type de tâche. Rend l'adresse de la tâche (1 case). Pas besoin de charger le modèle avant. ATTENTION : le jeton de type dépend du script en cours ; 0xB0FD n'est valable que juste après la native 0x1444c02b0 (script 000046). Appelée ailleurs, elle peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
+      "lua_example": "-- Action SixMenu ancrée : { label = \"Voiture\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, 0, 0, 0xFFFFFFFF00000000, vector3(x, y, z), heading + 0.0,\n  0xFFFFFFFF00010100, 0, 0, 0xBF80000000000000, 0, 0, 0xB0FD }\nlocal task = native.call(0x144a80260, cells, 1)[1]",
+      "confidence": "tested",
+      "name_source": "ident",
+      "evidence": "Pas de nom prouvé : l'identifiant 0xe964952958def7b3 n'est lié à aucune native de RDR2 ni de GTA V. Placée là où le code range CreateVehicle (scripthook-vi). Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : le wrapper du script 000046 remplit le bloc et passe 0xB0FD, que le moteur compare au module de script de la trame en cours (0x14192D3C0, 0x1403dd2e0). Le jeu l'appelle 23 fois en 7 min de balade (journal des natives du 08/12). Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Modèles 0xb65a13c589daa389 et 0x65a46d35b8a9cfad (copie de la voiture du joueur), 6 m devant le joueur, cap du joueur : les voitures apparaissent, sans plantage ; chaque appel rend une adresse de tâche (0xd3046e168, 0xd3046e1a8, puis de nouveau 0xd3046e168, signe que la première tâche était terminée).",
+      "date": "2026-12-08",
+      "ident": "0xe964952958def7b3"
     }
   ]
 }
