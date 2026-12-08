@@ -1222,7 +1222,7 @@
     {"ident":"0xe903678cc2989c3d","address":"0x143cd1d20","args":1,"rets":1,"calls":5,"scripts":4,"name":null},
     {"ident":"0xab054f7e44472d20","address":"0x143cd1d70","args":1,"rets":1,"calls":11,"scripts":3,"name":null},
     {"ident":"0xfa14ce15c4beba70","address":"0x143cd1de0","args":2,"rets":1,"calls":4,"scripts":1,"name":null},
-    {"ident":"0xf467a691a6acdfdf","address":"0x143cd1e40","args":0,"rets":2,"calls":31,"scripts":20,"name":null},
+    {"ident":"0xf467a691a6acdfdf","address":"0x143cd1e40","args":0,"rets":2,"calls":31,"scripts":20,"name":"GET_GAMEPLAY_CAM_COORD"},
     {"ident":"0x311391af095691a5","address":"0x143cd1ea0","args":0,"rets":1,"calls":10,"scripts":4,"name":null},
     {"ident":"0xfb7667553b540ac9","address":"0x143cd1f00","args":0,"rets":1,"calls":13,"scripts":8,"name":null},
     {"ident":"0x57fc07d866552144","address":"0x143cd1f60","args":0,"rets":1,"calls":6,"scripts":4,"name":null},

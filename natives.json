@@ -203,7 +203,7 @@
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_GAMEPLAY_CAM_COORD) et qui avance quand il marche. Autre nom proposé : OpenRAGE la nomme GET_LOCAL_PLAYER_PED (confiance « low ») : sans argument, elle construit un handle à partir du pointeur global du personnage du joueur.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_FINAL_RENDERED_CAM_COORD) et qui avance quand il marche. Autre nom proposé : OpenRAGE la nomme GET_LOCAL_PLAYER_PED (confiance « low ») : sans argument, elle construit un handle à partir du pointeur global du personnage du joueur.",
       "date": "2026-12-08",
       "ident": "0x6471f11ff69d8a77"
     },
@@ -231,7 +231,7 @@
       "lua_example": "local pos = ENTITY.GET_ENTITY_COORDS(PLAYER.PLAYER_PED_ID(), false)\nprint(pos.x, pos.y, pos.z)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : avec PLAYER_PED_ID() et false, rend (-2304.97, -5896.20, 2.48), à 2,33 m à l'horizontale et 0,80 m sous la caméra (GET_GAMEPLAY_CAM_COORD, même instant) ; avec un handle nul, rend (0, 0, 0). Le jeu l'appelle 25 636 fois en quelques minutes avec le handle du joueur et un booléen, comme GET_ENTITY_COORDS(entity, alive) de GTA V. Signature allongée à 128 octets : une native jumelle a le même début.",
+      "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : avec PLAYER_PED_ID() et false, rend (-2304.97, -5896.20, 2.48), à 2,33 m à l'horizontale et 0,80 m sous la caméra (GET_FINAL_RENDERED_CAM_COORD, même instant) ; avec un handle nul, rend (0, 0, 0). Le jeu l'appelle 25 636 fois en quelques minutes avec le handle du joueur et un booléen, comme GET_ENTITY_COORDS(entity, alive) de GTA V. Signature allongée à 128 octets : une native jumelle a le même début.",
       "date": "2026-12-08",
       "ident": "0x6c660bb25792a0f9"
     },
@@ -250,9 +250,28 @@
       "lua_example": "local cam = CAM.GET_FINAL_RENDERED_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vector`: where the last frame was drawn from. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nos mesures du 08/12 (alors sous le nom supposé GET_GAMEPLAY_CAM_COORD) : 2,33 m derrière le joueur et 0,80 m plus haut, avec le testeur Lua de RVI.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vector`: where the last frame was drawn from. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nos mesures du 08/12 (alors sous le nom supposé GET_GAMEPLAY_CAM_COORD) : 2,33 m derrière le joueur et 0,80 m plus haut, avec le testeur Lua de RVI. La vraie GET_GAMEPLAY_CAM_COORD est à 0x143cd1e40 (scripthook-vi et le coéquipier de SixM).",
       "date": "2026-12-08",
       "ident": "0x13d4be90acad1fda"
+    },
+    {
+      "name": "GET_GAMEPLAY_CAM_COORD",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd1e40"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 DF DF AC A6 91 A6 67 F4",
+      "params": [],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend la position de la caméra de jeu (celle qui suit le joueur).",
+      "lua_example": "local cam = CAM.GET_GAMEPLAY_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
+      "confidence": "assumed",
+      "name_source": "gta5",
+      "evidence": "Nom donné par scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu (clé CommandGetGameplayCamCoord), et par le coéquipier de SixM (divergences.txt, 08/12/2026). Même enveloppe que GET_FINAL_RENDERED_CAM_COORD (aucun argument, un vecteur rendu). Les scripts du jeu l'appellent 31 fois dans 20 scripts, sans argument, et attendent 2 cases (un vecteur). Pas encore appelée par nous.",
+      "date": "2026-12-08",
+      "ident": "0xf467a691a6acdfdf"
     },
     {
       "name": "IS_MODEL_A_VEHICLE",
@@ -552,7 +571,7 @@
       "lua_example": "",
       "confidence": "read",
       "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (vec, i32 type, i32 0, f32 dégâts, bool son, bool invisible, f32 secousse) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (vec, i32 type, i32 0, f32 dégâts, bool son, bool invisible, f32 secousse) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nom officiel probable : ADD_EXPLOSION_WITH_USER_VFX (scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu, clé CommandAddExplosionWithUserVfx) : un hash d'effet en plus des arguments d'ADD_EXPLOSION.",
       "date": "2026-12-08",
       "ident": "0xc5985661ac45da60"
     },
@@ -607,7 +626,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u8 player, ped, bool, bool, bool) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u8 player, ped, bool, bool, bool) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _CHANGE_PLAYER_TO_PED (repris du catalogue vi-natives).",
       "date": "2026-12-08",
       "ident": "0x0ab768c90340657c"
     },
@@ -681,7 +700,7 @@
       "lua_example": "",
       "confidence": "assumed",
       "name_source": "own",
-      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _CREATE_PERSISTENT_CHARACTER (nom de la communauté).",
       "date": "2026-12-08",
       "ident": "0x9a7c26aeb0891c98"
     },
@@ -751,7 +770,7 @@
       "lua_example": "",
       "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _GET_AMMO_IN_CLIP_BY_INVENTORY_UID (nom de la communauté : personnage, munitions, identifiant d'inventaire).",
       "date": "2026-12-08",
       "ident": "0x767f0ae99870ff7a"
     },
@@ -768,7 +787,7 @@
       "lua_example": "",
       "confidence": "assumed",
       "name_source": "own",
-      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse relevée, rôle supposé d'après le nom GTA V. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme VI_GET_PERSISTENT_CHARACTER ; d'après leur lecture, elle trouve le personnage persistant de ce hash sans le créer et rend zéro s'il n'existe pas.",
       "date": "2026-12-08",
       "ident": "0xcff4391aeed220a9"
     },
@@ -1113,7 +1132,7 @@
       "lua_example": "",
       "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : millisecondes croissantes Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : millisecondes croissantes Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse GET_SYSTEM_TIME, d'après l'ordre des fonctions internes du jeu (clé CommandGetSystemTime), et place GET_GAME_TIMER à 0x143e85810, qu'il a lue.",
       "date": "2026-12-08"
     },
     {
@@ -1165,7 +1184,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vehicle`: the one the player is in, else the last one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : le véhicule rendu sert à toutes les actions véhicule de SixMenu, qui marchent.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> vehicle`: the one the player is in, else the last one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : le véhicule rendu sert à toutes les actions véhicule de SixMenu, qui marchent. Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme VI_GET_PLAYERS_LAST_VEHICLE_B : même code que GET_PLAYERS_LAST_VEHICLE (0x144501530), qui rend le véhicule où est le joueur, sinon le dernier qu'il a occupé.",
       "date": "2026-12-08",
       "ident": "0x4696a1e656b0c1f5"
     },
@@ -1248,9 +1267,9 @@
       "returns": null,
       "description": "sûr : (personnage, inclure le dernier) -> véhicule ; 0x140a88ac0(id d'entité, bool), handle 0x14512aea0",
       "lua_example": "",
-      "confidence": "read",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Implémentation lue : sûr : (personnage, inclure le dernier) -> véhicule ; 0x140a88ac0(id d'entité, bool), handle 0x14512aea0 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Implémentation lue : sûr : (personnage, inclure le dernier) -> véhicule ; 0x140a88ac0(id d'entité, bool), handle 0x14512aea0 Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse GET_VEHICLE_PED_IS_ENTERING, d'après l'ordre des fonctions internes du jeu (clé CommandGetVehiclePedIsEntering) : le véhicule dans lequel le personnage est en train de monter.",
       "date": "2026-12-08",
       "ident": "0x27c85a0306d96e51"
     },
@@ -1316,9 +1335,9 @@
       "returns": null,
       "description": "sûr",
       "lua_example": "",
-      "confidence": "read",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Implémentation lue : sûr Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Implémentation lue : sûr Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) place IS_MODEL_VALID à 0x14445f9b0, d'après l'ordre des fonctions internes du jeu (clé CommandIsModelValid), et nomme celle-ci _IS_MODEL_AN_OBJECT (nom de la communauté).",
       "date": "2026-12-08",
       "ident": "0xf3059961d8b11e46"
     },
@@ -1403,7 +1422,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "own",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 outfit) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 outfit) -> bool` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _COPY_PED_OUTFIT_TO_COLLECTION (repris du catalogue vi-natives).",
       "date": "2026-12-08",
       "ident": "0xb50c7619ae6b8700"
     },
@@ -1420,7 +1439,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "own",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> u32`, its low half 0xffff for none. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `() -> u32`, its low half 0xffff for none. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _REQUEST_OUTFIT_COLLECTION (repris du catalogue vi-natives).",
       "date": "2026-12-08",
       "ident": "0xf3c87e2f9f2ff6b1"
     },
@@ -1439,7 +1458,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "own",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 outfit)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(u32 outfit)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _RELEASE_OUTFIT_COLLECTION (repris du catalogue vi-natives).",
       "date": "2026-12-08",
       "ident": "0x8d7fc24751107432"
     },
@@ -1456,7 +1475,7 @@
       "lua_example": "",
       "confidence": "read",
       "name_source": "own",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (u32 tenue, u32 hash) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (u32 tenue, u32 hash) -> bool Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _REMOVE_OUTFIT_COLLECTION_ITEM (repris du catalogue vi-natives).",
       "date": "2026-12-08",
       "ident": "0x015459341c6a1f83"
     },
@@ -1596,9 +1615,9 @@
       ],
       "description": "`(ped, u32 weapon)`",
       "lua_example": "",
-      "confidence": "tested",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 weapon)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, u32 weapon)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Retirée des natives attestées le 08/12/2026 : seule la parole de SixM la disait testée, et scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse SET_PED_DROPS_INVENTORY_WEAPON, d'après l'ordre des fonctions internes du jeu (clé CommandPedDropsInventoryWeapon : personnage, arme, position, booléen). À vérifier en jeu : l'arme disparaît-elle ou tombe-t-elle au sol ?",
       "date": "2026-12-08",
       "ident": "0xff803f19df75e777"
     },
@@ -1615,9 +1634,9 @@
       ],
       "description": "sûr : (modèle u64), demande au gestionnaire de ressources (module 0xf)",
       "lua_example": "",
-      "confidence": "read",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Implémentation lue : sûr : (modèle u64), demande au gestionnaire de ressources (module 0xf) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Implémentation lue : sûr : (modèle u64), demande au gestionnaire de ressources (module 0xf) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Contestée : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse SET_MODEL_AS_NO_LONGER_NEEDED, d'après l'ordre des fonctions internes du jeu (clé CommandMarkModelAsNoLongerNeeded), et place REQUEST_MODEL à 0x144461060 (clé CommandRequestModel). Ne pas s'en servir pour charger un modèle avant vérification.",
       "date": "2026-12-08",
       "ident": "0xd742b065b5269106"
     },
@@ -1878,7 +1897,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, on, keep physics)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(entity, on, keep physics)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nom officiel probable : SET_ENTITY_COMPLETELY_DISABLE_COLLISION (scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu, clé CommandSetEntityCompletelyDisableCollision, même forme : entité, booléen, garder la physique) ; il place SET_ENTITY_COLLISION à 0x143c134d0.",
       "date": "2026-12-08",
       "ident": "0xb7ec78a51fa7f137"
     },
@@ -1922,7 +1941,7 @@
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()\nlocal pos = ENTITY.GET_ENTITY_COORDS(ped, true)\nlocal heading = ENTITY.GET_ENTITY_HEADING(ped)\nENTITY.SET_ENTITY_COORDS(ped, native.vec3(pos.x, pos.y, pos.z + 5.0), heading, false, true, -1.0)",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après un déplacement à l'horizontale (7 km, puis 50 m), le jeu s'est figé sous RVI (plus aucune image), puis sa sentinelle l'a fait planter environ 30 s plus tard ; deux sauts de 5 m vers le haut sont passés sans problème. Cause non établie : les valeurs 0.0, false, false, 0.0 des quatre derniers paramètres sont peut-être en cause. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40). Les 746 scripts du jeu l'appellent 432 fois (94 scripts) : la dernière valeur est toujours -1.0 ; les deux booléens valent false, true dans 293 appels, true, true dans 37, false, false dans 19 ; la case 4 vient de GET_ENTITY_HEADING dans 11 appels, sinon d'un angle en radians (-0.726, -2.97, 3.0…).",
+      "evidence": "Testée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) : sur le joueur, visé (-1939, -5507, 7), arrivé (-1938.9, -5507.2, 7.5) ; visé (23, 1198, 40) à 7 km, arrivé (22.8, 1198.5, 40.0), positions relues aussitôt avec GET_ENTITY_COORDS. Forme lue dans le code de la native : l'entité et le vecteur (cases 0 à 3) passent par adresse, puis un flottant (case 4), deux booléens (cases 5 et 6) et un flottant (case 7) ; la forme supposée d'abord (entité, vecteur, quatre booléens) ne correspond pas. Après un déplacement à l'horizontale (7 km, puis 50 m), le jeu s'est figé sous RVI (plus aucune image), puis sa sentinelle l'a fait planter environ 30 s plus tard ; deux sauts de 5 m vers le haut sont passés sans problème. Cause non établie : les valeurs 0.0, false, false, 0.0 des quatre derniers paramètres sont peut-être en cause. Appelée sur le joueur assis dans un véhicule (saut de 5 m vers le haut), le jeu s'est arrêté dans la même seconde par son propre gestionnaire de crash (08/12/2026, 12 h 40). Les 746 scripts du jeu l'appellent 432 fois (94 scripts) : la dernière valeur est toujours -1.0 ; les deux booléens valent false, true dans 293 appels, true, true dans 37, false, false dans 19 ; la case 4 vient de GET_ENTITY_HEADING dans 11 appels, sinon d'un angle en radians (-0.726, -2.97, 3.0…). Autre nom : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) la nomme _SET_ENTITY_COORDS_AND_HEADING_NO_OFFSET (nom de la communauté, même forme que la nôtre, avec l'orientation) et place SET_ENTITY_COORDS à 0x143c13760 (entité, position, quatre booléens, un réel), qu'il a lue.",
       "date": "2026-12-08",
       "ident": "0xa3df0fc3f6e71ca9"
     },
@@ -2097,9 +2116,9 @@
       ],
       "description": "`(f32)`: the same for parked vehicles.",
       "lua_example": "",
-      "confidence": "tested",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: the same for parked vehicles. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: the same for parked vehicles. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté. Retirée des natives attestées le 08/12/2026 : aucun effet vu en jeu (« Trafic coupé » de SixMenu). scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) ne la nomme pas et place SET_PARKED_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME juste après, à 0x144a908c0.",
       "date": "2026-12-08",
       "ident": "0xe0650b81a99ac517"
     },
@@ -2178,9 +2197,9 @@
       ],
       "description": "`(f32)`: at most this part of the game's moving traffic, until told otherwise.",
       "lua_example": "",
-      "confidence": "tested",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: at most this part of the game's moving traffic, until told otherwise. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(f32)`: at most this part of the game's moving traffic, until told otherwise. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : 0.0 : appel sans erreur, effet pas encore constaté. Retirée des natives attestées le 08/12/2026 : aucun effet vu en jeu (« Trafic coupé » de SixMenu). scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) propose ici SET_AMBIENT_VEHICLE_RANGE_MULTIPLIER_THIS_FRAME (déduit de sa place, juste à 62 % dans leurs essais) et place SET_RANDOM_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME à 0x144a90fd0 et SET_VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME à 0x144a92990, d'après l'ordre des fonctions internes du jeu. Dans GTA V, les natives « THIS_FRAME » ne valent que pour l'image en cours : un seul appel ne change rien.",
       "date": "2026-12-08",
       "ident": "0xfa3ff61b2cbda50c"
     },
@@ -2208,7 +2227,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 0.0) : le véhicule est nettoyé, vu par le joueur.",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 0.0) : le véhicule est nettoyé, vu par le joueur. Nom discuté : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) place SET_VEHICLE_DIRT_LEVEL à 0x144a92aa0, d'après l'ordre des fonctions internes du jeu (clé CommandSetVehicleDirtLevel), et propose ici SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE (déduit de sa place, juste à 62 % dans leurs essais). Notre essai montre que cette adresse nettoie bien le véhicule ; seul le nom reste à confirmer.",
       "date": "2026-12-08",
       "ident": "0xab0eae71bc5183fc"
     },
@@ -2361,7 +2380,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vector, vector, i32 what it hits, entity ignored, i32) -> i32`: 0 if there is no room for one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vector, vector, i32 what it hits, entity ignored, i32) -> i32`: 0 if there is no room for one. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Nom officiel probable : START_EXPENSIVE_SYNCHRONOUS_SHAPE_TEST_LOS_PROBE, le nom de GTA V (scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu, clé CommandStartExpensiveSynchronousShapeTestLOSProbe).",
       "date": "2026-12-08",
       "ident": "0x5ce1aa79c886f927"
     },
@@ -2429,9 +2448,9 @@
       ],
       "description": "`(ped, i32 ms, -1 for ever)`",
       "lua_example": "",
-      "confidence": "tested",
+      "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms, -1 for ever)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(ped, i32 ms, -1 for ever)` Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Retirée des natives attestées le 08/12/2026 : seule la parole de SixM la disait testée, et scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) nomme cette adresse TASK_DUCK, d'après l'ordre des fonctions internes du jeu (clé CommandTaskDuck) ; il place TASK_STAND_STILL à 0x1444c84e0. À vérifier en jeu : le personnage s'accroupit-il ou reste-t-il debout ?",
       "date": "2026-12-08",
       "ident": "0x679453dc5eb4a040"
     },
@@ -2459,7 +2478,7 @@
       "lua_example": "",
       "confidence": "tested",
       "name_source": "own",
-      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : places -1 à 6 du véhicule du joueur, comparées au handle du joueur pour savoir s'il est assis.",
+      "evidence": "Appelée en jeu par le module SixM (serveur RP) et vue marcher. Forme : `(vehicle, i32 seat, -1 the driver's) -> ped`, none if it is free. Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : places -1 à 6 du véhicule du joueur, comparées au handle du joueur pour savoir s'il est assis. Nom officiel probable : GET_PED_IN_VEHICLE_SEAT, le nom de GTA V et de FiveM (scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0), d'après l'ordre des fonctions internes du jeu, clé CommandGetPedInVehicleSeat).",
       "date": "2026-12-08",
       "ident": "0x8f49ac9944bf22dd"
     },

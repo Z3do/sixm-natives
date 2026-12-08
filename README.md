@@ -76,6 +76,7 @@ Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), 
 - **viper** ([github.com/viper-community/viper](https://github.com/viper-community/viper)) : adresses pour le même exécutable 1.0.2.1, citées dans la preuve de chaque native concernée.
 - **Kerosene** (menu pour GTA VI, licence MIT) : sa table nom → identifiant.
 - **OpenRAGE** (explorateur de fichiers RAGE, licence GPL-3.0) : sa table de natives GTA VI nommées d'après leur code, et son désassembleur de scripts, qui a donné les valeurs passées par le jeu (SET_ENTITY_COORDS, SET_WEATHER_TYPE_OVERTIME).
+- **scripthook-vi** ([github.com/modpapi/scripthook-vi](https://github.com/modpapi/scripthook-vi), base NativeDB sous licence CC BY 4.0) : noms tirés de l'ordre des fonctions internes du jeu, qui ont corrigé ou contesté plusieurs de nos noms (citées dans la preuve de chaque native concernée). Les divergences ont été relevées par un coéquipier de SixM.
 - **Le catalogue** : natives repérées par leur forme dans l'exécutable ; nombres de cases et d'appels relevés dans les scripts du jeu.
 
 Le niveau de confiance de chaque native dit ce qui a été vérifié, et sa preuve dit par qui.
