@@ -20,9 +20,9 @@
       ],
       "description": "Rend l'heure de l'horloge du jeu (0 à 23).",
       "lua_example": "local h = CLOCK.GET_CLOCK_HOURS()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 16 quand l'horloge vaut 16:24:13 (selon GET_CLOCK_POSIX_TIME), puis 7 à 07:52 et 8 à 08:09 le lendemain. Voisine des cinq autres lectures de l'horloge (0x143cd0d70 à 0x143cd0f50). Rend un entier 32 bits étendu à 64 bits (cdqe).",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 16 quand l'horloge vaut 16:24:13 (selon GET_CLOCK_POSIX_TIME), puis 7 à 07:52 et 8 à 08:09 le lendemain. Voisine des cinq autres lectures de l'horloge (0x143cd0d70 à 0x143cd0f50). Rend un entier 32 bits étendu à 64 bits (cdqe). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 12 puis 8.",
       "date": "2026-12-08"
     },
     {
@@ -38,9 +38,9 @@
       ],
       "description": "Rend les minutes de l'horloge du jeu (0 à 59).",
       "lua_example": "local m = CLOCK.GET_CLOCK_MINUTES()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 à 16:24:13, 52 à 07:52 et 9 à 08:09.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 à 16:24:13, 52 à 07:52 et 9 à 08:09. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 puis 11.",
       "date": "2026-12-08"
     },
     {
@@ -56,9 +56,9 @@
       ],
       "description": "Rend les secondes de l'horloge du jeu (0 à 59).",
       "lua_example": "local s = CLOCK.GET_CLOCK_SECONDS()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 13 à 16:24:13 ; la valeur avance avec l'horloge.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 13 à 16:24:13 ; la valeur avance avec l'horloge. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 puis 18.",
       "date": "2026-12-08"
     },
     {
@@ -74,9 +74,9 @@
       ],
       "description": "Rend le jour du mois de l'horloge du jeu (1 à 31).",
       "lua_example": "local d = CLOCK.GET_CLOCK_DAY_OF_MONTH()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 22 le 22/07/2019 de l'horloge, puis 23 après le passage de la nuit. Toujours appelée avec GET_CLOCK_MONTH et GET_CLOCK_YEAR (même nombre d'appels).",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 22 le 22/07/2019 de l'horloge, puis 23 après le passage de la nuit. Toujours appelée avec GET_CLOCK_MONTH et GET_CLOCK_YEAR (même nombre d'appels). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 1 puis 23.",
       "date": "2026-12-08"
     },
     {
@@ -92,9 +92,9 @@
       ],
       "description": "Rend le mois de l'horloge du jeu, compté à partir de 0 (0 = janvier, 6 = juillet).",
       "lua_example": "local mo = CLOCK.GET_CLOCK_MONTH()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 6 alors que l'horloge est en juillet 2019 (horodatage 1563812653 = 22/07/2019), donc mois compté à partir de 0, comme dans GTA V.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 6 alors que l'horloge est en juillet 2019 (horodatage 1563812653 = 22/07/2019), donc mois compté à partir de 0, comme dans GTA V. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 (janvier) puis 6 (juillet).",
       "date": "2026-12-08"
     },
     {
@@ -110,9 +110,9 @@
       ],
       "description": "Rend l'année de l'horloge du jeu.",
       "lua_example": "local y = CLOCK.GET_CLOCK_YEAR()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 2019, l'année de l'horodatage de l'horloge (22/07/2019).",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 2019, l'année de l'horodatage de l'horloge (22/07/2019). Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 1970 puis 2019.",
       "date": "2026-12-08"
     },
     {
@@ -128,9 +128,9 @@
       ],
       "description": "Rend l'horloge du jeu sous forme d'horodatage POSIX (secondes depuis le 01/01/1970, UTC).",
       "lua_example": "local t = CLOCK.GET_CLOCK_POSIX_TIME()",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "own",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 1563812653 (22/07/2019 16:24:13) au chargement, cohérent avec les six lectures de l'horloge, puis 1563869374 (23/07/2019 08:09:34) en fin de partie. Nom choisi ici.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 1563812653 (22/07/2019 16:24:13) au chargement, cohérent avec les six lectures de l'horloge, puis 1563869374 (23/07/2019 08:09:34) en fin de partie. Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 43200 puis 1563869478.",
       "date": "2026-12-08"
     },
     {
@@ -151,9 +151,9 @@
       ],
       "description": "Rend l'heure (0 à 23) d'un horodatage POSIX.",
       "lua_example": "local h = CLOCK.GET_HOURS_FROM_POSIX_TIME(CLOCK.GET_CLOCK_POSIX_TIME())",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "own",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : 43 appels ; rend 16 pour 1563812653 (16:24:13) et 7 pour 1563865248 (07:00:48). Nom choisi ici.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : 43 appels ; rend 16 pour 1563812653 (16:24:13) et 7 pour 1563865248 (07:00:48). Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 12 pour 43200 et 8 pour 1563869478.",
       "date": "2026-12-08"
     },
     {
@@ -174,9 +174,9 @@
       ],
       "description": "Rend les minutes (0 à 59) d'un horodatage POSIX.",
       "lua_example": "local m = CLOCK.GET_MINUTES_FROM_POSIX_TIME(CLOCK.GET_CLOCK_POSIX_TIME())",
-      "confidence": "observed",
+      "confidence": "tested",
       "name_source": "own",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 pour 16:24:13 et 0 pour 07:00:48. Nom choisi ici.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : rend 24 pour 16:24:13 et 0 pour 07:00:48. Nom choisi ici. Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : à l'écran titre, horloge par défaut 1970-01-01 12:00:00 (horodatage 43200) ; en partie, 23/07/2019 08:11:18 (horodatage 1563869478) — les neuf natives de l'horloge concordent entre elles. Ici : rend 0 pour 43200 et 11 pour 1563869478.",
       "date": "2026-12-08"
     },
     {
@@ -194,7 +194,7 @@
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()",
       "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant.",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur.",
       "date": "2026-12-08"
     }
   ]
