@@ -53,7 +53,32 @@ Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), 
 
 ## L'utiliser dans un outil
 
-L'exécutable du jeu ne contient pas le nom des natives : une native se désigne par son adresse. Pour l'appeler par son nom, il suffit de faire correspondre `name` à `addresses["1.0.2.1"]`, puis de passer les arguments dans l'ordre de `params`.
+L'exécutable du jeu ne contient pas le nom des natives : une native se désigne par son adresse (ou par sa signature d'octets, pour la retrouver dans une autre version). Pour l'appeler par son nom, il suffit de faire correspondre `name` à `addresses["1.0.2.1"]`.
+
+### Comment le jeu appelle une native (1.0.2.1)
+
+L'interpréteur de scripts appelle la native avec un seul argument (`rcx`, convention Windows x64) : l'adresse de ce contexte.
+
+| Décalage | Taille | Rôle |
+|---|---|---|
+| `+0x00` | 8 | `args` : pointeur vers la première case d'argument |
+| `+0x08` | 8 | `results` : pointeur où la native écrit ses retours (nul s'il n'y en a pas) |
+| `+0x10` | 4 | `argc` : nombre de cases d'argument (signé) |
+| `+0x14` | 4 | `retc` : nombre de cases de retour |
+
+- La native prend elle-même le verrou global des natives et le rend : l'appelant n'a rien à prendre.
+- Avec `argc` négatif, une native écrit son identifiant de 64 bits dans `args[0]` puis exécute quand même son corps : ne jamais l'appeler ainsi.
+- Une case vaut 8 octets :
+
+| Type | Cases | Rangement |
+|---|---|---|
+| `int`, `int64` | 1 | entier signé, étendu à 64 bits |
+| `float` | 1 | `f32` dans les 4 octets de poids faible |
+| `bool` | 1 | 0 ou 1 |
+| `hash` | 1 | 32 bits (joaat du texte en minuscules) |
+| `string` | 1 | pointeur vers le texte |
+| `handle` | 2 | 128 bits, poids faible d'abord |
+| `vector3` | 2 | x et y (`f32`) dans la 1re case, z dans la 2e |
 
 ## Publier la page
 
