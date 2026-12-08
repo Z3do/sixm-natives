@@ -15,6 +15,13 @@ export const NAME_SOURCE_LABELS = {
   gta5: 'nom de GTA V',
   own: 'nom à nous',
   openrage: 'nom d’OpenRAGE',
+  // Identifiant GTA VI = NOT(rotl64(h, 32)), h = hachage de la même native dans RDR2 ou GTA V,
+  // et joaat(nom) = hachage des consoles PS3/360 : le nom lui-même est prouvé.
+  hash: 'nom prouvé par hachage',
+  // Même native que dans RDR2 ou GTA V (lien par hachage), mais nom donné par la communauté (« _ »).
+  community: 'nom communautaire (RDR2 / GTA V)',
+  // Aucun nom connu : _0x + identifiant, comme au catalogue (FiveM : N_0x…).
+  ident: 'pas de nom connu (identifiant)',
 };
 
 // Les deux onglets du site : « Attestées » ne garde que les natives appelées
@@ -38,6 +45,9 @@ export const PARAM_TYPES = ['int', 'int64', 'float', 'bool', 'string', 'hash', '
 export const RETURN_TYPES = [...PARAM_TYPES, 'void'];
 
 const NAME_PATTERN = /^[A-Z0-9_]+$/;
+// Native sans nom connu : _0x suivi de son identifiant en majuscules (voir provisionalName).
+const IDENT_NAME_PATTERN = /^_0x[0-9A-F]{16}$/;
+const isNativeName = (name) => typeof name === 'string' && (NAME_PATTERN.test(name) || IDENT_NAME_PATTERN.test(name));
 const ADDRESS_PATTERN = /^0x[0-9a-fA-F]+$/;
 const BYTE_SIGNATURE_PATTERN = /^(?:[0-9A-F]{2}|\?\?)(?: (?:[0-9A-F]{2}|\?\?))*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -100,8 +110,8 @@ function validateOne(native, label) {
   if (native === null || typeof native !== 'object') {
     return [`${label} : une native doit être un objet`];
   }
-  if (typeof native.name !== 'string' || !NAME_PATTERN.test(native.name)) {
-    errors.push(`${label} : name doit suivre ^[A-Z0-9_]+$`);
+  if (!isNativeName(native.name)) {
+    errors.push(`${label} : name doit suivre ^[A-Z0-9_]+$, ou _0x suivi des 16 chiffres de l'identifiant`);
   }
   if (typeof native.namespace !== 'string' || !NAME_PATTERN.test(native.namespace)) {
     errors.push(`${label} : namespace doit suivre ^[A-Z0-9_]+$`);
@@ -302,8 +312,8 @@ export function validateCatalogue(data) {
         errors.push(`${label} : ${field} doit être un entier positif`);
       }
     }
-    if (entry.name !== null && (typeof entry.name !== 'string' || !NAME_PATTERN.test(entry.name))) {
-      errors.push(`${label} : name doit être null ou suivre ^[A-Z0-9_]+$`);
+    if (entry.name !== null && !isNativeName(entry.name)) {
+      errors.push(`${label} : name doit être null ou suivre ^[A-Z0-9_]+$ (ou _0x + identifiant)`);
     }
   });
   return errors;

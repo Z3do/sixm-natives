@@ -37,7 +37,7 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 
 | Champ | Contenu |
 |---|---|
-| `name` | Nom de la native, `^[A-Z0-9_]+$`. |
+| `name` | Nom de la native, `^[A-Z0-9_]+$`. Comme sur FiveM, un nom qui commence par `_` n'est pas prouvé, et une native sans nom connu s'écrit `_0x` suivi de son identifiant. |
 | `namespace` | Catégorie (`CLOCK`, `PLAYER`, `ENTITY`, `VEHICLE`…). |
 | `addresses` | Adresse de la native par version du jeu (image chargée à `0x140000000`). |
 | `byte_signature` | Premiers octets de la fonction, `??` pour les octets qui changent : de quoi retrouver la native après une mise à jour du jeu. |
@@ -46,7 +46,7 @@ Projet communautaire, sans lien avec Rockstar Games ni Take-Two Interactive. Auc
 | `description` | Ce que fait la native. |
 | `lua_example` | Un appel d'exemple. |
 | `confidence` | `tested` (appelée par nous en jeu et vue marcher), `observed` (vue à l'œuvre quand le jeu l'appelle lui-même), `read` (lue dans le code), `assumed` (supposée). |
-| `name_source` | `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici), `openrage` (nom donné par OpenRAGE). |
+| `name_source` | `hash` (nom prouvé par hachage, voir plus bas), `community` (même native que dans RDR2 ou GTA V, mais nom donné par la communauté), `gta5` (même nom et même rôle que dans GTA V), `own` (nom choisi ici), `openrage` (nom donné par OpenRAGE), `ident` (pas de nom connu). |
 | `evidence` | Ce qui établit le comportement. |
 | `date` | Dernière mise à jour de l'entrée, `AAAA-MM-JJ`. |
 | `ident` | Identifiant de 64 bits que la native contient (elle l'écrit dans `args[0]` quand on l'appelle avec `argc` négatif). Facultatif. C'est aussi la clé qu'utilisent des outils comme ViceHook. |
@@ -77,6 +77,7 @@ Types : `int`, `int64`, `float`, `bool`, `string`, `hash`, `handle` (128 bits), 
 - **Kerosene** (menu pour GTA VI, licence MIT) : sa table nom → identifiant.
 - **OpenRAGE** (explorateur de fichiers RAGE, licence GPL-3.0) : sa table de natives GTA VI nommées d'après leur code, et son désassembleur de scripts, qui a donné les valeurs passées par le jeu (SET_ENTITY_COORDS, SET_WEATHER_TYPE_OVERTIME).
 - **scripthook-vi** ([github.com/modpapi/scripthook-vi](https://github.com/modpapi/scripthook-vi), base NativeDB sous licence CC BY 4.0) : noms tirés de l'ordre des fonctions internes du jeu, qui ont corrigé ou contesté plusieurs de nos noms (citées dans la preuve de chaque native concernée). Les divergences ont été relevées par un coéquipier de SixM.
+- **La chaîne de hachages** : l'identifiant d'une native de GTA VI vaut `NOT(rotl64(h, 32))`, où `h` est le hachage de la même native dans RDR2 ou GTA V. Relation relevée par **vi-natives** ([github.com/ragetools/vi-natives](https://github.com/ragetools/vi-natives)) et recalculée ici sur les 6683 identifiants de l'exécutable, avec des contrôles à 0 : 2074 natives sont liées. Les noms et hachages de référence viennent des bases d'**alloc8or** ([gta5-nativedb-data](https://github.com/alloc8or/gta5-nativedb-data), [rdr3-nativedb-data](https://github.com/alloc8or/rdr3-nativedb-data)). Un nom est **prouvé** quand `joaat(nom)` vaut aussi le hachage des versions PS3/360 : c'est le cas de 1009 natives, toutes ici. Ce lien prouve le nom, pas la signature : les paramètres viennent toujours du code et des scripts.
 - **Le catalogue** : natives repérées par leur forme dans l'exécutable ; nombres de cases et d'appels relevés dans les scripts du jeu.
 
 Le niveau de confiance de chaque native dit ce qui a été vérifié, et sa preuve dit par qui.
