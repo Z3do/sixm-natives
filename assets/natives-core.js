@@ -24,6 +24,9 @@ const BYTE_SIGNATURE_PATTERN = /^(?:[0-9A-F]{2}|\?\?)(?: (?:[0-9A-F]{2}|\?\?))*$
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TEXT_FIELDS = ['description', 'lua_example', 'evidence'];
 
+/** Vrai si value est une clé propre de labels (pas une clé héritée comme « constructor »). */
+const isKnown = (labels, value) => typeof value === 'string' && Object.hasOwn(labels, value);
+
 /** Lit le texte de natives.json : { data, errors }. data vaut null si le JSON est illisible. */
 export function parseNatives(text) {
   let data;
@@ -110,16 +113,19 @@ function validateOne(native, label) {
         errors.push(`${label} : returns[${i}] de type inconnu « ${type} »`);
       }
     });
+    if (native.returns.includes('void') && native.returns.length > 1) {
+      errors.push(`${label} : returns ne peut contenir void que seul (["void"])`);
+    }
   }
   for (const field of TEXT_FIELDS) {
     if (typeof native[field] !== 'string') {
       errors.push(`${label} : ${field} doit être un texte`);
     }
   }
-  if (!(native.confidence in CONFIDENCE_LABELS)) {
+  if (!isKnown(CONFIDENCE_LABELS, native.confidence)) {
     errors.push(`${label} : confidence « ${native.confidence} » inconnu (${Object.keys(CONFIDENCE_LABELS).join(', ')})`);
   }
-  if (!(native.name_source in NAME_SOURCE_LABELS)) {
+  if (!isKnown(NAME_SOURCE_LABELS, native.name_source)) {
     errors.push(`${label} : name_source « ${native.name_source} » inconnu (${Object.keys(NAME_SOURCE_LABELS).join(', ')})`);
   }
   if (typeof native.date !== 'string' || !DATE_PATTERN.test(native.date)) {

@@ -138,39 +138,76 @@ function renderDetail() {
 
 function rowFor(native) {
   const params = native.params.map((p) => `${p.type} ${p.name}`).join(', ');
-  const row = el('button', {
+  return el('button', {
     type: 'button',
-    class: native === state.selected ? 'row is-selected' : 'row',
+    class: 'row',
     title: CONFIDENCE_LABELS[native.confidence],
     dataset: { name: native.name },
   },
   el('span', { class: `row-dot ${native.confidence}` }),
   el('span', { class: 'row-name' }, native.name),
   el('span', { class: 'row-params' }, `(${params})`));
-  row.addEventListener('click', () => select(native, true));
-  return row;
 }
 
-function renderList() {
+// La liste est construite une seule fois par chargement : la recherche masque
+// des lignes et le choix d'une native ne touche que deux lignes. Le focus
+// clavier reste ainsi sur la ligne choisie, même avec des milliers de natives.
+const list = { groups: [], rows: new Map(), noMatch: null };
+
+function buildList() {
   dom.list.replaceChildren();
+  list.groups = [];
+  list.rows = new Map();
   if (state.natives.length === 0) {
     dom.list.append(el('div', { class: 'empty' },
       el('strong', {}, 'Aucune native référencée pour l\'instant'),
       'La référence se remplit au fur et à mesure que les natives sont trouvées et vérifiées.'));
     return;
   }
-  const found = searchNatives(state.natives, state.query);
-  if (found.length === 0) {
-    dom.list.append(el('div', { class: 'empty' },
-      el('strong', {}, 'Aucune native ne correspond'),
-      `Rien pour « ${state.query.trim()} ». Essaie un nom, une catégorie ou une adresse.`));
+  for (const group of groupByNamespace(state.natives)) {
+    const count = el('span', {}, String(group.natives.length));
+    const title = el('h2', { class: 'group-title' }, group.namespace, count);
+    const rows = group.natives.map((native) => {
+      const row = rowFor(native);
+      list.rows.set(native.name, row);
+      return row;
+    });
+    list.groups.push({ title, count, rows });
+    dom.list.append(title, ...rows);
+  }
+  list.noMatch = el('div', { class: 'empty', hidden: true });
+  dom.list.append(list.noMatch);
+}
+
+function filterList() {
+  if (list.rows.size === 0) {
     return;
   }
-  for (const group of groupByNamespace(found)) {
-    dom.list.append(
-      el('h2', { class: 'group-title' }, group.namespace, el('span', {}, String(group.natives.length))),
-      ...group.natives.map(rowFor),
-    );
+  const visible = new Set(searchNatives(state.natives, state.query).map((n) => n.name));
+  for (const group of list.groups) {
+    let shown = 0;
+    for (const row of group.rows) {
+      row.hidden = !visible.has(row.dataset.name);
+      if (!row.hidden) shown += 1;
+    }
+    group.title.hidden = shown === 0;
+    group.count.textContent = String(shown);
+  }
+  list.noMatch.hidden = visible.size > 0;
+  list.noMatch.replaceChildren(
+    el('strong', {}, 'Aucune native ne correspond'),
+    `Rien pour « ${state.query.trim()} ». Essaie un nom, une catégorie ou une adresse.`);
+}
+
+function markSelected() {
+  for (const row of dom.list.querySelectorAll('.row.is-selected')) {
+    row.classList.remove('is-selected');
+    row.removeAttribute('aria-current');
+  }
+  const row = state.selected ? list.rows.get(state.selected.name) : null;
+  if (row) {
+    row.classList.add('is-selected');
+    row.setAttribute('aria-current', 'true');
   }
 }
 
@@ -208,7 +245,7 @@ function select(native, updateHash) {
   }
   renderNotice();
   renderDetail();
-  renderList();
+  markSelected();
   if (updateHash && window.matchMedia('(max-width: 900px)').matches) {
     dom.detail.scrollIntoView({ block: 'start' });
   }
@@ -227,7 +264,7 @@ function applyAnchor() {
     state.missingAnchor = anchor;
     renderNotice();
     renderDetail();
-    renderList();
+    markSelected();
   }
 }
 
@@ -259,13 +296,22 @@ async function load() {
   state.natives = data.natives;
   renderCounters();
   renderDetail();
-  renderList();
+  buildList();
+  filterList();
   applyAnchor();
 }
 
 dom.search.addEventListener('input', () => {
   state.query = dom.search.value;
-  renderList();
+  filterList();
+});
+
+dom.list.addEventListener('click', (event) => {
+  const row = event.target.closest('.row');
+  const native = row ? findByAnchor(state.natives, row.dataset.name) : null;
+  if (native) {
+    select(native, true);
+  }
 });
 
 document.addEventListener('keydown', (event) => {
@@ -276,7 +322,7 @@ document.addEventListener('keydown', (event) => {
   } else if (event.key === 'Escape' && event.target === dom.search) {
     dom.search.value = '';
     state.query = '';
-    renderList();
+    filterList();
   }
 });
 

@@ -220,7 +220,7 @@ code, kbd { font-family: var(--mono); }
 }
 .row:hover { background: rgba(255, 255, 255, 0.04); border-left-color: rgba(213, 94, 170, 0.5); }
 .row:focus-visible { outline: 2px solid rgba(213, 94, 170, 0.6); outline-offset: -2px; }
-.row-name { white-space: nowrap; }
+.row-name { white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .row-params { color: var(--text-3); font-weight: 400; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; align-self: center; }
 .row-dot.tested { background: var(--pink); box-shadow: 0 0 8px var(--glow); }
