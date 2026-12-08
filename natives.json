@@ -192,9 +192,54 @@
       ],
       "description": "Rend le handle du personnage du joueur.",
       "lua_example": "local ped = PLAYER.PLAYER_PED_ID()",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur. Confirmée le 08/12/2026 : GET_ENTITY_COORDS appelée avec ce handle rend la position du joueur, à 2,3 m de la caméra (GET_GAMEPLAY_CAM_COORD) et qui avance quand il marche.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_ENTITY_COORDS",
+      "namespace": "ENTITY",
+      "addresses": {
+        "1.0.2.1": "0x143c09d00"
+      },
+      "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 4F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 8D 54 24 30 48 89 D9 C5 F8 10 00 83 78 10 00 41 0F 95 C0 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 F9 A0 92 57 B2 0B 66 6C",
+      "params": [
+        {
+          "name": "entity",
+          "type": "handle"
+        },
+        {
+          "name": "alive",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend la position d'une entité (personnage, véhicule, objet). Rend (0, 0, 0) pour un handle qui ne désigne aucune entité.",
+      "lua_example": "local pos = ENTITY.GET_ENTITY_COORDS(PLAYER.PLAYER_PED_ID(), false)\nprint(pos.x, pos.y, pos.z)",
+      "confidence": "tested",
+      "name_source": "gta5",
+      "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : avec PLAYER_PED_ID() et false, rend (-2304.97, -5896.20, 2.48), à 2,33 m à l'horizontale et 0,80 m sous la caméra (GET_GAMEPLAY_CAM_COORD, même instant) ; avec un handle nul, rend (0, 0, 0). Le jeu l'appelle 25 636 fois en quelques minutes avec le handle du joueur et un booléen, comme GET_ENTITY_COORDS(entity, alive) de GTA V. Signature allongée à 128 octets : une native jumelle a le même début.",
+      "date": "2026-12-08"
+    },
+    {
+      "name": "GET_GAMEPLAY_CAM_COORD",
+      "namespace": "CAM",
+      "addresses": {
+        "1.0.2.1": "0x143cd2f10"
+      },
+      "byte_signature": "56 57 53 48 83 EC 30 83 79 10 00 48 89 CE 78 37 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8D 5C 24 20 48 89 D9 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 30 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 DA 1F AD AC 90 BE D4 13",
+      "params": [],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend la position de la caméra de jeu.",
+      "lua_example": "local cam = CAM.GET_GAMEPLAY_CAM_COORD()\nprint(cam.x, cam.y, cam.z)",
       "confidence": "assumed",
       "name_source": "gta5",
-      "evidence": "Relevé en jeu le 08/12/2026 (journal des natives de RVI, appels faits par les scripts du jeu) : native sans argument la plus appelée (255 872 appels en 10 min), qui rend toujours le même handle, et ce handle est passé à des dizaines de natives d'entité. Le nom reste à confirmer : elle pourrait aussi rendre un autre handle constant. Appelée par le testeur Lua le 08/12/2026 : handle nul à l'écran titre (aucun personnage), handle(0x39448454e23d4c2f, 0x200036b17d888) en partie, de la même famille (0x2000036b17…) qu'à la partie précédente. Reste « supposée » tant qu'une native de position ne confirme pas que c'est le joueur.",
+      "evidence": "Testée le 08/12/2026 avec le testeur Lua de RVI (appel direct depuis le fil d'un script) : rend un point qui suit le joueur, 2,33 m derrière lui à l'horizontale et 0,80 m plus haut (comparé à GET_ENTITY_COORDS du joueur au même instant), la place d'une caméra à la 3e personne. Sans argument, comme GET_GAMEPLAY_CAM_COORD de GTA V. « Supposée » : le rôle de caméra est déduit de l'écart, pas encore vérifié en tournant la caméra.",
       "date": "2026-12-08"
     }
   ]
