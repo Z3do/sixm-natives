@@ -6,41 +6,41 @@
   <title>SixM Natives · référence des natives de GTA VI</title>
   <meta name="description" content="Référence communautaire des natives de GTA VI (version 1.0.2.1) : nom, adresse, paramètres, exemple Lua.">
   <meta name="color-scheme" content="dark">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/app.css?v=20261208-3">
-  <script type="module" src="assets/app.js?v=20261208-3"></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261209-1">
+  <script type="module" src="assets/app.js?v=20261209-1"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#" aria-label="SixM Natives, accueil">SixM Natives</a>
+    <a class="brand" href="#" aria-label="SixM Natives, accueil"><span class="brand-mark">VI</span><span class="brand-sep"></span><span class="brand-text">SixM Natives</span></a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#" class="topnav-link is-current">Natives</a>
+      <a href="#" class="topnav-link is-current">Référence des natives</a>
       <a href="#a-propos" class="topnav-link">À propos</a>
     </nav>
     <label class="search">
       <span class="visually-hidden">Rechercher une native</span>
-      <input id="search" type="search" placeholder="Rechercher… (nom, catégorie, adresse)" autocomplete="off" spellcheck="false">
+      <input id="search" type="search" placeholder="Rechercher (nom, catégorie, adresse)" autocomplete="off" spellcheck="false">
       <kbd>/</kbd>
     </label>
-    <span class="pill pill-version" title="Version du jeu couverte">GTA VI · 1.0.2.1</span>
+    <span class="pill-version" title="Version du jeu couverte">GTA VI · 1.0.2.1</span>
   </header>
 
-  <div class="subbar">
-    <div class="segmented status-tabs" role="group" aria-label="Natives attestées ou en test">
-      <button type="button" data-status="attested" class="status-tab" title="Testées en jeu et vues marcher : sûres">Attestées <span class="tab-count" id="count-attested"></span></button>
-      <button type="button" data-status="testing" class="status-tab" title="Pas encore vues marcher en jeu : à vérifier avant de s'en servir">En test <span class="tab-count" id="count-testing"></span></button>
+  <nav class="toggles" aria-label="Choix de l'affichage">
+    <span class="toggle-label">Statut :</span>
+    <div class="status-tabs" role="group" aria-label="Natives attestées ou en test">
+      <button type="button" data-status="attested" class="status-tab" title="Testées en jeu et vues marcher : sûres">attestées <span class="tab-count" id="count-attested"></span></button>
+      <button type="button" data-status="testing" class="status-tab" title="Pas encore vues marcher en jeu : à vérifier avant de s'en servir">en test <span class="tab-count" id="count-testing"></span></button>
     </div>
-    <p id="counters" class="counters">Chargement…</p>
-    <label id="unnamed-toggle" class="toggle" title="Toutes les natives repérées dans le jeu, y compris celles qui n'ont pas encore de nom">
-      <input id="show-unnamed" type="checkbox"> natives sans nom
-    </label>
-    <div class="segmented" role="group" aria-label="Forme de la signature">
+    <span class="toggle-sep" aria-hidden="true"></span>
+    <span class="toggle-label">Langage :</span>
+    <div class="styles" role="group" aria-label="Forme de la signature">
       <button type="button" data-style="raw" class="segmented-button">brut</button>
       <button type="button" data-style="lua" class="segmented-button">lua</button>
     </div>
-  </div>
+    <label id="unnamed-toggle" class="toggle" title="Toutes les natives repérées dans le jeu, y compris celles qui n'ont pas encore de nom">
+      <input id="show-unnamed" type="checkbox"> sans nom
+    </label>
+    <p id="counters" class="counters">Chargement…</p>
+  </nav>
 
   <main class="layout">
     <aside id="detail" class="detail" aria-live="polite"></aside>

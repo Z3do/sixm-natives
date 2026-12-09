@@ -223,9 +223,24 @@ export function searchNatives(natives, query) {
 }
 
 /**
+ * Le nom d'appel Lua d'une native, comme sur FiveM : GET_ENTITY_COORDS -> GetEntityCoords.
+ * Le « _ » d'un nom non officiel tombe ; une native sans nom (_0x + identifiant) devient N_0x….
+ */
+export function fivemName(name) {
+  if (/^_0x[0-9a-f]{16}$/i.test(name)) {
+    return `N_0x${name.slice(3).toLowerCase()}`;
+  }
+  return name
+    .split('_')
+    .filter((word) => word.length > 0)
+    .map((word) => word[0].toUpperCase() + word.slice(1).toLowerCase())
+    .join('');
+}
+
+/**
  * La signature d'une native en morceaux typés ({ kind, text }), pour l'afficher
  * en couleurs : kind vaut type, name, param, punct ou keyword.
- * Style « raw » : void NOM(int a); — style « lua » : local r1 = NS.NOM(a)
+ * Style « raw » : void NOM(int a); — style « lua », comme FiveM : local retval = NomEnPascalCase(a)
  */
 export function signatureParts(native, style) {
   const parts = [];
@@ -236,13 +251,11 @@ export function signatureParts(native, style) {
       push('keyword', 'local ');
       results.forEach((_, i) => {
         if (i > 0) push('punct', ', ');
-        push('param', `r${i + 1}`);
+        push('param', i === 0 ? 'retval' : `r${i + 1}`);
       });
       push('punct', ' = ');
     }
-    push('type', native.namespace);
-    push('punct', '.');
-    push('name', native.name);
+    push('name', fivemName(native.name));
     if (native.params === null) {
       push('punct', '(…)');
       return parts;

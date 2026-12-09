@@ -19,7 +19,8 @@ import {
   statusOf,
   byStatus,
   displayableNatives,
-} from './natives-core.js?v=20261208-3';
+  fivemName,
+} from './natives-core.js?v=20261209-1';
 
 const STYLE_KEY = 'sixm.signature';
 const ABOUT_ANCHOR = 'a-propos';
@@ -103,12 +104,11 @@ function currentAnchor() {
   return decodeURIComponent(location.hash.replace(/^#/, ''));
 }
 
-function confidencePill(confidence) {
-  return el('span', { class: `pill pill-${confidence}` }, CONFIDENCE_LABELS[confidence] ?? confidence);
-}
-
 function signatureBlock(native) {
   const code = el('pre', { class: 'code has-copy' });
+  // Comme FiveM : en brut, le nom d'appel Lua en commentaire ; en lua, le nom brut.
+  code.append(el('span', { class: 'k-comment' },
+    state.style === 'lua' ? `-- ${native.name}\n` : `// ${fivemName(native.name)}\n`));
   for (const part of signatureParts(native, state.style)) {
     code.append(el('span', { class: `k-${part.kind}` }, part.text));
   }
@@ -129,11 +129,12 @@ function signatureBlock(native) {
 function renderEntryDetail(entry) {
   const slots = (n) => (n === null ? 'inconnu (jamais appelée par les scripts)' : String(n));
   appendShown(dom.detail,
-    el('div', { class: 'detail-pills' },
-      el('span', { class: 'pill pill-namespace' }, 'SANS NOM'),
-      el('span', { class: 'pill pill-assumed' }, 'catalogue')),
+    el('div', { class: 'info' },
+      el('span', {}, 'Namespace: ', el('strong', {}, 'SANS NOM')),
+      el('span', {}, 'Statut: ', el('strong', {}, 'catalogue'))),
     el('h1', { class: 'detail-name' }, provisionalName(entry)),
-    el('p', { class: 'detail-address' }, `${entry.address} · ${GAME_VERSION}`),
+    entry.ident ? el('p', { class: 'detail-hash' }, entry.ident) : null,
+    el('p', { class: 'detail-address' }, `adresse ${entry.address} · ${GAME_VERSION}`),
     el('p', { class: 'muted' },
       'Cette native n\'a pas encore de nom. Les nombres de cases viennent des scripts du jeu ; une case vaut 8 octets, un handle ou une position en prennent deux.'),
     el('dl', { class: 'meta' },
@@ -164,42 +165,45 @@ function renderDetail() {
   }
   const address = native.addresses[GAME_VERSION];
   const results = (native.returns ?? []).filter((type) => type !== 'void');
+  // Dans l'ordre de la référence FiveM : namespace, nom, identifiant, signature, paramètres, retour,
+  // description, exemple ; puis ce qui est propre à ce site (preuve, signature d'octets).
   appendShown(dom.detail,
-    el('div', { class: 'detail-pills' },
-      el('span', { class: 'pill pill-namespace' }, native.namespace),
-      confidencePill(native.confidence)),
+    el('div', { class: 'info' },
+      el('span', {}, 'Namespace: ', el('strong', {}, native.namespace)),
+      el('span', {}, 'Statut: ', el('strong', { class: native.confidence }, CONFIDENCE_LABELS[native.confidence] ?? native.confidence))),
     statusOf(native) === 'testing'
       ? el('p', { class: 'warn' }, native.confidence === 'observed'
         ? 'En test : un effet a été vu en jeu, mais elle n\'est pas encore attestée (voir la preuve). À vérifier avant de s\'en servir.'
         : 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
       : null,
     el('h1', { class: 'detail-name' }, native.name),
-    el('p', { class: 'detail-address' }, `${address} · ${GAME_VERSION}`),
+    native.ident ? el('p', { class: 'detail-hash' }, native.ident) : null,
+    el('p', { class: 'detail-address' }, `adresse ${address} · ${GAME_VERSION}`),
     signatureBlock(native),
-    el('h3', {}, 'Description'),
-    el('p', {}, native.description || '—'),
-    el('h3', {}, 'Paramètres'),
+    el('h3', {}, 'Paramètres :'),
     native.params === null
       ? el('p', { class: 'muted' }, 'Pas encore typés : voir la description.')
       : native.params.length === 0
       ? el('p', { class: 'muted' }, 'Aucun.')
-      : el('table', { class: 'params' },
-        el('tbody', {}, native.params.map((p) => el('tr', {}, el('td', {}, p.name), el('td', {}, p.type))))),
-    el('h3', {}, 'Retour'),
+      : el('ul', { class: 'params' },
+        native.params.map((p) => el('li', {}, el('strong', {}, p.name), ' : ', el('span', { class: 'type' }, p.type)))),
+    el('h3', {}, 'Retour :'),
     native.returns === null
       ? el('p', { class: 'muted' }, 'Pas encore typé : voir la description.')
       : results.length === 0
       ? el('p', { class: 'muted' }, 'Rien (void).')
-      : el('p', {}, results.join(', ')),
-    el('h3', {}, 'Exemple'),
+      : el('p', { class: 'returns' }, results.join(', ')),
+    el('h3', {}, 'Description :'),
+    el('p', { class: 'desc' }, native.description || '—'),
+    el('h3', {}, 'Exemple :'),
     el('pre', { class: 'code' }, native.lua_example || '—'),
-    el('h3', {}, 'Preuve'),
+    el('h3', {}, 'Preuve :'),
     el('p', { class: 'muted' }, native.evidence || '—'),
-    el('h3', {}, 'Signature d\'octets'),
+    el('h3', {}, 'Signature d\'octets :'),
     el('p', { class: 'bytes' }, native.byte_signature),
     el('dl', { class: 'meta' },
       el('dt', {}, 'Nom'), el('dd', {}, NAME_SOURCE_LABELS[native.name_source] ?? native.name_source),
-      native.ident ? el('dt', {}, 'Identifiant') : null, native.ident ? el('dd', {}, native.ident) : null,
+      el('dt', {}, 'Appel Lua'), el('dd', {}, `${fivemName(native.name)}(…)`),
       el('dt', {}, 'Date'), el('dd', {}, native.date)),
   );
 }
@@ -212,8 +216,8 @@ function rowFor(native) {
     title: CONFIDENCE_LABELS[native.confidence],
     dataset: { name: native.name },
   },
-  el('span', { class: `row-dot ${native.confidence}` }),
   el('span', { class: 'row-name' }, native.name),
+  el('span', { class: `row-dot ${native.confidence}` }),
   el('span', { class: 'row-params' }, `(${params})`));
 }
 
@@ -226,8 +230,8 @@ function rowForEntry(entry) {
     title: 'Native sans nom (catalogue)',
     dataset: { name: provisionalName(entry) },
   },
-  el('span', { class: 'row-dot unnamed' }),
   el('span', { class: 'row-name' }, provisionalName(entry)),
+  el('span', { class: 'row-dot unnamed' }),
   el('span', { class: 'row-params' }, `(${slots}) → ${rets} · ${entry.calls.toLocaleString('fr-FR')} appels`));
 }
 
@@ -247,8 +251,8 @@ function buildList() {
     return;
   }
   for (const group of groupByNamespace(shown())) {
-    const count = el('span', {}, String(group.natives.length));
-    const title = el('h2', { class: 'group-title' }, group.namespace, count);
+    const count = el('span', { class: 'ns-count' }, String(group.natives.length));
+    const title = el('h2', { class: 'group-title' }, el('span', { class: 'ns-label' }, 'Namespace: '), group.namespace, count);
     const rows = group.natives.map((native) => {
       const row = rowFor(native);
       list.rows.set(native.name, row);
@@ -258,8 +262,8 @@ function buildList() {
     dom.list.append(title, ...rows);
   }
   if (catalogueShown()) {
-    const count = el('span', {}, String(state.catalogue.length));
-    const title = el('h2', { class: 'group-title' }, 'SANS NOM', count);
+    const count = el('span', { class: 'ns-count' }, String(state.catalogue.length));
+    const title = el('h2', { class: 'group-title' }, el('span', { class: 'ns-label' }, 'Namespace: '), 'SANS NOM', count);
     const rows = state.catalogue.map((entry) => {
       const row = rowForEntry(entry);
       list.rows.set(provisionalName(entry), row);
