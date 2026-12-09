@@ -315,10 +315,10 @@
       ],
       "description": "Rend vrai si la clé de modèle (64 bits) désigne un personnage.",
       "lua_example": "local ok = STREAMING.IS_MODEL_A_PED(0x6B13B6B43F959856)",
-      "confidence": "assumed",
-      "name_source": "gta5",
-      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Kerosene s'en sert pour trier sa liste de personnages ; 0x6B13B6B43F959856 est la clé du modèle du protagoniste d'après Kerosene. Lien par hachage (08/12/2026) : l'identifiant 0x292e82253c0f6216 vaut NOT(rotl64(h, 32)), où h = 0xc3f09de9d6d17dda est le hachage de STREAMING.IS_MODEL_A_PED dans la NativeDB RDR2 (alloc8or) ; ce nom n'y est pas prouvé par joaat.",
-      "date": "2026-12-08",
+      "confidence": "tested",
+      "name_source": "community",
+      "evidence": "Nom tiré de Kerosene (menu pour GTA VI, licence MIT) : sa table nom → identifiant associe ce nom à l'identifiant de 64 bits que cette native contient. Paramètres lus dans le code de la native le 08/12/2026 : une case de 64 bits lue (la clé), un booléen écrit en retour. Kerosene s'en sert pour trier sa liste de personnages ; 0x6B13B6B43F959856 est la clé du modèle du protagoniste d'après Kerosene. Lien par hachage (08/12/2026) : l'identifiant 0x292e82253c0f6216 vaut NOT(rotl64(h, 32)), où h = 0xc3f09de9d6d17dda est le hachage de STREAMING.IS_MODEL_A_PED dans la NativeDB RDR2 (alloc8or) ; ce nom n'y est pas prouvé par joaat. Même native que STREAMING.IS_MODEL_A_PED de RDR2 : son identifiant (0x292e82253c0f6216) vaut NOT(rotl64(h, 32)) avec h le hachage de cette native dans la NativeDB RDR2 (alloc8or) ; le nom n'y est pas vérifiable par le hachage joaat. Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Rend vrai pour 0xfbf1dae41545b75d, le modèle du personnage du joueur, qui apparaît ensuite comme personnage.",
+      "date": "2026-12-09",
       "ident": "0x292e82253c0f6216"
     },
     {
@@ -18790,6 +18790,40 @@
       "evidence": "Pas de nom prouvé : l'identifiant 0xe964952958def7b3 n'est lié à aucune native de RDR2 ni de GTA V. Placée là où le code range CreateVehicle (scripthook-vi). Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : le wrapper du script 000046 remplit le bloc et passe 0xB0FD, que le moteur compare au module de script de la trame en cours (0x14192D3C0, 0x1403dd2e0). Le jeu l'appelle 23 fois en 7 min de balade (journal des natives du 08/12). Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Modèles 0xb65a13c589daa389 et 0x65a46d35b8a9cfad (copie de la voiture du joueur), 6 m devant le joueur, cap du joueur : les voitures apparaissent, sans plantage ; chaque appel rend une adresse de tâche (0xd3046e168, 0xd3046e1a8, puis de nouveau 0xd3046e168, signe que la première tâche était terminée).",
       "date": "2026-12-08",
       "ident": "0xe964952958def7b3"
+    },
+    {
+      "name": "_0x84FAC91ED5FE7B56",
+      "namespace": "PED",
+      "addresses": {
+        "1.0.2.1": "0x144bc8cf0"
+      },
+      "byte_signature": "56 57 55 53 48 81 EC 88 00 00 00 83 79 10 00 48 89 CE 0F 88 ?? ?? ?? ?? 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8D 5C 24 60",
+      "params": null,
+      "returns": null,
+      "description": "Fait apparaître un personnage (scripthook-vi la nomme VI_CREATE_PED_ASYNC, nom non prouvé). 14 cases d'argument : clé de modèle (64 bits), position (vector3, 2 cases), cap en radians (flottant), 0, 0, 1, 1, 0, 0, 1 (valeurs d'un appel du jeu), 0 (pointeur), 0 (aucun jeton d'annulation), jeton de type 0xAB1A. Rend l'adresse de la tâche (1 case). Le personnage apparaît habillé, debout. Création asynchrone : l'entité arrive un peu après. Le jeton de type de tâche dépend du script en cours ; celui donné ici n'est valable que dans le script 000046, juste après la native 0x1444c02b0. Appelée ailleurs, la native peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Pas besoin de charger le modèle avant. Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
+      "lua_example": "-- Action SixMenu ancrée : { label = \"Personnage\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, vector3(x, y, z), heading + 0.0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0xAB1A }\nlocal task = native.call(0x144bc8cf0, cells, 1)[1]",
+      "confidence": "tested",
+      "name_source": "ident",
+      "evidence": "Pas de nom prouvé : l'identifiant 0x84fac91ed5fe7b56 n'est lié à aucune native de RDR2 ni de GTA V. Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : disposition des cases lue dans le code, valeurs reprises de l'appel du script 000569 ; dans le script 000046, les types de tâche de Native commencent à 0xa603, ce qui donne 0xAB1A pour le personnage (0xB0FD pour le véhicule, confirmé en jeu). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xfbf1dae41545b75d (celui du personnage du joueur), 4 m devant lui, deux fois : deux doubles du personnage apparaissent, habillés, debout ; aucun plantage, et la tâche reprend la même adresse (0xd304909c8), signe que la précédente était terminée.",
+      "date": "2026-12-09",
+      "ident": "0x84fac91ed5fe7b56"
+    },
+    {
+      "name": "_0xB5D931480F975EE7",
+      "namespace": "OBJECT",
+      "addresses": {
+        "1.0.2.1": "0x144c129c0"
+      },
+      "byte_signature": "41 56 56 57 55 53 48 83 EC 60 83 79 10 00 48 89 CE",
+      "params": null,
+      "returns": null,
+      "description": "Fait apparaître un objet (scripthook-vi la nomme VI_CREATE_OBJECT_ASYNC, nom non prouvé). 11 cases d'argument : clé de modèle (64 bits), position (vector3, 2 cases), 0, 1, 0, 0, 0, 0, 0 (valeurs d'un appel du jeu, pas de cap), jeton de type 0xABA6. Rend l'adresse de la tâche (1 case). L'objet reste à la hauteur donnée (il ne tombe pas de lui-même). Création asynchrone : l'entité arrive un peu après. Le jeton de type de tâche dépend du script en cours ; celui donné ici n'est valable que dans le script 000046, juste après la native 0x1444c02b0. Appelée ailleurs, la native peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Pas besoin de charger le modèle avant. Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
+      "lua_example": "-- Action SixMenu ancrée : { label = \"Objet\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, vector3(x, y, z), 0, 1, 0, 0, 0, 0, 0, 0xABA6 }\nlocal task = native.call(0x144c129c0, cells, 1)[1]",
+      "confidence": "tested",
+      "name_source": "ident",
+      "evidence": "Pas de nom prouvé : l'identifiant 0xb5d931480f975ee7 n'est lié à aucune native de RDR2 ni de GTA V. Le jeu l'appelle 29 fois en 7 min de balade avec le modèle 0xa4fbd63d9cc00ff0 (journal des natives du 08/12). Jeton 0xABA6 : bloc des types de tâche de Native du script 000046 (début 0xa603). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xa4fbd63d9cc00ff0, 3 m devant le joueur : une bonbonne de propane apparaît, à hauteur de hanche ; aucun plantage.",
+      "date": "2026-12-09",
+      "ident": "0xb5d931480f975ee7"
     }
   ]
 }
