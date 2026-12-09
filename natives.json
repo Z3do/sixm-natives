@@ -2214,7 +2214,7 @@
       "ident": "0xfa3ff61b2cbda50c"
     },
     {
-      "name": "_0xAB0EAE71BC5183FC",
+      "name": "_SET_VEHICLE_DIRT_2",
       "namespace": "VEHICLE",
       "addresses": {
         "1.0.2.1": "0x144a95500"
@@ -2234,11 +2234,11 @@
         "void"
       ],
       "description": "Nettoie un véhicule : vu en jeu avec (véhicule, 0.0). Son rôle exact reste inconnu : ce n'est pas SET_VEHICLE_DIRT_LEVEL, prouvé par hachage pour une autre native (0x144a92aa0), qui règle aussi la saleté.",
-      "lua_example": "VEHICLE._0xAB0EAE71BC5183FC(vehicle, 0.0)",
+      "lua_example": "VEHICLE._SET_VEHICLE_DIRT_2(vehicle, 0.0)",
       "confidence": "tested",
-      "name_source": "ident",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 0.0) : le véhicule est nettoyé, vu par le joueur. Nom discuté : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) place SET_VEHICLE_DIRT_LEVEL à 0x144a92aa0, d'après l'ordre des fonctions internes du jeu (clé CommandSetVehicleDirtLevel), et propose ici SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE (déduit de sa place, juste à 62 % dans leurs essais). Notre essai montre que cette adresse nettoie bien le véhicule ; seul le nom reste à confirmer. Renommée le 08/12/2026 (ancien nom ici : SET_VEHICLE_DIRT_LEVEL) : ce nom est prouvé par hachage pour une autre native, VEHICLE.SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Aucune source sûre ne nomme celle-ci : elle prend la forme _0x + identifiant, comme sur FiveM. Ce qui a été vu en jeu reste valable pour cette adresse.",
-      "date": "2026-12-08",
+      "name_source": "own",
+      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Appelée le 08/12/2026 en jeu avec SixMenu (testeur Lua de RVI) sous cette forme : (véhicule du joueur, 0.0) : le véhicule est nettoyé, vu par le joueur. Nom discuté : scripthook-vi (github.com/modpapi/scripthook-vi, NativeDB CC BY 4.0) place SET_VEHICLE_DIRT_LEVEL à 0x144a92aa0, d'après l'ordre des fonctions internes du jeu (clé CommandSetVehicleDirtLevel), et propose ici SKIP_TIME_IN_PLAYBACK_RECORDED_VEHICLE (déduit de sa place, juste à 62 % dans leurs essais). Notre essai montre que cette adresse nettoie bien le véhicule ; seul le nom reste à confirmer. Renommée le 08/12/2026 (ancien nom ici : SET_VEHICLE_DIRT_LEVEL) : ce nom est prouvé par hachage pour une autre native, VEHICLE.SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Aucune source sûre ne nomme celle-ci : elle prend la forme _0x + identifiant, comme sur FiveM. Ce qui a été vu en jeu reste valable pour cette adresse. Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0xAB0EAE71BC5183FC d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
+      "date": "2026-12-09",
       "ident": "0xab0eae71bc5183fc"
     },
     {
@@ -18751,7 +18751,7 @@
       "ident": "0x582c0998b0981713"
     },
     {
-      "name": "_0x08DEC77710F86AAA",
+      "name": "_GET_VEHICLE_DIRT",
       "namespace": "VEHICLE",
       "addresses": {
         "1.0.2.1": "0x144a863a0"
@@ -18767,15 +18767,15 @@
         "float"
       ],
       "description": "Rend la saleté d'un véhicule, celle que règle SET_VEHICLE_DIRT_LEVEL (0 = propre, 1 = sale).",
-      "lua_example": "local dirt = VEHICLE._0x08DEC77710F86AAA(vehicle)",
+      "lua_example": "local dirt = VEHICLE._GET_VEHICLE_DIRT(vehicle)",
       "confidence": "tested",
-      "name_source": "ident",
-      "evidence": "Pas de nom prouvé : l'identifiant n'est lié à aucune native de RDR2 ni de GTA V. Son code lit le flottant +0xA4 du composant d'apparence 0x16 du véhicule, le champ qu'écrit SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Après SET_VEHICLE_DIRT_LEVEL(véhicule, 1.0) elle rend 1,00, après (véhicule, 0.0) elle rend 0,00, à chaque essai.",
-      "date": "2026-12-08",
+      "name_source": "own",
+      "evidence": "Pas de nom prouvé : l'identifiant n'est lié à aucune native de RDR2 ni de GTA V. Son code lit le flottant +0xA4 du composant d'apparence 0x16 du véhicule, le champ qu'écrit SET_VEHICLE_DIRT_LEVEL (0x144a92aa0). Testée le 08/12/2026 avec le testeur Lua de RVI (page « Tests » de SixMenu, partie de 17 h 57 à 19 h 03) ; le joueur a confirmé à l'écran que tout marchait. Après SET_VEHICLE_DIRT_LEVEL(véhicule, 1.0) elle rend 1,00, après (véhicule, 0.0) elle rend 0,00, à chaque essai. Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0x08DEC77710F86AAA d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
+      "date": "2026-12-09",
       "ident": "0x08dec77710f86aaa"
     },
     {
-      "name": "_0xE964952958DEF7B3",
+      "name": "_CREATE_VEHICLE_ASYNC",
       "namespace": "VEHICLE",
       "addresses": {
         "1.0.2.1": "0x144a80260"
@@ -18786,13 +18786,13 @@
       "description": "Fait apparaître un véhicule : création asynchrone, la voiture arrive un peu après (là où GTA V avait CREATE_VEHICLE ; scripthook-vi la nomme VI_CREATE_VEHICLE_ASYNC, nom non prouvé). 14 cases d'argument : un bloc de 12 = clé de modèle (64 bits), 0, 0, 0xFFFFFFFF00000000, position (vector3, 2 cases), cap en radians (flottant), 0xFFFFFFFF00010100, 0, 0, 0xBF80000000000000, 0 ; puis 0 (aucun jeton d'annulation) et le jeton de type de tâche. Rend l'adresse de la tâche (1 case). Pas besoin de charger le modèle avant. ATTENTION : le jeton de type dépend du script en cours ; 0xB0FD n'est valable que juste après la native 0x1444c02b0 (script 000046). Appelée ailleurs, elle peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
       "lua_example": "-- Action SixMenu ancrée : { label = \"Voiture\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, 0, 0, 0xFFFFFFFF00000000, vector3(x, y, z), heading + 0.0,\n  0xFFFFFFFF00010100, 0, 0, 0xBF80000000000000, 0, 0, 0xB0FD }\nlocal task = native.call(0x144a80260, cells, 1)[1]",
       "confidence": "tested",
-      "name_source": "ident",
-      "evidence": "Pas de nom prouvé : l'identifiant 0xe964952958def7b3 n'est lié à aucune native de RDR2 ni de GTA V. Placée là où le code range CreateVehicle (scripthook-vi). Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : le wrapper du script 000046 remplit le bloc et passe 0xB0FD, que le moteur compare au module de script de la trame en cours (0x14192D3C0, 0x1403dd2e0). Le jeu l'appelle 23 fois en 7 min de balade (journal des natives du 08/12). Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Modèles 0xb65a13c589daa389 et 0x65a46d35b8a9cfad (copie de la voiture du joueur), 6 m devant le joueur, cap du joueur : les voitures apparaissent, sans plantage ; chaque appel rend une adresse de tâche (0xd3046e168, 0xd3046e1a8, puis de nouveau 0xd3046e168, signe que la première tâche était terminée).",
-      "date": "2026-12-08",
+      "name_source": "own",
+      "evidence": "Pas de nom prouvé : l'identifiant 0xe964952958def7b3 n'est lié à aucune native de RDR2 ni de GTA V. Placée là où le code range CreateVehicle (scripthook-vi). Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : le wrapper du script 000046 remplit le bloc et passe 0xB0FD, que le moteur compare au module de script de la trame en cours (0x14192D3C0, 0x1403dd2e0). Le jeu l'appelle 23 fois en 7 min de balade (journal des natives du 08/12). Testée le 08/12/2026 (partie de 20 h 13, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran que les voitures apparaissent devant lui. Modèles 0xb65a13c589daa389 et 0x65a46d35b8a9cfad (copie de la voiture du joueur), 6 m devant le joueur, cap du joueur : les voitures apparaissent, sans plantage ; chaque appel rend une adresse de tâche (0xd3046e168, 0xd3046e1a8, puis de nouveau 0xd3046e168, signe que la première tâche était terminée). Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0xE964952958DEF7B3 d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
+      "date": "2026-12-09",
       "ident": "0xe964952958def7b3"
     },
     {
-      "name": "_0x84FAC91ED5FE7B56",
+      "name": "_CREATE_PED_ASYNC",
       "namespace": "PED",
       "addresses": {
         "1.0.2.1": "0x144bc8cf0"
@@ -18803,13 +18803,13 @@
       "description": "Fait apparaître un personnage (scripthook-vi la nomme VI_CREATE_PED_ASYNC, nom non prouvé). 14 cases d'argument : clé de modèle (64 bits), position (vector3, 2 cases), cap en radians (flottant), 0, 0, 1, 1, 0, 0, 1 (valeurs d'un appel du jeu), 0 (pointeur), 0 (aucun jeton d'annulation), jeton de type 0xAB1A. Rend l'adresse de la tâche (1 case). Le personnage apparaît habillé, debout. Création asynchrone : l'entité arrive un peu après. Le jeton de type de tâche dépend du script en cours ; celui donné ici n'est valable que dans le script 000046, juste après la native 0x1444c02b0. Appelée ailleurs, la native peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Pas besoin de charger le modèle avant. Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
       "lua_example": "-- Action SixMenu ancrée : { label = \"Personnage\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, vector3(x, y, z), heading + 0.0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0xAB1A }\nlocal task = native.call(0x144bc8cf0, cells, 1)[1]",
       "confidence": "tested",
-      "name_source": "ident",
-      "evidence": "Pas de nom prouvé : l'identifiant 0x84fac91ed5fe7b56 n'est lié à aucune native de RDR2 ni de GTA V. Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : disposition des cases lue dans le code, valeurs reprises de l'appel du script 000569 ; dans le script 000046, les types de tâche de Native commencent à 0xa603, ce qui donne 0xAB1A pour le personnage (0xB0FD pour le véhicule, confirmé en jeu). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xfbf1dae41545b75d (celui du personnage du joueur), 4 m devant lui, deux fois : deux doubles du personnage apparaissent, habillés, debout ; aucun plantage, et la tâche reprend la même adresse (0xd304909c8), signe que la précédente était terminée.",
+      "name_source": "own",
+      "evidence": "Pas de nom prouvé : l'identifiant 0x84fac91ed5fe7b56 n'est lié à aucune native de RDR2 ni de GTA V. Recette lue dans le code et les scripts du jeu (notes de recherche locales, non publiées) : disposition des cases lue dans le code, valeurs reprises de l'appel du script 000569 ; dans le script 000046, les types de tâche de Native commencent à 0xa603, ce qui donne 0xAB1A pour le personnage (0xB0FD pour le véhicule, confirmé en jeu). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xfbf1dae41545b75d (celui du personnage du joueur), 4 m devant lui, deux fois : deux doubles du personnage apparaissent, habillés, debout ; aucun plantage, et la tâche reprend la même adresse (0xd304909c8), signe que la précédente était terminée. Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0x84FAC91ED5FE7B56 d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
       "date": "2026-12-09",
       "ident": "0x84fac91ed5fe7b56"
     },
     {
-      "name": "_0xB5D931480F975EE7",
+      "name": "_CREATE_OBJECT_ASYNC",
       "namespace": "OBJECT",
       "addresses": {
         "1.0.2.1": "0x144c129c0"
@@ -18820,8 +18820,8 @@
       "description": "Fait apparaître un objet (scripthook-vi la nomme VI_CREATE_OBJECT_ASYNC, nom non prouvé). 11 cases d'argument : clé de modèle (64 bits), position (vector3, 2 cases), 0, 1, 0, 0, 0, 0, 0 (valeurs d'un appel du jeu, pas de cap), jeton de type 0xABA6. Rend l'adresse de la tâche (1 case). L'objet reste à la hauteur donnée (il ne tombe pas de lui-même). Création asynchrone : l'entité arrive un peu après. Le jeton de type de tâche dépend du script en cours ; celui donné ici n'est valable que dans le script 000046, juste après la native 0x1444c02b0. Appelée ailleurs, la native peut planter le jeu ou abîmer sa mémoire. Un appel à la fois (réserve de tâches limitée). Pas besoin de charger le modèle avant. Paramètres volontairement non typés ici pour qu'aucune fonction directe ne soit générée : voir l'exemple.",
       "lua_example": "-- Action SixMenu ancrée : { label = \"Objet\", after = 0x1444c02b0, run = \"...\" }\nlocal cells = { model, vector3(x, y, z), 0, 1, 0, 0, 0, 0, 0, 0xABA6 }\nlocal task = native.call(0x144c129c0, cells, 1)[1]",
       "confidence": "tested",
-      "name_source": "ident",
-      "evidence": "Pas de nom prouvé : l'identifiant 0xb5d931480f975ee7 n'est lié à aucune native de RDR2 ni de GTA V. Le jeu l'appelle 29 fois en 7 min de balade avec le modèle 0xa4fbd63d9cc00ff0 (journal des natives du 08/12). Jeton 0xABA6 : bloc des types de tâche de Native du script 000046 (début 0xa603). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xa4fbd63d9cc00ff0, 3 m devant le joueur : une bonbonne de propane apparaît, à hauteur de hanche ; aucun plantage.",
+      "name_source": "own",
+      "evidence": "Pas de nom prouvé : l'identifiant 0xb5d931480f975ee7 n'est lié à aucune native de RDR2 ni de GTA V. Le jeu l'appelle 29 fois en 7 min de balade avec le modèle 0xa4fbd63d9cc00ff0 (journal des natives du 08/12). Jeton 0xABA6 : bloc des types de tâche de Native du script 000046 (début 0xa603). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xa4fbd63d9cc00ff0, 3 m devant le joueur : une bonbonne de propane apparaît, à hauteur de hanche ; aucun plantage. Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0xB5D931480F975EE7 d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
       "date": "2026-12-09",
       "ident": "0xb5d931480f975ee7"
     }
