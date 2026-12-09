@@ -20,7 +20,7 @@ import {
   byStatus,
   displayableNatives,
   fivemName,
-} from './natives-core.js?v=20261209-1';
+} from './natives-core.js?v=20261209-2';
 
 const STYLE_KEY = 'sixm.signature';
 const ABOUT_ANCHOR = 'a-propos';
