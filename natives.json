@@ -5124,9 +5124,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.GET_ENTITY_LOD_DIST de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = GetEntityLodDist(PlayerPedId())\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xd56b797c20dbf2f3 vaut NOT(rotl64(h, 32)), où h = 0xdf240d0c2a948683 est le hachage de ENTITY.GET_ENTITY_LOD_DIST dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_LOD_DIST ») = 0x4da3d51f, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 2 fois dans 2 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 300 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_ENTITY_LOD_DIST puis GET_ENTITY_LOD_DIST : régler, relire, remettre ». Vu : origine 300, après réglage 299, après remise 300.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xd56b797c20dbf2f3 vaut NOT(rotl64(h, 32)), où h = 0xdf240d0c2a948683 est le hachage de ENTITY.GET_ENTITY_LOD_DIST dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_LOD_DIST ») = 0x4da3d51f, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 2 fois dans 2 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 300 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0xd56b797c20dbf2f3"
     },
@@ -5688,9 +5688,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.IS_ENTITY_AT_COORD de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = IsEntityAtCoord(PlayerPedId(), GetEntityCoords(PlayerPedId(), true), GetEntityCoords(PlayerPedId(), true), false, false, 0)\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xfd16b8e7a1a7cbd9 vaut NOT(rotl64(h, 32)), où h = 0x5e58342602e94718 est le hachage de ENTITY.IS_ENTITY_AT_COORD dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_AT_COORD ») = 0xd749b606, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (9 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, sa position, sa position, faux, faux, 0, sans erreur ; elle rend true aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « IS_ENTITY_AT_COORD : vrai sur sa propre position, faux à 100 m ». Vu : position -2011.0 -5293.3 5.5, ici true, à 100 m false.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xfd16b8e7a1a7cbd9 vaut NOT(rotl64(h, 32)), où h = 0x5e58342602e94718 est le hachage de ENTITY.IS_ENTITY_AT_COORD dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_AT_COORD ») = 0xd749b606, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (9 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, sa position, sa position, faux, faux, 0, sans erreur ; elle rend true aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0xfd16b8e7a1a7cbd9"
     },
@@ -5869,9 +5869,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.IS_ENTITY_IN_AREA de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = IsEntityInArea(PlayerPedId(), GetEntityCoords(PlayerPedId(), true), GetEntityCoords(PlayerPedId(), true), false, false, 0)\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xf5e9e6c1f3d9cb3b vaut NOT(rotl64(h, 32)), où h = 0x0c2634c40a16193e est le hachage de ENTITY.IS_ENTITY_IN_AREA dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_IN_AREA ») = 0x8c2dfa9d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (9 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec le personnage du joueur, sa position, sa position, faux, faux, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « IS_ENTITY_IN_AREA : vrai dans une boîte de 4 m autour du joueur, faux dans une boîte à 50 m ». Vu : autour true, à 50 m false.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xf5e9e6c1f3d9cb3b vaut NOT(rotl64(h, 32)), où h = 0x0c2634c40a16193e est le hachage de ENTITY.IS_ENTITY_IN_AREA dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_IN_AREA ») = 0x8c2dfa9d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (9 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec le personnage du joueur, sa position, sa position, faux, faux, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0xf5e9e6c1f3d9cb3b"
     },
@@ -6122,9 +6122,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.IS_ENTITY_VISIBLE de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = IsEntityVisible(PlayerPedId())\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x805bfb3500369134 vaut NOT(rotl64(h, 32)), où h = 0xffc96ecb7fa404ca est le hachage de ENTITY.IS_ENTITY_VISIBLE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_VISIBLE ») = 0x120b4ed5, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 308 fois dans 75 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 3) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend true aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_ENTITY_VISIBLE puis IS_ENTITY_VISIBLE : régler, relire, remettre ». Vu : origine true, après réglage false, après remise true. Photos du jeu prises pendant l'épreuve : Jason a disparu de l'écran à 10:45:00 (Paris), puis il est réapparu à 10:45:01.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x805bfb3500369134 vaut NOT(rotl64(h, 32)), où h = 0xffc96ecb7fa404ca est le hachage de ENTITY.IS_ENTITY_VISIBLE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_VISIBLE ») = 0x120b4ed5, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 308 fois dans 75 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 3) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend true aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0x805bfb3500369134"
     },
@@ -6486,25 +6486,14 @@
         "1.0.2.1": "0x143c14660"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 0F F8 4B A0 40 88 37 58",
-      "params": [
-        {
-          "name": "entity",
-          "type": "handle"
-        },
-        {
-          "name": "value",
-          "type": "int"
-        }
-      ],
-      "returns": [
-        "void"
-      ],
+      "params": null,
+      "returns": null,
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.SET_ENTITY_LOD_DIST de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "SetEntityLodDist(PlayerPedId(), 1)",
-      "confidence": "tested",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x58378840a04bf80f --[[, arguments ]])",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x58378840a04bf80f vaut NOT(rotl64(h, 32)), où h = 0x5fb407f0a7c877bf est le hachage de ENTITY.SET_ENTITY_LOD_DIST dans la NativeDB RDR2 (alloc8or), et joaat(« SET_ENTITY_LOD_DIST ») = 0xd7acc7ad, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 160 fois dans 51 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_ENTITY_LOD_DIST puis GET_ENTITY_LOD_DIST : régler, relire, remettre ». Vu : origine 300, après réglage 299, après remise 300. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), confirmés par l'épreuve.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x58378840a04bf80f vaut NOT(rotl64(h, 32)), où h = 0x5fb407f0a7c877bf est le hachage de ENTITY.SET_ENTITY_LOD_DIST dans la NativeDB RDR2 (alloc8or), et joaat(« SET_ENTITY_LOD_DIST ») = 0xd7acc7ad, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 160 fois dans 51 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-08",
       "ident": "0x58378840a04bf80f"
     },
     {
@@ -6599,25 +6588,14 @@
         "1.0.2.1": "0x143c14f80"
       },
       "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 39 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 83 78 10 00 0F 95 C2 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 03 4B 6B E8 D0 7E B2 37",
-      "params": [
-        {
-          "name": "entity",
-          "type": "handle"
-        },
-        {
-          "name": "toggle",
-          "type": "bool"
-        }
-      ],
-      "returns": [
-        "void"
-      ],
+      "params": null,
+      "returns": null,
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.SET_ENTITY_VISIBLE de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "SetEntityVisible(PlayerPedId(), false)",
-      "confidence": "tested",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x37b27ed0e86b4b03 --[[, arguments ]])",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x37b27ed0e86b4b03 vaut NOT(rotl64(h, 32)), où h = 0x1794b4fcc84d812f est le hachage de ENTITY.SET_ENTITY_VISIBLE dans la NativeDB RDR2 (alloc8or), et joaat(« SET_ENTITY_VISIBLE ») = 0xd043e8e1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3241 fois dans 245 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_ENTITY_VISIBLE puis IS_ENTITY_VISIBLE : régler, relire, remettre ». Vu : origine true, après réglage false, après remise true. Photos du jeu prises pendant l'épreuve : Jason a disparu de l'écran à 10:45:00 (Paris), puis il est réapparu à 10:45:01. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), confirmés par l'épreuve.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x37b27ed0e86b4b03 vaut NOT(rotl64(h, 32)), où h = 0x1794b4fcc84d812f est le hachage de ENTITY.SET_ENTITY_VISIBLE dans la NativeDB RDR2 (alloc8or), et joaat(« SET_ENTITY_VISIBLE ») = 0xd043e8e1, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3241 fois dans 245 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-08",
       "ident": "0x37b27ed0e86b4b03"
     },
     {
@@ -11434,9 +11412,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PED.GET_PED_COMBAT_MOVEMENT de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = GetPedCombatMovement(PlayerPedId())\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x03514c0a2156dbed vaut NOT(rotl64(h, 32)), où h = 0xdea92412fcaeb3f5 est le hachage de PED.GET_PED_COMBAT_MOVEMENT dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« GET_PED_COMBAT_MOVEMENT ») = 0xf3e7730e, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 14 fois dans 4 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 2 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_PED_COMBAT_MOVEMENT puis GET_PED_COMBAT_MOVEMENT : régler, relire, remettre ». Vu : origine 2, après réglage 1, après remise 2.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x03514c0a2156dbed vaut NOT(rotl64(h, 32)), où h = 0xdea92412fcaeb3f5 est le hachage de PED.GET_PED_COMBAT_MOVEMENT dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« GET_PED_COMBAT_MOVEMENT ») = 0xf3e7730e, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 14 fois dans 4 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 2 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0x03514c0a2156dbed"
     },
@@ -11458,9 +11436,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PED.GET_PED_COMBAT_RANGE de GTA V ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = GetPedCombatRange(PlayerPedId())\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x2471d05f0626080d vaut NOT(rotl64(h, 32)), où h = 0xf9d9f7f2db8e2fa0 est le hachage de PED.GET_PED_COMBAT_RANGE dans la NativeDB GTA V (alloc8or), et joaat(« GET_PED_COMBAT_RANGE ») = 0x9b9b7163, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 1 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_PED_COMBAT_RANGE puis GET_PED_COMBAT_RANGE : régler, relire, remettre ». Vu : origine 1, après réglage 0, après remise 1.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x2471d05f0626080d vaut NOT(rotl64(h, 32)), où h = 0xf9d9f7f2db8e2fa0 est le hachage de PED.GET_PED_COMBAT_RANGE dans la NativeDB GTA V (alloc8or), et joaat(« GET_PED_COMBAT_RANGE ») = 0x9b9b7163, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec le personnage du joueur, sans erreur ; elle rend 1 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0x2471d05f0626080d"
     },
@@ -13906,25 +13884,14 @@
         "1.0.2.1": "0x143cd7cc0"
       },
       "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 51 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 70 10 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 75 04 31 C9 EB 0D 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 89 F2 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 FF 5E 63 B2 A8 2F 04 65",
-      "params": [
-        {
-          "name": "ped",
-          "type": "handle"
-        },
-        {
-          "name": "combatMovement",
-          "type": "int"
-        }
-      ],
-      "returns": [
-        "void"
-      ],
+      "params": null,
+      "returns": null,
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PED.SET_PED_COMBAT_MOVEMENT de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "SetPedCombatMovement(PlayerPedId(), 1)",
-      "confidence": "tested",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x65042fa8b2635eff --[[, arguments ]])",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x65042fa8b2635eff vaut NOT(rotl64(h, 32)), où h = 0x4d9ca1009afbd057 est le hachage de PED.SET_PED_COMBAT_MOVEMENT dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_PED_COMBAT_MOVEMENT ») = 0x12e62f9e, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1038 fois dans 97 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_PED_COMBAT_MOVEMENT puis GET_PED_COMBAT_MOVEMENT : régler, relire, remettre ». Vu : origine 2, après réglage 1, après remise 2. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), confirmés par l'épreuve.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x65042fa8b2635eff vaut NOT(rotl64(h, 32)), où h = 0x4d9ca1009afbd057 est le hachage de PED.SET_PED_COMBAT_MOVEMENT dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_PED_COMBAT_MOVEMENT ») = 0x12e62f9e, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1038 fois dans 97 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-08",
       "ident": "0x65042fa8b2635eff"
     },
     {
@@ -13934,25 +13901,14 @@
         "1.0.2.1": "0x143cd7d40"
       },
       "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 51 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 06 8B 70 10 48 8B 08 48 8B 40 08 48 89 4C 24 20 48 89 44 24 28 48 85 C9 75 04 31 C9 EB 0D 48 8D 4C 24 20 E8 ?? ?? ?? ?? 48 89 C1 89 F2 E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 83 C4 30 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 B8 98 9F C3 84 B6 C1 4D",
-      "params": [
-        {
-          "name": "ped",
-          "type": "handle"
-        },
-        {
-          "name": "combatRange",
-          "type": "int"
-        }
-      ],
-      "returns": [
-        "void"
-      ],
+      "params": null,
+      "returns": null,
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PED.SET_PED_COMBAT_RANGE de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "SetPedCombatRange(PlayerPedId(), 1)",
-      "confidence": "tested",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 3 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x4dc1b684c39f98b8 --[[, arguments ]])",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x4dc1b684c39f98b8 vaut NOT(rotl64(h, 32)), où h = 0x3c606747b23e497b est le hachage de PED.SET_PED_COMBAT_RANGE dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_PED_COMBAT_RANGE ») = 0x8818a959, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 482 fois dans 65 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_PED_COMBAT_RANGE puis GET_PED_COMBAT_RANGE : régler, relire, remettre ». Vu : origine 1, après réglage 0, après remise 1. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), confirmés par l'épreuve.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x4dc1b684c39f98b8 vaut NOT(rotl64(h, 32)), où h = 0x3c606747b23e497b est le hachage de PED.SET_PED_COMBAT_RANGE dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« SET_PED_COMBAT_RANGE ») = 0x8818a959, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 482 fois dans 65 scripts (3 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-08",
       "ident": "0x4dc1b684c39f98b8"
     },
     {
@@ -14791,9 +14747,9 @@
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PLAYER.GET_MAX_WANTED_LEVEL de RDR2 ; son rôle y est probablement proche, à vérifier.",
       "lua_example": "local retval = GetMaxWantedLevel()\nprint(retval)",
-      "confidence": "tested",
+      "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x1d4867b52fb3052e vaut NOT(rotl64(h, 32)), où h = 0xd04cfad1e2b7984a est le hachage de PLAYER.GET_MAX_WANTED_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« GET_MAX_WANTED_LEVEL ») = 0x457f1e44, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (0 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu sans argument, sans erreur ; elle rend 6 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_MAX_WANTED_LEVEL puis GET_MAX_WANTED_LEVEL : régler, relire, remettre ». Vu : origine 6, après réglage 5, après remise 6.",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x1d4867b52fb3052e vaut NOT(rotl64(h, 32)), où h = 0xd04cfad1e2b7984a est le hachage de PLAYER.GET_MAX_WANTED_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« GET_MAX_WANTED_LEVEL ») = 0x457f1e44, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (0 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu sans argument, sans erreur ; elle rend 6 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
       "date": "2026-12-10",
       "ident": "0x1d4867b52fb3052e"
     },
@@ -15274,21 +15230,14 @@
         "1.0.2.1": "0x143e90b70"
       },
       "byte_signature": "56 57 48 83 EC 28 83 79 10 00 48 89 CE 78 27 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 8B 08 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 28 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 D3 42 5B D7 E6 91 DC 11",
-      "params": [
-        {
-          "name": "maxWantedLevel",
-          "type": "int"
-        }
-      ],
-      "returns": [
-        "void"
-      ],
+      "params": null,
+      "returns": null,
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que PLAYER.SET_MAX_WANTED_LEVEL de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "SetMaxWantedLevel(1)",
-      "confidence": "tested",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 1 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x11dc91e6d75b42d3 --[[, arguments ]])",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x11dc91e6d75b42d3 vaut NOT(rotl64(h, 32)), où h = 0x28a4bd2cee236e19 est le hachage de PLAYER.SET_MAX_WANTED_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« SET_MAX_WANTED_LEVEL ») = 0x665a06f5, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 112 fois dans 21 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Attestée le 10/12/2026 en jeu par une épreuve automatique (pilote des épreuves de RVI) : « SET_MAX_WANTED_LEVEL puis GET_MAX_WANTED_LEVEL : régler, relire, remettre ». Vu : origine 6, après réglage 5, après remise 6. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), confirmés par l'épreuve.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x11dc91e6d75b42d3 vaut NOT(rotl64(h, 32)), où h = 0x28a4bd2cee236e19 est le hachage de PLAYER.SET_MAX_WANTED_LEVEL dans la NativeDB RDR2 (alloc8or), et joaat(« SET_MAX_WANTED_LEVEL ») = 0x665a06f5, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 112 fois dans 21 scripts (1 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-08",
       "ident": "0x11dc91e6d75b42d3"
     },
     {
