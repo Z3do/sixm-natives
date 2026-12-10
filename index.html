@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/app.css?v=20261209-2">
-  <script type="module" src="assets/app.js?v=20261209-2"></script>
+  <link rel="stylesheet" href="assets/app.css?v=20261210-1">
+  <script type="module" src="assets/app.js?v=20261210-1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -29,8 +29,9 @@
 
   <nav class="toggles" aria-label="Choix de l'affichage">
     <span class="toggle-label">Statut :</span>
-    <div class="status-tabs" role="group" aria-label="Natives attestées ou en test">
+    <div class="status-tabs" role="group" aria-label="Natives attestées, testées au banc ou en test">
       <button type="button" data-status="attested" class="status-tab" title="Testées en jeu et vues marcher : sûres">attestées <span class="tab-count" id="count-attested"></span></button>
+      <button type="button" data-status="bench" class="status-tab" title="Appelées en jeu par le banc automatique sans erreur, valeur plausible : pas encore vues marcher">banc <span class="tab-count" id="count-bench"></span></button>
       <button type="button" data-status="testing" class="status-tab" title="Pas encore vues marcher en jeu : à vérifier avant de s'en servir">en test <span class="tab-count" id="count-testing"></span></button>
     </div>
     <span class="toggle-sep" aria-hidden="true"></span>
@@ -62,11 +63,12 @@
         <p>Les données sont dans <a href="natives.json">natives.json</a>, à côté de cette page : un outil peut le lire directement et faire correspondre chaque nom à son adresse.</p>
       </div>
       <div>
-        <h3>Attestées ou en test</h3>
-        <p><strong>Attestées</strong> : natives appelées par nous en jeu et vues marcher. Ce sont les seules à utiliser sans vérifier. <strong>En test</strong> : toutes les autres (vues quand le jeu les appelle, lues dans le code, ou nom supposé) ; à essayer en jeu avant de s'en servir.</p>
+        <h3>Attestées, banc ou en test</h3>
+        <p><strong>Attestées</strong> : natives appelées par nous en jeu et vues marcher. Ce sont les seules à utiliser sans vérifier. <strong>Banc</strong> : natives de lecture appelées en jeu par notre banc automatique ; elles n'ont pas fait planter le jeu et ont rendu une valeur plausible, mais personne ne les a encore vues faire ce que leur nom dit. <strong>En test</strong> : toutes les autres (vues quand le jeu les appelle, lues dans le code, ou nom supposé) ; à essayer en jeu avant de s'en servir.</p>
         <h3>Niveaux de confiance</h3>
         <ul class="levels">
           <li><span class="pill pill-tested">testée en jeu</span> appelée par nous en jeu, et vue marcher.</li>
+          <li><span class="pill pill-bench">testée au banc</span> appelée deux fois en jeu par le banc automatique, avec des arguments neutres (le personnage du joueur, 0, faux) : aucune erreur, valeur plausible pour son type et identique aux deux appels.</li>
           <li><span class="pill pill-observed">observée en jeu</span> vue à l'œuvre quand le jeu l'appelle lui-même (arguments et retours relevés), pas encore appelée par nous.</li>
           <li><span class="pill pill-read">lue dans le code</span> comportement lu dans l'exécutable, pas encore vu en jeu.</li>
           <li><span class="pill pill-assumed">supposée</span> meilleure lecture d'indices partiels.</li>

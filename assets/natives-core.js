@@ -6,6 +6,9 @@ export const GAME_VERSION = '1.0.2.1';
 
 export const CONFIDENCE_LABELS = {
   tested: 'testée en jeu',
+  // Appelée par le banc automatique de lecture (deux fois, arguments neutres) : aucune erreur,
+  // valeur plausible et stable. Pas encore vue faire ce que son nom dit.
+  bench: 'testée au banc',
   observed: 'observée en jeu',
   read: 'lue dans le code',
   assumed: 'supposée',
@@ -24,16 +27,19 @@ export const NAME_SOURCE_LABELS = {
   ident: 'pas de nom connu (identifiant)',
 };
 
-// Les deux onglets du site : « Attestées » ne garde que les natives appelées
-// par nous en jeu et vues marcher ; tout le reste est « En test ».
+// Les trois onglets du site : « Attestées » ne garde que les natives appelées par nous en jeu et
+// vues marcher ; « Au banc », celles que le banc automatique a appelées sans erreur ; le reste est « En test ».
 export const STATUS_LABELS = {
   attested: 'Attestées',
+  bench: 'Au banc',
   testing: 'En test',
 };
 
-/** L'onglet d'une native : 'attested' si elle est testée en jeu, sinon 'testing'. */
+/** L'onglet d'une native : 'attested' (testée en jeu), 'bench' (testée au banc) ou 'testing'. */
 export function statusOf(native) {
-  return native.confidence === 'tested' ? 'attested' : 'testing';
+  if (native.confidence === 'tested') return 'attested';
+  if (native.confidence === 'bench') return 'bench';
+  return 'testing';
 }
 
 /** Les natives d'un onglet, dans leur ordre. */

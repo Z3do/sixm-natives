@@ -20,10 +20,22 @@ import {
   byStatus,
   displayableNatives,
   fivemName,
-} from './natives-core.js?v=20261209-2';
+} from './natives-core.js?v=20261210-1';
 
 const STYLE_KEY = 'sixm.signature';
 const ABOUT_ANCHOR = 'a-propos';
+
+// Textes propres à chaque onglet (voir STATUS_LABELS).
+const STATUS_HINTS = {
+  attested: 'Testées en jeu et vues marcher : sûres',
+  bench: 'Appelées par le banc sans erreur, valeur plausible : pas encore vues marcher',
+  testing: 'Pas encore vues marcher : à vérifier en jeu',
+};
+const EMPTY_TITLES = {
+  attested: 'Aucune native attestée pour l\'instant',
+  bench: 'Aucune native testée au banc pour l\'instant',
+  testing: 'Aucune native en test',
+};
 
 const state = {
   natives: [],
@@ -31,7 +43,7 @@ const state = {
   catalogue: null,
   catalogueTotal: 0,
   showUnnamed: false,
-  // L'onglet : 'attested' (testées en jeu) ou 'testing' (tout le reste).
+  // L'onglet : 'attested' (testées en jeu), 'bench' (testées au banc) ou 'testing' (tout le reste).
   status: 'attested',
   query: '',
   selected: null,
@@ -171,11 +183,13 @@ function renderDetail() {
     el('div', { class: 'info' },
       el('span', {}, 'Namespace: ', el('strong', {}, native.namespace)),
       el('span', {}, 'Statut: ', el('strong', { class: native.confidence }, CONFIDENCE_LABELS[native.confidence] ?? native.confidence))),
-    statusOf(native) === 'testing'
-      ? el('p', { class: 'warn' }, native.confidence === 'observed'
-        ? 'En test : un effet a été vu en jeu, mais elle n\'est pas encore attestée (voir la preuve). À vérifier avant de s\'en servir.'
-        : 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
-      : null,
+    statusOf(native) === 'bench'
+      ? el('p', { class: 'warn' }, 'Au banc : appelée en jeu par le banc automatique, sans erreur et avec une valeur plausible. Pas encore vue faire ce que son nom dit : à vérifier avant de s\'en servir.')
+      : statusOf(native) === 'testing'
+        ? el('p', { class: 'warn' }, native.confidence === 'observed'
+          ? 'En test : un effet a été vu en jeu, mais elle n\'est pas encore attestée (voir la preuve). À vérifier avant de s\'en servir.'
+          : 'En test : pas encore vue marcher en jeu. À vérifier avant de s\'en servir.')
+        : null,
     el('h1', { class: 'detail-name' }, native.name),
     native.ident ? el('p', { class: 'detail-hash' }, native.ident) : null,
     el('p', { class: 'detail-address' }, `adresse ${address} · ${GAME_VERSION}`),
@@ -246,7 +260,7 @@ function buildList() {
   list.rows = new Map();
   if (shown().length === 0 && !catalogueShown()) {
     dom.list.append(el('div', { class: 'empty' },
-      el('strong', {}, state.status === 'attested' ? 'Aucune native attestée pour l\'instant' : 'Aucune native en test'),
+      el('strong', {}, EMPTY_TITLES[state.status] ?? EMPTY_TITLES.testing),
       'La référence se remplit au fur et à mesure que les natives sont trouvées et vérifiées.'));
     return;
   }
@@ -333,9 +347,7 @@ function renderCounters() {
     tab.setAttribute('aria-pressed', String(active));
   }
   dom.unnamedToggle.hidden = state.status !== 'testing';
-  const parts = state.status === 'attested'
-    ? ['Testées en jeu et vues marcher : sûres']
-    : ['Pas encore vues marcher : à vérifier en jeu'];
+  const parts = [STATUS_HINTS[state.status] ?? STATUS_HINTS.testing];
   if (state.status === 'testing' && state.catalogueTotal) {
     parts.push(' · ', el('strong', {}, state.catalogueTotal.toLocaleString('fr-FR')), ' au catalogue');
   }
@@ -509,7 +521,7 @@ for (const button of dom.styleButtons) {
 dom.showUnnamed.addEventListener('change', () => setShowUnnamed(dom.showUnnamed.checked));
 
 for (const tab of dom.tabs) {
-  tab.addEventListener('click', () => setStatus(tab.dataset.status === 'testing' ? 'testing' : 'attested'));
+  tab.addEventListener('click', () => setStatus(Object.hasOwn(STATUS_LABELS, tab.dataset.status) ? tab.dataset.status : 'attested'));
 }
 
 window.addEventListener('hashchange', applyAnchor);

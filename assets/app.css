@@ -134,6 +134,7 @@ code, kbd { font-family: var(--mono); }
 .status-tab:hover, .segmented-button:hover { color: var(--text); }
 .status-tab.is-active, .segmented-button.is-active { color: var(--text); border-bottom-color: var(--pink-deep); }
 .status-tab[data-status="attested"].is-active { color: var(--pink); }
+.status-tab[data-status="bench"].is-active { color: var(--pink-soft); border-bottom-color: var(--pink); }
 .status-tab[data-status="testing"].is-active { border-bottom-color: #f4a174; }
 .tab-count { font: 500 11px var(--mono); color: var(--text-3); }
 .status-tab.is-active .tab-count { color: var(--text-2); }
@@ -254,6 +255,7 @@ code, kbd { font-family: var(--mono); }
 .row-params { color: var(--text-3); font-weight: 400; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
 .row-dot.tested { background: var(--pink); box-shadow: 0 0 8px var(--glow); }
+.row-dot.bench { border: 1px solid var(--pink); background: radial-gradient(circle, var(--pink) 0 30%, transparent 40%); }
 .row-dot.observed { background: rgba(229, 139, 196, 0.55); }
 .row-dot.read { border: 1px solid var(--pink); }
 .row-dot.assumed { border: 1px solid var(--text-3); }
@@ -264,6 +266,7 @@ code, kbd { font-family: var(--mono); }
 .row.is-selected .row-params { color: rgba(16, 16, 21, 0.7); }
 .row.is-selected .row-dot.tested { background: var(--bg); box-shadow: none; }
 .row.is-selected .row-dot.observed { background: rgba(16, 16, 21, 0.6); }
+.row.is-selected .row-dot.bench { border-color: var(--bg); background: radial-gradient(circle, var(--bg) 0 30%, transparent 40%); }
 .row.is-selected .row-dot.read, .row.is-selected .row-dot.assumed, .row.is-selected .row-dot.unnamed { border-color: var(--bg); }
 
 .empty { padding: 40px 24px; color: var(--text-2); }
@@ -277,6 +280,7 @@ code, kbd { font-family: var(--mono); }
   border: 1px solid var(--line); background: rgba(16, 16, 21, 0.5); color: var(--text-2);
 }
 .pill-tested { background: var(--gradient); color: var(--bg); border-color: transparent; }
+.pill-bench { color: var(--pink-soft); background: rgba(213, 94, 170, 0.14); border-color: var(--pink); }
 .pill-observed { color: var(--bg); background: rgba(229, 139, 196, 0.55); border-color: transparent; }
 .pill-read { color: var(--pink); border-color: rgba(213, 94, 170, 0.55); }
 .pill-assumed { color: var(--text-2); border-color: rgba(255, 255, 255, 0.15); }
