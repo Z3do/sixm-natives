@@ -579,20 +579,29 @@
       "name": "ADD_VEHICLE_CUSTOM_ITEM",
       "namespace": "VEHICLE",
       "addresses": {
-        "1.0.2.1": "0x144a8cf40"
+        "1.0.2.1": "0x144a7e390"
       },
-      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4E 7C 93 DD 34 57 F4",
-      "params": null,
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 40 3C 63 B9 0A 72 D9",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "item",
+          "type": "hash"
+        }
+      ],
       "returns": [
         "void"
       ],
-      "description": "viper : (véhicule, u32 objet) ; composant d'apparence requis",
+      "description": "Pose un élément de personnalisation sur un véhicule. Le véhicule doit avoir un composant d'apparence (d'après viper).",
       "lua_example": "",
       "confidence": "read",
-      "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 objet) ; composant d'apparence requis Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
-      "date": "2026-12-08",
-      "ident": "0xbaf45734dd937c4e"
+      "name_source": "own",
+      "evidence": "Les scripts du jeu lisent l'objet en place, l'enlèvent avec 0x144a8cf40 s'il y en a un, puis posent le nouveau avec 0x144a7e390. L'ordre alphabétique des natives dans l'exe le confirme. Nos fiches les avaient inversées ; corrigé le 19/12/2026, écart signalé par Riptide (github.com/Dev-gu/Riptide, MIT). Nom donné par viper (github.com/viper-community/viper, même exe 1.0.2.1) : il n'existe ni dans la NativeDB de GTA V, ni dans celle de RDR2, et n'est donc pas prouvé. Forme lue dans le code : un véhicule (2 cases) et un objet de 32 bits (1 case), soit les 3 cases que passent les scripts. Fiche reçue de l'équipe SixM le 08/12/2026. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xf8d9720ab9633c40"
     },
     {
       "name": "APPLY_DAMAGE_TO_PED",
@@ -1690,20 +1699,29 @@
       "name": "REMOVE_VEHICLE_CUSTOM_ITEM",
       "namespace": "VEHICLE",
       "addresses": {
-        "1.0.2.1": "0x144a7e390"
+        "1.0.2.1": "0x144a8cf40"
       },
-      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 40 3C 63 B9 0A 72 D9",
-      "params": null,
+      "byte_signature": "56 57 48 83 EC 38 83 79 10 00 48 89 CE 78 35 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 4C 24 20 C5 F8 10 00 8B 50 10 C5 F8 29 01 E8 ?? ?? ?? ?? 48 89 F9 48 83 C4 38 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 4E 7C 93 DD 34 57 F4",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "handle"
+        },
+        {
+          "name": "item",
+          "type": "hash"
+        }
+      ],
       "returns": [
         "void"
       ],
-      "description": "viper : (véhicule, u32 objet)",
+      "description": "Enlève un élément de personnalisation d'un véhicule.",
       "lua_example": "",
       "confidence": "read",
-      "name_source": "gta5",
-      "evidence": "Adresse reprise de viper (github.com/viper-community/viper, même exe 1.0.2.1) : viper : (véhicule, u32 objet) Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json).",
-      "date": "2026-12-08",
-      "ident": "0xf8d9720ab9633c40"
+      "name_source": "own",
+      "evidence": "Les scripts du jeu lisent l'objet en place, l'enlèvent avec 0x144a8cf40 s'il y en a un, puis posent le nouveau avec 0x144a7e390. L'ordre alphabétique des natives dans l'exe le confirme. Nos fiches les avaient inversées ; corrigé le 19/12/2026, écart signalé par Riptide (github.com/Dev-gu/Riptide, MIT). Nom donné par viper (github.com/viper-community/viper, même exe 1.0.2.1) : il n'existe ni dans la NativeDB de GTA V, ni dans celle de RDR2, et n'est donc pas prouvé. Forme lue dans le code : un véhicule (2 cases) et un objet de 32 bits (1 case), soit les 3 cases que passent les scripts. Fiche reçue de l'équipe SixM le 08/12/2026. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xbaf45734dd937c4e"
     },
     {
       "name": "SET_PED_DROPS_INVENTORY_WEAPON",
@@ -5163,8 +5181,8 @@
       "byte_signature": "56 57 53 48 83 EC 40 83 79 10 00 48 89 CE 78 4F 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 48 8D 5C 24 20 48 8D 54 24 30 48 89 D9 C5 F8 10 00 83 78 10 00 41 0F 95 C0 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 03 48 8B 46 08 48 89 F9 C5 F8 11 00 48 83 C4 40 5B 5F 5E E9 ?? ?? ?? ?? 48 8B 06 48 B9 7E F6 24 0D 3A 62 BE 95",
       "params": [
         {
-          "name": "vec0",
-          "type": "vector3"
+          "name": "entity",
+          "type": "handle"
         },
         {
           "name": "relative",
@@ -5175,11 +5193,11 @@
         "vector3"
       ],
       "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que ENTITY.GET_ENTITY_SPEED_VECTOR de RDR2 ; son rôle y est probablement proche, à vérifier.",
-      "lua_example": "local retval = GetEntitySpeedVector(GetEntityCoords(PlayerPedId(), true), false)\nprint(retval.x, retval.y, retval.z)",
-      "confidence": "bench",
+      "lua_example": "local retval = GetEntitySpeedVector(PlayerPedId(), false)\nprint(retval.x, retval.y, retval.z)",
+      "confidence": "assumed",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x95be623a0d24f67e vaut NOT(rotl64(h, 32)), où h = 0xf2db09816a419dc5 est le hachage de ENTITY.GET_ENTITY_SPEED_VECTOR dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_SPEED_VECTOR ») = 0x3ed2b997, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 49 fois dans 11 scripts (3 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 7) : appelée deux fois en jeu avec sa position, faux, sans erreur ; elle rend vec3(0.00, 0.00, 0.00) aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x95be623a0d24f67e vaut NOT(rotl64(h, 32)), où h = 0xf2db09816a419dc5 est le hachage de ENTITY.GET_ENTITY_SPEED_VECTOR dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ENTITY_SPEED_VECTOR ») = 0x3ed2b997, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 49 fois dans 11 scripts (3 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Premier paramètre corrigé le 19/12/2026 : c'est une entité et non un vecteur. Les scripts du jeu lui passent une entité, et les appels relevés en jeu lui passent le personnage du joueur (écart signalé aussi par Riptide, github.com/Dev-gu/Riptide, MIT). L'essai au banc du 10/12/2026 avait été fait avec une position : il est annulé, la native est à rejouer. Second paramètre et retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0).",
+      "date": "2026-12-19",
       "ident": "0x95be623a0d24f67e"
     },
     {
@@ -6038,7 +6056,7 @@
         },
         {
           "name": "modelHash",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -6048,8 +6066,8 @@
       "lua_example": "local retval = IsEntityTouchingModel(PlayerPedId(), 0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x21468974d51c1437 vaut NOT(rotl64(h, 32)), où h = 0x2ae3ebc8deb9768b est le hachage de ENTITY.IS_ENTITY_TOUCHING_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_TOUCHING_MODEL ») = 0x307e7611, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x21468974d51c1437 vaut NOT(rotl64(h, 32)), où h = 0x2ae3ebc8deb9768b est le hachage de ENTITY.IS_ENTITY_TOUCHING_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« IS_ENTITY_TOUCHING_MODEL ») = 0x307e7611, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec le personnage du joueur, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de modelHash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x21468974d51c1437"
     },
     {
@@ -9717,7 +9735,7 @@
         },
         {
           "name": "hash",
-          "type": "hash"
+          "type": "int64"
         },
         {
           "name": "p5",
@@ -9731,8 +9749,8 @@
       "lua_example": "local retval = DoesObjectOfTypeExistAtCoords(GetEntityCoords(PlayerPedId(), true), 0.0, 0, false)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x0be8dec0405b71d0 vaut NOT(rotl64(h, 32)), où h = 0xbfa48e2ff417213f est le hachage de OBJECT.DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS ») = 0x23ff2ba4, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (5 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec sa position, 0.0, 0, faux, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x0be8dec0405b71d0 vaut NOT(rotl64(h, 32)), où h = 0xbfa48e2ff417213f est le hachage de OBJECT.DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« DOES_OBJECT_OF_TYPE_EXIST_AT_COORDS ») = 0x23ff2ba4, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (5 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec sa position, 0.0, 0, faux, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de hash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits.",
+      "date": "2026-12-19",
       "ident": "0x0be8dec0405b71d0"
     },
     {
@@ -9896,7 +9914,7 @@
       "params": [
         {
           "name": "doorHash",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -9906,8 +9924,8 @@
       "lua_example": "local retval = IsDoorClosed(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xeeba5eb63ace1175 vaut NOT(rotl64(h, 32)), où h = 0xc531ee8a1145a149 est le hachage de OBJECT.IS_DOOR_CLOSED dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« IS_DOOR_CLOSED ») = 0x48659cd7, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 248 fois dans 53 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 3) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xeeba5eb63ace1175 vaut NOT(rotl64(h, 32)), où h = 0xc531ee8a1145a149 est le hachage de OBJECT.IS_DOOR_CLOSED dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« IS_DOOR_CLOSED ») = 0x48659cd7, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 248 fois dans 53 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 3) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de doorHash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits.",
+      "date": "2026-12-19",
       "ident": "0xeeba5eb63ace1175"
     },
     {
@@ -12617,7 +12635,7 @@
         },
         {
           "name": "modelHash",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -12627,8 +12645,8 @@
       "lua_example": "local retval = IsPedModel(PlayerPedId(), 0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xca75a408362aa4e5 vaut NOT(rotl64(h, 32)), où h = 0xc9d55b1a358a5bf7 est le hachage de PED.IS_PED_MODEL dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« IS_PED_MODEL ») = 0x5f1ddfcb, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 19 fois dans 3 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec le personnage du joueur, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xca75a408362aa4e5 vaut NOT(rotl64(h, 32)), où h = 0xc9d55b1a358a5bf7 est le hachage de PED.IS_PED_MODEL dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« IS_PED_MODEL ») = 0x5f1ddfcb, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 19 fois dans 3 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec le personnage du joueur, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de modelHash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0xca75a408362aa4e5"
     },
     {
@@ -15805,7 +15823,7 @@
       "params": [
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -15815,8 +15833,8 @@
       "lua_example": "local retval = HasModelLoaded(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x622a2e49ed7c4747 vaut NOT(rotl64(h, 32)), où h = 0x1283b8b89dd5d1b6 est le hachage de STREAMING.HAS_MODEL_LOADED dans la NativeDB RDR2 (alloc8or), et joaat(« HAS_MODEL_LOADED ») = 0x62bfdb37, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 33 fois dans 13 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 7) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x622a2e49ed7c4747 vaut NOT(rotl64(h, 32)), où h = 0x1283b8b89dd5d1b6 est le hachage de STREAMING.HAS_MODEL_LOADED dans la NativeDB RDR2 (alloc8or), et joaat(« HAS_MODEL_LOADED ») = 0x62bfdb37, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 33 fois dans 13 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 7) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x622a2e49ed7c4747"
     },
     {
@@ -15853,7 +15871,7 @@
       "params": [
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -15863,8 +15881,8 @@
       "lua_example": "local retval = IsModelInCdimage(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x8e930071290c4928 vaut NOT(rotl64(h, 32)), où h = 0xd6f3b6d7716cff8e est le hachage de STREAMING.IS_MODEL_IN_CDIMAGE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_IN_CDIMAGE ») = 0x1094782f, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 12 fois dans 12 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x8e930071290c4928 vaut NOT(rotl64(h, 32)), où h = 0xd6f3b6d7716cff8e est le hachage de STREAMING.IS_MODEL_IN_CDIMAGE dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_IN_CDIMAGE ») = 0x1094782f, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 12 fois dans 12 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x8e930071290c4928"
     },
     {
@@ -15877,7 +15895,7 @@
       "params": [
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -15887,8 +15905,8 @@
       "lua_example": "local retval = IsModelValid(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xf848f103c6d37271 vaut NOT(rotl64(h, 32)), où h = 0x392c8d8e07b70efc est le hachage de STREAMING.IS_MODEL_VALID dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_VALID ») = 0xaf8f8e9d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 16 fois dans 6 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xf848f103c6d37271 vaut NOT(rotl64(h, 32)), où h = 0x392c8d8e07b70efc est le hachage de STREAMING.IS_MODEL_VALID dans la NativeDB RDR2 (alloc8or), et joaat(« IS_MODEL_VALID ») = 0xaf8f8e9d, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 16 fois dans 6 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0xf848f103c6d37271"
     },
     {
@@ -18867,7 +18885,7 @@
         },
         {
           "name": "modelHash",
-          "type": "hash"
+          "type": "int64"
         },
         {
           "name": "flags",
@@ -18881,8 +18899,8 @@
       "lua_example": "local retval = GetClosestVehicle(GetEntityCoords(PlayerPedId(), true), 0.0, 0, 0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xc9bae7e4ad0ba2fc vaut NOT(rotl64(h, 32)), où h = 0x52f45d033645181b est le hachage de VEHICLE.GET_CLOSEST_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« GET_CLOSEST_VEHICLE ») = 0xd7e26b2c, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (5 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec sa position, 0.0, 0, 0, sans erreur ; elle rend handle(0x0, 0x0) aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xc9bae7e4ad0ba2fc vaut NOT(rotl64(h, 32)), où h = 0x52f45d033645181b est le hachage de VEHICLE.GET_CLOSEST_VEHICLE dans la NativeDB RDR2 (alloc8or), et joaat(« GET_CLOSEST_VEHICLE ») = 0xd7e26b2c, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 1 fois dans 1 scripts (5 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 11) : appelée deux fois en jeu avec sa position, 0.0, 0, 0, sans erreur ; elle rend handle(0x0, 0x0) aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de modelHash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0xc9bae7e4ad0ba2fc"
     },
     {
@@ -19071,7 +19089,7 @@
       "params": [
         {
           "name": "modelHash",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -19081,8 +19099,8 @@
       "lua_example": "local retval = GetVehicleModelNumberOfSeats(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x00c5e83c65a878c9 vaut NOT(rotl64(h, 32)), où h = 0x9a578736ff3a17c3 est le hachage de VEHICLE.GET_VEHICLE_MODEL_NUMBER_OF_SEATS dans la NativeDB RDR2 (alloc8or), et joaat(« GET_VEHICLE_MODEL_NUMBER_OF_SEATS ») = 0x838f7bf7, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 31 fois dans 15 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 7) : appelée deux fois en jeu avec 0, sans erreur ; elle rend 0 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x00c5e83c65a878c9 vaut NOT(rotl64(h, 32)), où h = 0x9a578736ff3a17c3 est le hachage de VEHICLE.GET_VEHICLE_MODEL_NUMBER_OF_SEATS dans la NativeDB RDR2 (alloc8or), et joaat(« GET_VEHICLE_MODEL_NUMBER_OF_SEATS ») = 0x838f7bf7, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 31 fois dans 15 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 7) : appelée deux fois en jeu avec 0, sans erreur ; elle rend 0 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de modelHash corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x00c5e83c65a878c9"
     },
     {
@@ -19179,7 +19197,7 @@
       "params": [
         {
           "name": "vehicleAsset",
-          "type": "int"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -19189,8 +19207,8 @@
       "lua_example": "local retval = HasVehicleAssetLoaded(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xb436ec3746ca0cea vaut NOT(rotl64(h, 32)), où h = 0xb935f3154bc913c8 est le hachage de VEHICLE.HAS_VEHICLE_ASSET_LOADED dans la NativeDB RDR2 (alloc8or), et joaat(« HAS_VEHICLE_ASSET_LOADED ») = 0x8daac3cb, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xb436ec3746ca0cea vaut NOT(rotl64(h, 32)), où h = 0xb935f3154bc913c8 est le hachage de VEHICLE.HAS_VEHICLE_ASSET_LOADED dans la NativeDB RDR2 (alloc8or), et joaat(« HAS_VEHICLE_ASSET_LOADED ») = 0x8daac3cb, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 3 fois dans 2 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 10) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de vehicleAsset corrigé le 19/12/2026 : int64 et non int, le code de la native lit cette case sur 64 bits.",
+      "date": "2026-12-19",
       "ident": "0xb436ec3746ca0cea"
     },
     {
@@ -19260,7 +19278,7 @@
       "params": [
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -19270,8 +19288,8 @@
       "lua_example": "local retval = IsThisModelABoat(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0xa48bc4ea86630383 vaut NOT(rotl64(h, 32)), où h = 0x799cfc7c5b743b15 est le hachage de VEHICLE.IS_THIS_MODEL_A_BOAT dans la NativeDB RDR2 (alloc8or), et joaat(« IS_THIS_MODEL_A_BOAT ») = 0x10f6085c, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 62 fois dans 6 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 6) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xa48bc4ea86630383 vaut NOT(rotl64(h, 32)), où h = 0x799cfc7c5b743b15 est le hachage de VEHICLE.IS_THIS_MODEL_A_BOAT dans la NativeDB RDR2 (alloc8or), et joaat(« IS_THIS_MODEL_A_BOAT ») = 0x10f6085c, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 62 fois dans 6 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 6) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0xa48bc4ea86630383"
     },
     {
@@ -19284,7 +19302,7 @@
       "params": [
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -19294,8 +19312,8 @@
       "lua_example": "local retval = IsThisModelATrain(0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x3e120e8b03f73707 vaut NOT(rotl64(h, 32)), où h = 0xfc08c8f8c1edf174 est le hachage de VEHICLE.IS_THIS_MODEL_A_TRAIN dans la NativeDB RDR2 (alloc8or), et joaat(« IS_THIS_MODEL_A_TRAIN ») = 0xf87dcffd, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 18 fois dans 4 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x3e120e8b03f73707 vaut NOT(rotl64(h, 32)), où h = 0xfc08c8f8c1edf174 est le hachage de VEHICLE.IS_THIS_MODEL_A_TRAIN dans la NativeDB RDR2 (alloc8or), et joaat(« IS_THIS_MODEL_A_TRAIN ») = 0xf87dcffd, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 18 fois dans 4 scripts (1 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x3e120e8b03f73707"
     },
     {
@@ -19396,7 +19414,7 @@
         },
         {
           "name": "model",
-          "type": "hash"
+          "type": "int64"
         }
       ],
       "returns": [
@@ -19406,8 +19424,8 @@
       "lua_example": "local retval = IsVehicleModel(GetLastDrivenVehicle(), 0)\nprint(retval)",
       "confidence": "bench",
       "name_source": "hash",
-      "evidence": "Nom prouvé par hachage : l'identifiant 0x385ddbaaffba5ab1 vaut NOT(rotl64(h, 32)), où h = 0x0045a54ec7a22455 est le hachage de VEHICLE.IS_VEHICLE_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« IS_VEHICLE_MODEL ») = 0x013b10b6, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 11 fois dans 6 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec son dernier véhicule, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel.",
-      "date": "2026-12-10",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x385ddbaaffba5ab1 vaut NOT(rotl64(h, 32)), où h = 0x0045a54ec7a22455 est le hachage de VEHICLE.IS_VEHICLE_MODEL dans la NativeDB RDR2 (alloc8or), et joaat(« IS_VEHICLE_MODEL ») = 0x013b10b6, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives), recalculée ici sur les 6683 identifiants de l'exe 1.0.2.1 (contrôles à 0). Elle prouve le nom, pas la signature : paramètres et retours restent à lire dans le code et les scripts. Les scripts du jeu l'appellent 11 fois dans 6 scripts (3 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 8) : appelée deux fois en jeu avec son dernier véhicule, 0, sans erreur ; elle rend false aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Types des paramètres et du retour : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0) ; nombre de cases confirmé par les scripts du jeu et par l'appel. Type de model corrigé le 19/12/2026 : int64 et non hash, le code de la native lit cette case sur 64 bits (écart signalé par la lecture de Riptide, github.com/Dev-gu/Riptide, MIT, puis vérifié dans l'exe).",
+      "date": "2026-12-19",
       "ident": "0x385ddbaaffba5ab1"
     },
     {
