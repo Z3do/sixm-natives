@@ -1169,9 +1169,10 @@
       "description": "probable : compteur qui monte d'un par image",
       "lua_example": "",
       "confidence": "bench",
-      "name_source": "gta5",
-      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : compteur qui monte d'un par image Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 1) : appelée deux fois en jeu sans argument, sans erreur ; elle rend 3910 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu.",
-      "date": "2026-12-10"
+      "name_source": "hash",
+      "evidence": "Forme (cases d'arguments et de retour) et place alphabétique dans son groupe : probable : compteur qui monte d'un par image Reçue de l'équipe SixM le 08/12/2026 (fichier natives-sixm.json). Testée au banc le 10/12/2026 (banc automatique de lecture de RVI, lot 1) : appelée deux fois en jeu sans argument, sans erreur ; elle rend 3910 aux deux appels, valeur plausible pour son type. Une valeur plausible ne prouve pas que la native fait ce que son nom dit : à voir en jeu. Nom prouvé par hachage le 19/12/2026 : l'identifiant 0x030eff3e882056a7, lu dans son code, vaut NOT(rotl64(h, 32)), où h = 0x77dfa958fcf100c1 est le hachage de MISC.GET_FRAME_COUNT dans la NativeDB RDR2 (alloc8or), et joaat(« GET_FRAME_COUNT ») = 0xb477a015, le hachage des versions PS3/360.",
+      "date": "2026-12-19",
+      "ident": "0x030eff3e882056a7"
     },
     {
       "name": "GET_GAMEPLAY_CAM_ROT",
@@ -21326,6 +21327,719 @@
       "evidence": "Pas de nom prouvé : l'identifiant 0xb5d931480f975ee7 n'est lié à aucune native de RDR2 ni de GTA V. Le jeu l'appelle 29 fois en 7 min de balade avec le modèle 0xa4fbd63d9cc00ff0 (journal des natives du 08/12). Jeton 0xABA6 : bloc des types de tâche de Native du script 000046 (début 0xa603). Testée le 09/12/2026 (partie de 05 h 24, SixMenu, actions ancrées sur la native 0x1444c02b0) ; le joueur a confirmé à l'écran ce qui est apparu (capture d'écran). Modèle 0xa4fbd63d9cc00ff0, 3 m devant le joueur : une bonbonne de propane apparaît, à hauteur de hanche ; aucun plantage. Nom à nous, donné le 09/12/2026 d'après ce qu'elle fait (le « _ » du début signale un nom non officiel, comme sur FiveM) ; elle s'appelait _0xB5D931480F975EE7 d'après son identifiant. À remplacer si son vrai nom est un jour prouvé.",
       "date": "2026-12-09",
       "ident": "0xb5d931480f975ee7"
+    },
+    {
+      "name": "_GET_ANGLE_BETWEEN_VECTORS",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d01ee0"
+      },
+      "byte_signature": "56 48 83 EC 40 83 79 10 00 48 89 CE 78 3C 48 8B 06 48 8D 54 24 20 48 8D 4C 24 30 C5 F8 10 00 C5 F8 10 48 10 C5 F8 29 0A C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 40 5E C3 48 8B 06 48 B9 7F 7D 01 60 F5 C0 8A 7C",
+      "params": [
+        {
+          "name": "a",
+          "type": "vector3"
+        },
+        {
+          "name": "b",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend l'angle entre deux vecteurs, en radians (de 0 à π).",
+      "lua_example": "local angle = GetAngleBetweenVectors(GetEntityForwardVector(PlayerPedId()), vector3(0.0, 1.0, 0.0))\nprint(math.deg(angle))",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 4 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il normalise les deux vecteurs, prend leur produit scalaire, puis l'arc cosinus. Les scripts du jeu l'appellent 8 fois dans 1 scripts (4 case(s) d'argument, 1 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x7c8ac0f560017d7f"
+    },
+    {
+      "name": "_WRAP_ANGLE_RADIANS",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d01f40"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 25 48 8B 06 C5 FA 10 00 E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 20 5E C3 48 8B 06 48 B9 CE 4F 2D 0E 5B BA F8 90",
+      "params": [
+        {
+          "name": "angle",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Ramène un angle en radians entre -π et π.",
+      "lua_example": "print(WrapAngleRadians(math.rad(270.0)))",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Les appels vus dans les journaux de partie sont trop peu variés pour le prouver : le rôle vient du code seul. Le code de la native le montre : il décale l'angle de π, en prend le reste par 2π, puis retire π. Les scripts du jeu l'appellent 6 fois dans 1 scripts (1 case(s) d'argument, 1 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x90f8ba5b0e2d4fce"
+    },
+    {
+      "name": "_VECTOR_CROSS",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d01f90"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 3F 48 8B 06 48 8D 7C 24 40 4C 8D 44 24 20 48 8D 54 24 30 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C4 C1 78 29 08 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 C0 19 50 11 13 8A F9 06",
+      "params": [
+        {
+          "name": "a",
+          "type": "vector3"
+        },
+        {
+          "name": "b",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend le produit vectoriel de deux vecteurs (un vecteur perpendiculaire aux deux).",
+      "lua_example": "local side = VectorCross(GetEntityForwardVector(PlayerPedId()), vector3(0.0, 0.0, 1.0))\nprint(side.x, side.y, side.z)",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 64 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il croise les composantes des deux vecteurs. Les scripts du jeu l'appellent 76 fois dans 28 scripts (4 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x06f98a13115019c0"
+    },
+    {
+      "name": "_VECTOR_DISTANCE",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d01ff0"
+      },
+      "byte_signature": "56 48 83 EC 40 83 79 10 00 48 89 CE 78 3C 48 8B 06 48 8D 54 24 20 48 8D 4C 24 30 C5 F8 10 00 C5 F8 10 48 10 C5 F8 29 0A C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 40 5E C3 48 8B 06 48 B9 97 23 10 C4 1F 26 49 44",
+      "params": [
+        {
+          "name": "a",
+          "type": "vector3"
+        },
+        {
+          "name": "b",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend la distance entre deux points, hauteur comprise.",
+      "lua_example": "print(VectorDistance(GetEntityCoords(PlayerPedId(), true), vector3(0.0, 0.0, 0.0)))",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 182 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il soustrait les deux points, puis prend la racine de la somme des carrés de x, y et z. Les scripts du jeu l'appellent 89 fois dans 1 scripts (4 case(s) d'argument, 1 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x4449261fc4102397"
+    },
+    {
+      "name": "_VECTOR_DOT",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02050"
+      },
+      "byte_signature": "56 48 83 EC 40 83 79 10 00 48 89 CE 78 3C 48 8B 06 48 8D 54 24 20 48 8D 4C 24 30 C5 F8 10 00 C5 F8 10 48 10 C5 F8 29 0A C5 F8 29 01 E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 40 5E C3 48 8B 06 48 B9 85 F6 C9 C8 63 00 F3 AB",
+      "params": [
+        {
+          "name": "a",
+          "type": "vector3"
+        },
+        {
+          "name": "b",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend le produit scalaire de deux vecteurs (x, y et z).",
+      "lua_example": "print(VectorDot(GetEntityForwardVector(PlayerPedId()), vector3(0.0, 1.0, 0.0)))",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 143 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il multiplie x, y et z deux à deux et les additionne. Les scripts du jeu l'appellent 61 fois dans 1 scripts (4 case(s) d'argument, 1 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xabf30063c8c9f685"
+    },
+    {
+      "name": "_QUATERNION_FROM_EULER",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02110"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 30 48 8B 06 48 8D 7C 24 30 48 8D 54 24 20 48 89 F9 C5 F8 10 00 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 48 5F 5E C3 48 8B 06 48 B9 0B F0 8D 22 EB CB 0B 5E",
+      "params": null,
+      "returns": null,
+      "description": "Transforme des angles en radians (x, y, z) en rotation. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : 2 cases pour les angles, 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 26 appels différents que le jeu a faits lui-même. Les scripts du jeu l'appellent 205 fois dans 1 scripts (2 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x5e0bcbeb228df00b"
+    },
+    {
+      "name": "_ARE_VECTORS_NEARLY_EQUAL",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02170"
+      },
+      "byte_signature": "56 48 83 EC 40 83 79 10 00 48 89 CE 78 38 48 8B 06",
+      "params": [
+        {
+          "name": "a",
+          "type": "vector3"
+        },
+        {
+          "name": "b",
+          "type": "vector3"
+        },
+        {
+          "name": "tolerance",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "bool"
+      ],
+      "description": "Vrai si x, y et z diffèrent chacun de la tolérance au plus.",
+      "lua_example": "print(AreVectorsNearlyEqual(GetEntityCoords(PlayerPedId(), true), GetEntityCoords(PlayerPedId(), true), 0.001))",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Les appels vus dans les journaux de partie sont trop peu variés pour le prouver : le rôle vient du code seul. Le code de la native le montre : il compare chaque composante à la tolérance près. Les scripts du jeu l'appellent 10 fois dans 1 scripts (5 case(s) d'argument, 1 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x1d0555307b605f8a"
+    },
+    {
+      "name": "_VECTOR_LERP",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d021d0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 45 48 8B 06 48 8D 7C 24 40 4C 8D 4C 24 20 4C 8D 44 24 30 48 89 F9 C5 FA 10 08 C5 F8 10 40 18 C5 F8 10 50 08 C4 C1 78 29 01 C4 C1 78 29 10 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 EF 5A 7C 91 31 4E BD 41",
+      "params": [
+        {
+          "name": "t",
+          "type": "float"
+        },
+        {
+          "name": "from",
+          "type": "vector3"
+        },
+        {
+          "name": "to",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend le point situé à la fraction t entre deux vecteurs (0 : le premier, 1 : le second). t n'est pas borné.",
+      "lua_example": "local p = VectorLerp(0.5, vector3(0.0, 0.0, 0.0), vector3(10.0, 0.0, 0.0))\nprint(p.x, p.y, p.z)",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 25 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il calcule from + (to - from) * t, sans borner t. Les scripts du jeu l'appellent 181 fois dans 1 scripts (5 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x41bd4e31917c5aef"
+    },
+    {
+      "name": "_QUATERNION_NLERP",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02350"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 45 48 8B 06 48 8D 7C 24 40 4C 8D 4C 24 20 4C 8D 44 24 30 48 89 F9 C5 FA 10 08 C5 F8 10 40 18 C5 F8 10 50 08 C4 C1 78 29 01 C4 C1 78 29 10 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 46 B8 10 E1 87 2A 4D AE",
+      "params": null,
+      "returns": null,
+      "description": "Mélange deux rotations à la fraction t, puis normalise le résultat (rapide, vitesse non constante). Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : t (flottant), première rotation (2 cases), seconde rotation (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 16 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il prend le chemin le plus court entre les deux rotations, interpole et normalise. Les scripts du jeu l'appellent 21 fois dans 1 scripts (5 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xae4d2a87e110b846"
+    },
+    {
+      "name": "_VECTOR_NORMALIZE",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d023c0"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 30 48 8B 06 48 8D 7C 24 30 48 8D 54 24 20 48 89 F9 C5 F8 10 00 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 48 5F 5E C3 48 8B 06 48 B9 34 58 28 5A 67 7C FF 25",
+      "params": [
+        {
+          "name": "vector",
+          "type": "vector3"
+        }
+      ],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend le vecteur de même direction et de longueur 1. Le code ne protège pas le vecteur nul.",
+      "lua_example": "local u = VectorNormalize(vector3(3.0, 4.0, 0.0))\nprint(u.x, u.y, u.z)",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 32 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il divise le vecteur par sa longueur. Les scripts du jeu l'appellent 91 fois dans 1 scripts (2 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x25ff7c675a285834"
+    },
+    {
+      "name": "_QUATERNION_FROM_AXIS_ANGLE",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02470"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 35 48 8B 06",
+      "params": null,
+      "returns": null,
+      "description": "Crée une rotation autour d'un axe. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : axe de longueur 1 (2 cases), angle en radians (1 flottant) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 10 appels différents que le jeu a faits lui-même. Les scripts du jeu l'appellent 23 fois dans 3 scripts (3 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x83ba93d87006f38e"
+    },
+    {
+      "name": "_QUATERNION_FROM_TO_ROTATION",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d024d0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 3F 48 8B 06 48 8D 7C 24 40 4C 8D 44 24 20 48 8D 54 24 30 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C4 C1 78 29 08 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 A4 DA DA C0 DB 6D DA 53",
+      "params": null,
+      "returns": null,
+      "description": "Rend la plus courte rotation qui amène une direction sur une autre. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : direction de départ (2 cases), direction d'arrivée (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 21 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il normalise les deux directions, les croise et ajoute 1 à leur produit scalaire. Les scripts du jeu l'appellent 9 fois dans 1 scripts (4 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x53da6ddbc0dadaa4"
+    },
+    {
+      "name": "_QUATERNION_INVERSE",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02530"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 30 48 8B 06 48 8D 7C 24 30 48 8D 54 24 20 48 89 F9 C5 F8 10 00 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 48 5F 5E C3 48 8B 06 48 B9 40 B3 19 C2 7C C9 28 D4",
+      "params": null,
+      "returns": null,
+      "description": "Rend la rotation inverse. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 14 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il change le signe de x, y et z et garde w. Les scripts du jeu l'appellent 15 fois dans 1 scripts (2 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xd428c97cc219b340"
+    },
+    {
+      "name": "_QUATERNION_MULTIPLY",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02590"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 3F 48 8B 06 48 8D 7C 24 40 4C 8D 44 24 20 48 8D 54 24 30 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C4 C1 78 29 08 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 96 7D ED 6D F6 43 C3 E3",
+      "params": null,
+      "returns": null,
+      "description": "Enchaîne deux rotations (a × b). Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : a (2 cases), b (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 6 appels différents que le jeu a faits lui-même. Le code de la native le confirme : c'est le produit de deux quaternions ; les 6 appels vus ne départagent pas seuls les formules voisines. Les scripts du jeu l'appellent 117 fois dans 3 scripts (4 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xe3c343f66ded7d96"
+    },
+    {
+      "name": "_QUATERNION_TO_EULER",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02650"
+      },
+      "byte_signature": "56 57 48 83 EC 48 83 79 10 00 48 89 CE 78 30 48 8B 06 48 8D 7C 24 30 48 8D 54 24 20 48 89 F9 C5 F8 10 00 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 48 5F 5E C3 48 8B 06 48 B9 7F 36 07 A1 A9 F1 28 B2",
+      "params": null,
+      "returns": null,
+      "description": "Transforme une rotation en angles en radians (x, y, z). Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 52 appels différents que le jeu a faits lui-même. Les scripts du jeu l'appellent 19 fois dans 1 scripts (2 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xb228f1a9a107367f"
+    },
+    {
+      "name": "_QUATERNION_ROTATE_VECTOR",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d026b0"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 3F 48 8B 06 48 8D 7C 24 40 4C 8D 44 24 20 48 8D 54 24 30 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C4 C1 78 29 08 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 EC 5F 5F 9A 3F 38 69 EF",
+      "params": null,
+      "returns": null,
+      "description": "Applique une rotation à un vecteur. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation (2 cases), vecteur (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 84 appels différents que le jeu a faits lui-même. Le code de la native le confirme : c'est la formule habituelle de rotation d'un vecteur par un quaternion. Les scripts du jeu l'appellent 80 fois dans 3 scripts (4 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xef69383f9a5f5fec"
+    },
+    {
+      "name": "_QUATERNION_UNROTATE_VECTOR",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02710"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 3F 48 8B 06 48 8D 7C 24 40 4C 8D 44 24 20 48 8D 54 24 30 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C4 C1 78 29 08 C5 F8 29 02 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 BF F6 18 38 79 29 A9 C8",
+      "params": null,
+      "returns": null,
+      "description": "Applique la rotation inverse à un vecteur. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation (2 cases), vecteur (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 115 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il inverse la rotation, puis tourne le vecteur. Les scripts du jeu l'appellent 12 fois dans 1 scripts (4 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xc8a929793818f6bf"
+    },
+    {
+      "name": "_GET_RANDOM_FLOAT_ZERO_TO_ONE",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02770"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 1E E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 20 5E C3 48 8B 06 48 B9 11 FE 49 25 AB EC FF B6",
+      "params": [],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend un nombre au hasard entre 0 (compris) et 1 (exclu).",
+      "lua_example": "print(GetRandomFloatZeroToOne())",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, les 78 valeurs rendues au jeu sont toutes entre 0 et 1. Le code de la native le confirme : il fait avancer un générateur, garde 23 bits et les divise par 2^23. Les scripts du jeu l'appellent 17 fois dans 1 scripts (0 case(s) d'argument, 1 de retour). Elle ne change que le générateur aléatoire du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xb6ffecab2549fe11"
+    },
+    {
+      "name": "_TRANSFORM_POINT_TO_WORLD",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d028c0"
+      },
+      "byte_signature": "56 57 48 83 EC 68 83 79 10 00 48 89 CE 78 4E 48 8B 06 48 8D 7C 24 50 4C 8D 44 24 30 48 8D 54 24 40 4C 8D 4C 24 20 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C5 F8 10 50 20 C4 C1 78 29 08 C5 F8 29 02 C4 C1 78 29 11 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 68 5F 5E C3 48 8B 06 48 B9 EB 45 D4 DF BA 34 DA 16",
+      "params": null,
+      "returns": null,
+      "description": "Passe un point du repère d'un objet au repère du monde. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation de l'objet (2 cases), position de l'objet (2 cases), point (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "read",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Les appels vus dans les journaux de partie sont trop peu variés pour le prouver : le rôle vient du code seul. Le code de la native le montre : il tourne le point, puis ajoute la position. Les scripts du jeu l'appellent 9 fois dans 3 scripts (6 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x16da34badfd445eb"
+    },
+    {
+      "name": "_TRANSFORM_POINT_TO_LOCAL",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d029d0"
+      },
+      "byte_signature": "56 57 48 83 EC 68 83 79 10 00 48 89 CE 78 4E 48 8B 06 48 8D 7C 24 50 4C 8D 44 24 30 48 8D 54 24 40 4C 8D 4C 24 20 48 89 F9 C5 F8 10 00 C5 F8 10 48 10 C5 F8 10 50 20 C4 C1 78 29 08 C5 F8 29 02 C4 C1 78 29 11 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 68 5F 5E C3 48 8B 06 48 B9 B3 1E C2 64 0A 8D B6 74",
+      "params": null,
+      "returns": null,
+      "description": "Passe un point du monde au repère d'un objet. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : rotation de l'objet (2 cases), position de l'objet (2 cases), point (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 6 appels différents que le jeu a faits lui-même. Le code de la native le confirme : il retire la position, puis applique la rotation inverse. Les scripts du jeu l'appellent 22 fois dans 1 scripts (6 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x74b68d0a64c21eb3"
+    },
+    {
+      "name": "_QUATERNION_SLERP",
+      "namespace": "BUILTIN",
+      "addresses": {
+        "1.0.2.1": "0x144d02b50"
+      },
+      "byte_signature": "56 57 48 83 EC 58 83 79 10 00 48 89 CE 78 45 48 8B 06 48 8D 7C 24 40 4C 8D 4C 24 20 4C 8D 44 24 30 48 89 F9 C5 FA 10 08 C5 F8 10 40 18 C5 F8 10 50 08 C4 C1 78 29 01 C4 C1 78 29 10 E8 ?? ?? ?? ?? C5 F8 28 07 48 8B 46 08 C5 F8 11 00 48 83 C4 58 5F 5E C3 48 8B 06 48 B9 BF 7D 70 14 4C B9 B7 94",
+      "params": null,
+      "returns": null,
+      "description": "Mélange deux rotations à la fraction t, à vitesse constante. Une rotation tient sur 2 cases : x, y, z, w (quatre flottants). Forme de l'appel : t (flottant), première rotation (2 cases), seconde rotation (2 cases) ; 2 cases rendues.",
+      "lua_example": "",
+      "confidence": "observed",
+      "name_source": "own",
+      "evidence": "Rôle trouvé le 19/12/2026 sans l'appeler. Dans les journaux de partie, le calcul tombe juste sur les 157 appels différents que le jeu a faits lui-même. Les scripts du jeu l'appellent 13 fois dans 1 scripts (5 case(s) d'argument, 2 de retour). Elle ne lit ni ne change l'état du jeu, et ne prend pas le verrou des natives. Le nom d'origine est inconnu : celui-ci est de nous. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x94b7b94c14707dbf"
+    },
+    {
+      "name": "GET_FRAME_TIME",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e85740"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 1E E8 ?? ?? ?? ?? 48 8B 46 08 48 C7 00 00 00 00 00 48 8B 46 08 C5 FA 11 00 48 83 C4 20 5E C3 48 8B 06 48 B9 D6 FD 8D A1 C7 C3 31 EB",
+      "params": [],
+      "returns": [
+        "float"
+      ],
+      "description": "Durée de la dernière image, probablement en secondes comme dans RDR2. À vérifier en jeu.",
+      "lua_example": "print(GetFrameTime())",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xeb31c3c7a18dfdd6, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x5e72022914ce3c38 est le hachage de MISC.GET_FRAME_TIME dans la NativeDB RDR2 (alloc8or), et joaat(« GET_FRAME_TIME ») = 0x96374262, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 623 fois dans 93 scripts (0 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Types des paramètres : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), en accord avec les tailles lues dans le code et le nombre de cases des scripts. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xeb31c3c7a18dfdd6"
+    },
+    {
+      "name": "TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY",
+      "namespace": "TASK",
+      "addresses": {
+        "1.0.2.1": "0x1444c6040"
+      },
+      "byte_signature": "56 57 55 53 48 81 EC B8 00 00 00 C5 78 29 84 24 A0 00 00 00",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que TASK.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 13 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0x152651b84d5e9bbb --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x152651b84d5e9bbb, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0xb2a16444ead9ae47 est le hachage de TASK.TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« TASK_GO_TO_COORD_WHILE_AIMING_AT_ENTITY ») = 0x9bd52abd, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 488 fois dans 65 scripts (13 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x152651b84d5e9bbb"
+    },
+    {
+      "name": "GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e85910"
+      },
+      "byte_signature": "56 48 83 EC 30 83 79 10 00 48 89 CE 78 2D 48 8B 06",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que MISC.GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD de RDR2 ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 4 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0x9ce61954d5d63565 --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x9ce61954d5d63565, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x2a29ca9a6319e6ab est le hachage de MISC.GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD dans la NativeDB RDR2 (alloc8or), et joaat(« GET_GROUND_Z_AND_NORMAL_FOR_3D_COORD ») = 0x64d91ced, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 371 fois dans 89 scripts (4 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x9ce61954d5d63565"
+    },
+    {
+      "name": "ADD_SHOCKING_EVENT_FOR_ENTITY",
+      "namespace": "EVENT",
+      "addresses": {
+        "1.0.2.1": "0x143c04ef0"
+      },
+      "byte_signature": "56 57 48 81 EC E8 00 00 00 C5 78 29 8C 24 D0 00 00 00 C5 78 29 84 24 C0 00 00 00 C5 F8 29 BC 24 B0 00 00 00 C5 F8 29 B4 24 A0 00 00 00 83 79 10 00 48 89 CE 0F 88 ?? ?? ?? ?? 48 8D 3D ?? ?? ?? ?? 48 89 F9 E8 ?? ?? ?? ?? 48 8B 06 4C 8D 9C 24 90 00 00 00",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que EVENT.ADD_SHOCKING_EVENT_FOR_ENTITY de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 17 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0x89076bdd80270c41 --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x89076bdd80270c41, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x7fd8f3be76f89422 est le hachage de EVENT.ADD_SHOCKING_EVENT_FOR_ENTITY dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« ADD_SHOCKING_EVENT_FOR_ENTITY ») = 0xa81b5b71, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 156 fois dans 76 scripts (17 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x89076bdd80270c41"
+    },
+    {
+      "name": "GET_HEADING_FROM_VECTOR_2D",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e85ab0"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 2A 48 8B 06",
+      "params": [
+        {
+          "name": "dx",
+          "type": "float"
+        },
+        {
+          "name": "dy",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend le cap d'une direction à plat (dx, dy), en radians de 0 à 2π. Attention : GTA V le rendait en degrés.",
+      "lua_example": "local forward = GetEntityForwardVector(PlayerPedId())\nprint(math.deg(GetHeadingFromVector2d(forward.x, forward.y)))",
+      "confidence": "observed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x06d8e39dc72adfd0, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x38d5202ff9271c62 est le hachage de MISC.GET_HEADING_FROM_VECTOR_2D dans la NativeDB RDR2 (alloc8or), et joaat(« GET_HEADING_FROM_VECTOR_2D ») = 0xd209d52b, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 142 fois dans 49 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Rôle vérifié le 19/12/2026 sans l'appeler : dans les journaux de partie, le calcul (cap en radians, 0 vers +y) tombe juste sur les 96 appels différents que le jeu a faits lui-même. Types des paramètres : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), en accord avec les tailles lues dans le code et le nombre de cases des scripts. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x06d8e39dc72adfd0"
+    },
+    {
+      "name": "IS_THREAD_ACTIVE",
+      "namespace": "SCRIPT",
+      "addresses": {
+        "1.0.2.1": "0x144469a40"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 21 48 8B 06",
+      "params": [
+        {
+          "name": "threadId",
+          "type": "int"
+        },
+        {
+          "name": "ignoreKilledState",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "bool"
+      ],
+      "description": "Vrai si le script de ce numéro tourne encore, d'après son nom. À vérifier en jeu.",
+      "lua_example": "print(IsThreadActive(GetIdOfThisThread(), false))",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x27059be8b91651c9, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x46e9ae36d8fa6417 est le hachage de SCRIPT.IS_THREAD_ACTIVE dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« IS_THREAD_ACTIVE ») = 0x78d7a5a0, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 85 fois dans 4 scripts (2 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Types des paramètres : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), en accord avec les tailles lues dans le code et le nombre de cases des scripts. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x27059be8b91651c9"
+    },
+    {
+      "name": "ADD_SHOCKING_EVENT_AT_POSITION",
+      "namespace": "EVENT",
+      "addresses": {
+        "1.0.2.1": "0x143c04dd0"
+      },
+      "byte_signature": "56 57 48 81 EC C8 00 00 00 C5 78 29 84 24 B0 00 00 00",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que EVENT.ADD_SHOCKING_EVENT_AT_POSITION de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 15 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0xf64ada162607baab --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xf64ada162607baab, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0xd9f8455409b525e9 est le hachage de EVENT.ADD_SHOCKING_EVENT_AT_POSITION dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« ADD_SHOCKING_EVENT_AT_POSITION ») = 0x0b30f779, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 43 fois dans 21 scripts (15 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xf64ada162607baab"
+    },
+    {
+      "name": "GET_CLOSEST_POINT_ON_LINE",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e834f0"
+      },
+      "byte_signature": "56 57 48 83 EC 78 83 79 10 00 48 89 CE 78 58 48 8B 06",
+      "params": [
+        {
+          "name": "point",
+          "type": "vector3"
+        },
+        {
+          "name": "lineStart",
+          "type": "vector3"
+        },
+        {
+          "name": "lineEnd",
+          "type": "vector3"
+        },
+        {
+          "name": "clamp",
+          "type": "bool"
+        }
+      ],
+      "returns": [
+        "vector3"
+      ],
+      "description": "Rend le point d'une ligne le plus proche d'un autre point, d'après son nom. L'ordre des trois points reste à vérifier.",
+      "lua_example": "local p = GetClosestPointOnLine(GetEntityCoords(PlayerPedId(), true), vector3(0.0, 0.0, 0.0), vector3(100.0, 0.0, 0.0), true)\nprint(p.x, p.y, p.z)",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x65313a107c5339a2, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x83acc65d9acec5ef est le hachage de MISC.GET_CLOSEST_POINT_ON_LINE dans la NativeDB RDR2 (alloc8or), et joaat(« GET_CLOSEST_POINT_ON_LINE ») = 0xcaecf37e, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 23 fois dans 8 scripts (7 case(s) d'argument, 2 de retour ; un handle ou un vector3 prend 2 cases). Types des paramètres : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), en accord avec les tailles lues dans le code et le nombre de cases des scripts. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x65313a107c5339a2"
+    },
+    {
+      "name": "TASK_GOTO_ENTITY_OFFSET_XY",
+      "namespace": "TASK",
+      "addresses": {
+        "1.0.2.1": "0x1444c6610"
+      },
+      "byte_signature": "56 57 53 48 81 EC 90 00 00 00 C5 78 29 8C 24 80 00 00 00",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que TASK.TASK_GOTO_ENTITY_OFFSET_XY de RDR2 et GTA V ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 10 case(s) d'argument, 0 de retour).\nCitizen.InvokeNative(0xd49f6a56cc71810a --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xd49f6a56cc71810a, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x338e7ef52b6095a9 est le hachage de TASK.TASK_GOTO_ENTITY_OFFSET_XY dans la NativeDB RDR2 et GTA V (alloc8or), et joaat(« TASK_GOTO_ENTITY_OFFSET_XY ») = 0xbc1e3d0a, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 23 fois dans 12 scripts (10 case(s) d'argument, 0 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xd49f6a56cc71810a"
+    },
+    {
+      "name": "GET_ANGLE_BETWEEN_2D_VECTORS",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e84b50"
+      },
+      "byte_signature": "56 48 83 EC 20 83 79 10 00 48 89 CE 78 34 48 8B 06",
+      "params": [
+        {
+          "name": "x1",
+          "type": "float"
+        },
+        {
+          "name": "y1",
+          "type": "float"
+        },
+        {
+          "name": "x2",
+          "type": "float"
+        },
+        {
+          "name": "y2",
+          "type": "float"
+        }
+      ],
+      "returns": [
+        "float"
+      ],
+      "description": "Rend l'angle entre deux directions à plat, d'après son nom. Unité (degrés ou radians) à vérifier.",
+      "lua_example": "print(GetAngleBetween2dVectors(1.0, 0.0, 0.0, 1.0))",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x79f684442f201e3b, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0xd0dfe1c486097bbb est le hachage de MISC.GET_ANGLE_BETWEEN_2D_VECTORS dans la NativeDB RDR2 (alloc8or), et joaat(« GET_ANGLE_BETWEEN_2D_VECTORS ») = 0xdbf75e58, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 4 fois dans 3 scripts (4 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Types des paramètres : scripthook-vi (github.com/modpapi/scripthook-vi, CC BY 4.0), en accord avec les tailles lues dans le code et le nombre de cases des scripts. Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x79f684442f201e3b"
+    },
+    {
+      "name": "ADD_DECAL",
+      "namespace": "GRAPHICS",
+      "addresses": {
+        "1.0.2.1": "0x143c04540"
+      },
+      "byte_signature": "56 57 55 53 48 81 EC E8 00 00 00 C5 78 29 84 24 D0 00 00 00",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que GRAPHICS.ADD_DECAL de RDR2 ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 20 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0xdb107a3fa834d989 --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0xdb107a3fa834d989, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0x57cb267624ef85c0 est le hachage de GRAPHICS.ADD_DECAL dans la NativeDB RDR2 (alloc8or), et joaat(« ADD_DECAL ») = 0xead0c412, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 1 fois dans 1 scripts (20 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0xdb107a3fa834d989"
+    },
+    {
+      "name": "GET_LINE_PLANE_INTERSECTION",
+      "namespace": "MISC",
+      "addresses": {
+        "1.0.2.1": "0x143e82560"
+      },
+      "byte_signature": "56 48 83 EC 70 83 79 10 00 48 89 CE 78 5A 48 8B 06",
+      "params": null,
+      "returns": null,
+      "description": "Pas encore décrite ici. Nom prouvé par hachage : même native que MISC.GET_LINE_PLANE_INTERSECTION de RDR2 ; son rôle y est probablement proche, à vérifier.",
+      "lua_example": "-- Paramètres pas encore typés (scripts du jeu : 9 case(s) d'argument, 1 de retour).\nCitizen.InvokeNative(0x3bd7da745495fb31 --[[, arguments ]])",
+      "confidence": "assumed",
+      "name_source": "hash",
+      "evidence": "Nom prouvé par hachage : l'identifiant 0x3bd7da745495fb31, lu dans le code de la native, vaut NOT(rotl64(h, 32)), où h = 0xab6a04cec428258b est le hachage de MISC.GET_LINE_PLANE_INTERSECTION dans la NativeDB RDR2 (alloc8or), et joaat(« GET_LINE_PLANE_INTERSECTION ») = 0xc6cc812c, le hachage des versions PS3/360. Relation relevée par vi-natives (github.com/ragetools/vi-natives). Elle prouve le nom, pas la signature. Les scripts du jeu l'appellent 1 fois dans 1 scripts (9 case(s) d'argument, 1 de retour ; un handle ou un vector3 prend 2 cases). Pas encore appelée par nous.",
+      "date": "2026-12-19",
+      "ident": "0x3bd7da745495fb31"
     }
   ]
 }
